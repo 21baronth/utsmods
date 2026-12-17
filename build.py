@@ -8,7 +8,7 @@ owner = '21baronth'
 projects = [
  ('uttaf','Under the Tweaks and Fixes','Gameplay','Customize garage features, vehicle handling and roadside repairs. Choose the beta PAK bundle or the older configurable installer.', ''),
  ('utskangaroo','Kangaroo','Camper','Tow a compact home with folding stairs, a working bed and 39 cargo mounts. The standalone PAK is also inside the ZIP.', ''),
- ('utssierra','SIERRA ’98 & ’99','Vehicles','Add two full-size pickups with swappable panels. Run Install.cmd with Python 3.9+ and rerun after changing UTTAF.', ''),
+ ('utssierra','SIERRA ’98 & ’99','Vehicles','Add two full-size pickups with swappable panels. Extract the Windows ZIP and run Install.cmd. It includes the UTTAF Beta 15 patch. Rerun after changing UTTAF.', ''),
  ('utsroadrituals','Road Rituals','Perks','Prep your vehicle, feed the cat and pack supplies to earn buffs. Press B in the garage to check your progress.', ''),
  ('utsvehicleworkshop','Vehicle Workshop','Vehicles','Fit panels and components to a 3D model and export a vehicle PAK. The Windows edition needs Python and Tk.', 'dist/'),
  ('utspoicreator','POI Creator','World building','Sculpt terrain, arrange roadside buildings and export playable locations. Use the browser for the newest editor features.', '/'),
@@ -46,7 +46,7 @@ def card(pair):
             name=a['name'].lower()
             if a['state']!='uploaded' or not name.endswith(('.zip','.pak')) or re.search(r'web|source|debug|symbols', name):
                 continue
-            label=('Windows ZIP' if web else name[-3:].upper())+' · '+release['tag_name']
+            label=('Windows ZIP' if web or repo=='utssierra' and name.endswith('.zip') else name[-3:].upper())+' · '+release['tag_name']
             link(label+(' beta' if beta else ''),a['browser_download_url'])
             seen.add(beta)
     if repo=='uttaf':
@@ -59,11 +59,22 @@ def card(pair):
                 link(('ZIP · ' if beta else 'Installer · ')+version,asset['download_url'])
     if repo in ('utssierra','utscollisionworkshop') and not seen:
         link('Installer source ZIP' if not web else 'Windows source ZIP',base+'/archive/refs/heads/main.zip')
+    if repo=='utsroadrituals' and not seen:
+        tree=api(repo,'git/trees/HEAD?recursive=1')
+        packages=[]
+        for file in tree['tree']:
+            match=re.fullmatch(r'UnderTheSand_RoadRituals_Standalone_v(\d+\.\d+\.\d+)_\d+_P\.pak',Path(file['path']).name)
+            if match and file.get('size',0)>1024:
+                packages.append((tuple(map(int,match[1].split('.'))),file['path']))
+        if packages:
+            from urllib.parse import quote
+            version,path=max(packages)
+            link('PAK · v'+'.'.join(map(str,version)),f"https://raw.githubusercontent.com/{owner}/{repo}/{tree['sha']}/{quote(path)}")
     if not buttons:
         buttons.append('<small>Download pending</small>')
     return f"""<article><header><svg viewBox="0 0 24 24"><path d="{icons[i]}"/></svg>{kind}</header>
     <h3>{title}</h3><p>{desc}</p><div class="actions">{''.join(buttons)}</div>
-    <a class="guide" href="{base}#readme">Guide &amp; requirements ↗</a></article>"""
+    <div class="links"><a class="guide" href="{base}#readme">Guide &amp; requirements ↗</a><a href="{base}">GitHub ↗</a></div></article>"""
 
 with ThreadPoolExecutor(5) as pool:
     cards=list(pool.map(card,enumerate(projects)))

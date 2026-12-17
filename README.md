@@ -9,3 +9,4 @@ GitHub Actions refreshes Pages on pushes to main, manual runs and hourly at minu
 Edit projects and icons in build.py to add entries. The first four entries are mods. The generator scans the latest 30 release records for the newest stable and prerelease with eligible ZIP or PAK files. Web bundles, source assets, debug files and symbols are skipped. UTTAF also uses the highest numbered stable and beta ZIPs in releases/. SIERRA and Collision Workshop fall back to main branch source archives. Review descriptions and compatibility notes manually when requirements change.
 
 Built with OpenAI Codex (GPT-6).
+Road Rituals also supports standalone versioned PAK files committed directly to the repository when no release exists. Update the project choices in .github/ISSUE_TEMPLATE/bug.yml when adding a project.
