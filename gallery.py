@@ -1,7 +1,23 @@
 from html import escape
 from pathlib import Path
 
+tools = {
+    'utspoicreator': [
+        ('poi-zoom', 'A generated roadside stop in the 3D viewport, with the main building and parked vehicles along the road.'),
+        ('poi-generator', 'The layout generator previews the road and building footprints before placing the scene.'),
+        ('poi-stock-0', 'The stock PLACE_01 scrapyard opened for editing, with vehicles and spawn markers visible.')],
+    'utsvehicleworkshop': [
+        ('vehicle-parts', 'A two-tone SIERRA project with the body selected in the Parts tab.'),
+        ('vehicle-materials', 'Material Manager highlights the hood for a new finish.'),
+        ('vehicle-engine', 'The engine bay editor shows component placement from above.')],
+    'utscollisionworkshop': [
+        ('collision-practice', 'The practice pickup with its cab collision box selected.'),
+        ('collision-side', 'A side view of the Bear shows how the collision shapes line up.'),
+        ('collision-sierra', 'The SIERRA ’98 body with collision tools open and a box selected.')],
+}
+
 photos = {
+    **tools,
     'uttaf': [
         ('garage', 'The home garage with the steering wheel display on the back wall.'),
         ('storage', 'Shelves for spare parts and the tire racks beside the display.'),
@@ -31,8 +47,9 @@ def gallery(repo):
         caption=escape(caption)
         frames.append(f'<figure><a href="{url}" aria-label="Enlarge image. {caption}"><img src="{url}" alt="{caption}" decoding="async"></a><figcaption>{caption}</figcaption></figure>')
     note='<p>Captured in Kangaroo v0.5.0 Public Beta.</p>' if repo=='utskangaroo' else ''
-    return f"""<section class="gallery" aria-label="In-game screenshots">
-    <h2>In-game screenshots</h2>{note}<div class="frames">{''.join(frames)}</div>
+    heading='Editor screenshots' if repo in tools else 'In-game screenshots'
+    return f"""<section class="gallery" aria-label="{heading}">
+    <h2>{heading}</h2>{note}<div class="frames">{''.join(frames)}</div>
     <dialog class="viewer" aria-label="Screenshot viewer"><div class="bar">
     <a target="_blank" rel="noopener">Full size ↗</a>
     <button class="prev" aria-label="Previous screenshot">←</button>
