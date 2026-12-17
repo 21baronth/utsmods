@@ -56,15 +56,10 @@ def card(pair):
         if repo=='utscollisionworkshop' and len(buttons)==1:
             link('Windows source ZIP',base+'/archive/refs/heads/main.zip')
     else:
-        pak,installer,version,digest=package(repo,api)
+        pak,installer,version,digest,compatibility=package(repo,api)
         version_info=f'<div class="version">{escape(version)}</div>'
-        legacy = {'utssierra':'v1.1.0','utskangaroo':'v0.5.0 Public Beta','utswagon':'v0.3.10 Test'}
-        if version==legacy.get(repo):
-            version_info+='<p>Pre-Update 36 download. New vehicle releases are on hold for licensing review.</p>'
-            if repo=='utssierra':
-                version_info+='<p>This version overrides the new primer and its installer does not support UTTAF Beta 15.1.</p>'
-        elif repo in ('uttaf','utsroadrituals') and version in ('v2.0.0-beta15.1','v0.9.2'):
-            version_info+='<p>Update 36 · Steam build 27473603</p>'
+        if compatibility:
+            version_info+=f'<p>{escape(compatibility)}</p>'
         buttons=[f'<a href="downloads/{file}" download>{label}</a>' for file,label in [(pak,'PAK'),(installer,'Installer')]]
         integrity=f'<details><summary>Manual download filename and SHA-256</summary><p><code>{pak}</code></p><code>{digest}</code></details>'
     slug,features,steps,note=guides[repo]
@@ -73,19 +68,20 @@ def card(pair):
             'Close the game and back up %LOCALAPPDATA%/UnderTheSandREDUX/Saved/SaveGames. Choose one installation method below.',
             'Installer · Extract the entire ZIP and run Install.cmd. Select your UNDER the SAND folder if prompted. Recognized older versions are backed up outside Paks.',
             'Manual PAK · Move older versions out of UnderTheSandREDUX/Content/Paks, then copy the downloaded PAK there without renaming it.',
-            {'utssierra':'Check the installer version against your UTTAF release first. The manual PAK contains the standalone trucks only.',
-             'uttaf':'Keep vehicle files installed. SIERRA 1.1.0 does not support this UTTAF patch.',
+            {'utssierra':'If you use UTTAF Beta 15 or 15.1, install it before running the SIERRA installer. The manual PAK contains the standalone trucks only.',
+             'uttaf':'Install UTTAF first. With SIERRA, run the SIERRA 1.1.1 installer afterward.',
              'utskangaroo':'Remove leftover CamperMini_CollisionProfile files. On foot, press Ctrl+Y on level ground with 10 metres clear ahead.',
              'utsroadrituals':'Remove any leftover Energized PAKs. Press B in the garage to open the handbook.'}[repo]]
     def items(lines):
         return ''.join(f'<li>{escape(line)}</li>' for line in lines)
+    credits='<p class="model-link"><a href="#credits">Model credits ↓</a></p>' if repo in ('utswagon','utssierra','utskangaroo') else ''
     category='tools' if web else 'mods'
     body=f"""<main class="detail" id="top">
     <a class="back" href="./#{category}">← All {category}</a> <a class="jump" href="#manual">Browse all topics ↓</a>
     <header><svg viewBox="0 0 24 24"><path d="{icons[i]}"/></svg>{kind}</header>
     <h1>{title}</h1><p>{desc}</p>
     {version_info}<div class="actions">{''.join(buttons)}</div>
-    {integrity}{gallery(repo)}<div class="guidegrid"><article><h2>Features</h2><ul>{items(features)}</ul></article>
+    {integrity}{credits}{gallery(repo)}<div class="guidegrid"><article><h2>Features</h2><ul>{items(features)}</ul></article>
     <article><h2>Getting started</h2><ol>{items(steps)}</ol></article></div>
     <aside><h2>Compatibility</h2><p>{escape(note)}</p>
     <p>Game folder <code>UnderTheSandREDUX/Content/Paks</code></p>

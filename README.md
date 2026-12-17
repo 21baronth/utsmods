@@ -8,7 +8,9 @@ Use Python 3.10+ with python -m pip install -r requirements.txt, then python bui
 
 The Pages workflow runs at minute 23 each hour, on pushes to main and manually. The previous deployment stays online if a build fails.
 
-Each mod publishes one manual download and one Windows installer ZIP under site/downloads. These files are generated during deployment and stay out of Git. packages.py reads the newest matching UTTAF beta archive, Kangaroo and Road Rituals release PAKs and the SIERRA Windows bundle. Wagon uses the latest matching test ZIP from utswagon releases. Its PAK button downloads the original ZIP because a matching return-home PAK is required. Wagon.ps1 selects a variant by installed filename. SIERRA keeps its own compatibility logic. The other installers use Install.ps1 and verify the bundled PAK digest before replacing recognized versions. Test changes in an isolated game folder with backups. Update package matchers if upstream filenames or formats change.
+Each mod has a PAK download and a Windows installer. The Hub mirrors the latest published release, including public test builds, from the corresponding player repository. Wagon’s PAK button downloads a ZIP containing the main PAK and three alternative return-home files. Install exactly one variant.
+
+The build verifies both GitHub SHA-256 digests, the ZIP contents, each PAK footer and the agreement between the manual and installer payloads. Missing or unexpected packages stop deployment. The site does not package development trees or source archives for mods. The optional five-mod compatibility PAK is linked in the player guides.
 
 The editor cards use their hosted links and Windows packages. Edit build.py and guides.py for project summaries, compatibility notes and quick starts. reference.py turns public repository README sections into searchable topics. Review the section filters after changing heading names. Update .github/ISSUE_TEMPLATE/bug.yml for new projects.
 

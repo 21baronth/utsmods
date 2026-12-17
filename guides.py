@@ -4,7 +4,7 @@ guides = {
 'Remap keys under Settings → Keyboard. You can also start the engine by pressing your reverse key.',
 'On supported dashboards, blinking warning lights indicate a value below 20%. A steady light means the value reached zero or the part is missing.',
 'Check battery charge on a 0–14 scale and use the Tire Patching Kit on the tire or rim.'], [],
-'For Update 36, use Beta 15.1. SIERRA 1.1.0 does not recognize this build. Combined play requires the 1.1.1 compatibility file.'),
+'For Update 36, use Beta 15.1. Install SIERRA 1.1.1 afterward so its installer selects the matching compatibility file. If you use all five mods, follow the combined setup instructions below.'),
 'utskangaroo': ('kangaroo', [
 'Open the door, blinds and curtains with the interact key. Rest in the bed while parked.',
 'Hold cargo near a compatible mount to see a green preview. Assemble spare tires on their rims before hanging them.',

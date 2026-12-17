@@ -7,17 +7,8 @@ def reference(repo,api):
     doc=api(repo,'readme')
     raw=base64.b64decode(doc['content']).decode('utf-8-sig').replace('\r','')
     base='https://github.com/21baronth/'+repo+'/blob/HEAD/'
-    # Keep the quick start separate from source builds and archived releases.
+    # The page already has the title, description and download buttons.
     raw=raw[raw.index('\n## '):]
-    if repo=='uttaf':
-        raw=raw.split('## Installer documentation')[0]
-        raw=raw[raw.find('### Changes'):] if '### Changes' in raw else raw
-    if repo=='utsroadrituals':
-        raw=re.sub(r'^Download the single PAK.*$', 'For manual installation, use the PAK button above. Keep the filename unchanged.',raw,flags=re.M)
-    if repo=='utssierra':
-        raw=raw.replace('## Install on Windows','## Optional source installer (requires Python)')
-    if repo=='utskangaroo':
-        raw=raw.replace('## Earlier versions and implementation notes','## Earlier versions and implementation notes\n\nThe remaining entries document older releases. Use the current installation steps above for the public beta.')
     if repo=='utspoicreator':
         raw='## Illustrated field guide\n\n[Read the 20-page POI Creator guide (PDF)](https://raw.githubusercontent.com/21baronth/utspoicreator/HEAD/docs/POI_Creator_Field_Guide_0.10.0.pdf)\n'+raw
     md=MarkdownIt('commonmark',{'html':False}).enable('table')
