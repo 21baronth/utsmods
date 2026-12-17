@@ -29,3 +29,19 @@ tr:nth-child(even){background:#2c302d}
 summary{cursor:pointer;color:#ffac66}
 @media(max-width:760px){.manual{grid-template-columns:minmax(0,1fr);gap:26px}.contents{position:static;max-height:none}.topics{max-height:220px}.detail .guidegrid{margin:22px 0}.chapters section{scroll-margin-top:12px}.chapters h2{font-size:24px}}
 .jump{float:right;margin:24px 0 12px;color:#ffac66} @media(max-width:730px){.jump{margin-top:12px;font-size:14px}}
+
+.gallery{padding-top:10px}
+.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.frames figure{margin:0}
+.frames a{display:block;border-radius:9px;overflow:hidden;outline-offset:3px}
+.frames a:hover{outline:2px solid #ffac66}
+.frames img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#111}
+.frames figcaption{margin-top:10px;color:#ccc8bb;font-size:14px}
+.viewer{width:min(96vw,1600px);max-width:96vw;max-height:96dvh;padding:12px;border:1px solid #444;background:#191b1a;color:inherit;border-radius:10px}
+.viewer::backdrop{background:#000d}
+.viewer img{width:100%;display:block;max-height:72dvh;object-fit:contain}
+.viewer .bar{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.viewer a{margin-right:auto;color:#ffac66;font-size:14px}
+.viewer button{color:inherit;background:#383d38;border:0;cursor:pointer;font-size:20px;border-radius:6px;min-height:42px;min-width:42px}
+.viewer p{margin:10px 2px 0}
+@media(max-width:650px){.frames{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.frames figure{flex:0 0 88%;scroll-snap-align:start}}

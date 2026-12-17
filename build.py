@@ -1,3 +1,4 @@
+from gallery import gallery
 from report_form import configure
 from packages import package
 from reference import reference
@@ -75,7 +76,7 @@ def card(pair):
     <header><svg viewBox="0 0 24 24"><path d="{icons[i]}"/></svg>{kind}</header>
     <h1>{title}</h1><p>{desc}</p>
     {version_info}<div class="actions">{''.join(buttons)}</div>
-    {integrity}<div class="guidegrid"><article><h2>Features</h2><ul>{items(features)}</ul></article>
+    {integrity}{gallery(repo)}<div class="guidegrid"><article><h2>Features</h2><ul>{items(features)}</ul></article>
     <article><h2>Getting started</h2><ol>{items(steps)}</ol></article></div>
     <aside><h2>Compatibility</h2><p>{escape(note)}</p>
     <p>Game folder <code>UnderTheSandREDUX/Content/Paks</code></p>

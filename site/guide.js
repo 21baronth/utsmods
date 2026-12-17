@@ -26,3 +26,30 @@ window.addEventListener('hashchange',()=>{
   if(target?.hidden){ input.value='';filterGuide();target.scrollIntoView() }
 })
 filterGuide()
+
+const viewer = document.querySelector('.viewer')
+if(viewer && viewer.showModal){
+  const photos = [...document.querySelectorAll('.frames a')]
+  let index = 0
+  function showPhoto(i){
+    index = (i+photos.length)%photos.length
+    const photo = photos[index]
+    viewer.querySelector('img').src = photo.href
+    viewer.querySelector('img').alt = photo.firstElementChild.alt
+    viewer.querySelector('a').href = photo.href
+    viewer.querySelector('p').textContent = (index+1)+' / '+photos.length+' · '+photo.nextElementSibling.textContent
+  }
+  photos.forEach((photo,i)=>photo.addEventListener('click',e=>{
+    if(e.ctrlKey || e.shiftKey || e.metaKey || e.altKey) return
+    e.preventDefault()
+    showPhoto(i)
+    viewer.showModal()
+  }))
+  viewer.querySelector('.prev').onclick=()=>showPhoto(index-1)
+  viewer.querySelector('.next').onclick=()=>showPhoto(index+1)
+  viewer.querySelector('.close').onclick=()=>viewer.close()
+  viewer.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft')showPhoto(index-1)
+    if(e.key==='ArrowRight')showPhoto(index+1)
+  })
+}
