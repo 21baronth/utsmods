@@ -13,7 +13,7 @@ def configure(page):
     assert re.fullmatch(r'https://utsmods-reports\.[a-z0-9-]+\.workers\.dev',endpoint)
     # Leave the direct GitHub form available if the Worker is offline during a build.
     try:
-        with urllib.request.urlopen(endpoint+'/health',timeout=10) as response:
+        with urllib.request.urlopen(urllib.request.Request(endpoint+'/health',headers={'User-Agent':'Baron-Mod-Hub/1.0 (+https://github.com/21baronth/utsmods)'}),timeout=10) as response:
             if not json.load(response).get('ready'):
                 return page
     except (OSError,ValueError):

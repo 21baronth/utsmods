@@ -4,7 +4,7 @@ from pathlib import Path
 endpoint=json.loads(Path('reports/public.json').read_text())['endpoint']
 github='https://api.github.com/repos/21baronth/utsmods/issues'
 def call(url,key,data=None):
-    req=http.Request(url,headers={'Authorization':'Bearer '+key,'Content-Type':'application/json'},
+    req=http.Request(url,headers={'User-Agent':'Baron-Mod-Hub/1.0 (+https://github.com/21baronth/utsmods)','Authorization':'Bearer '+key,'Content-Type':'application/json'},
                      data=None if data is None else json.dumps(data).encode())
     with http.urlopen(req,timeout=30) as res:
         return json.load(res)
