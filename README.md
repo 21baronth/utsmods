@@ -10,3 +10,4 @@ Edit projects and icons in build.py to add entries. The first four entries are m
 
 Built with OpenAI Codex (GPT-6).
 Road Rituals also supports standalone versioned PAK files committed directly to the repository when no release exists. Update the project choices in .github/ISSUE_TEMPLATE/bug.yml when adding a project.
+Each project needs a guides.py entry with a unique page slug, features, setup steps and compatibility notes. Download buttons are shared between the catalog and detail pages.

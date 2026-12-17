@@ -34,6 +34,24 @@ footer{margin-top:48px;border-top:1px solid #444;justify-content:space-between;f
 .links .guide{margin:0}
 .bug{color:#ffac66;border:1px solid #97633c;border-radius:6px;padding:7px 12px}
 @media(max-width:790px){nav{flex-wrap:wrap;font-size:14px;padding:14px 0;gap:14px}.community{width:100%;justify-content:space-between;gap:6px}.bug{padding:6px 8px}}
+
+.project{position:relative}
+.project h3 a:after{content:"";position:absolute;inset:0;border-radius:12px}
+.project .actions a,.project .links a{position:relative;z-index:1}
+.project:hover,.project:focus-within{border-color:#ffac66;background:#2b2e2b}
+.project h3 a:hover{text-decoration:none}
+.detail{max-width:1000px;overflow-wrap:anywhere}
+.back{display:inline-block;margin:24px 0 36px;color:#ffac66}
+.detail h1{font-size:clamp(38px,5vw,66px)}
+.detail>p{max-width:680px;font-size:18px}
+.guidegrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:36px 0}
+.detail h2{font-size:26px}
+.detail ul,.detail ol{padding-left:22px;margin:0}
+.detail li{padding-left:6px;color:#dfdcd2}
+.detail li+li{margin-top:16px}
+.detail li::marker,code{color:#ffac66}
+.detail aside{border-left:3px solid #ffac66;padding:0 22px}
+@media(max-width:730px){.guidegrid{grid-template-columns:1fr}.back{margin:12px 0 28px}}
 </style>
 <nav><strong><b>///</b> BARON'S</strong><a href="#mods">Mods</a><a href="#tools">Tools</a><a href="https://github.com/21baronth/utsmods">GitHub ↗</a><div class="community">
 <a href="https://store.steampowered.com/app/1062960/">Steam Store ↗</a>
