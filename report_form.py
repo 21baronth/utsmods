@@ -1,0 +1,24 @@
+from pathlib import Path
+from html import escape
+import json,re
+
+def configure(page):
+    settings=Path('reports/public.json')
+    if not settings.exists():
+        return page
+    config=json.loads(settings.read_text(encoding='utf-8-sig'))
+    site=config['sitekey']
+    endpoint=config['endpoint']
+    assert re.fullmatch(r'[\w-]{10,100}',site)
+    assert re.fullmatch(r'https://utsmods-reports\.[a-z0-9-]+\.workers\.dev',endpoint)
+    original='https://github.com/21baronth/utsmods/issues/new?template=bug.yml'
+    page=page.replace(original,'report.html')
+    head=page.split('<div class="hero">')[0].replace('href="#','href="./#').replace('<title>','<title>Report a bug · ')
+    form=Path('reports/form.html').read_text(encoding='utf-8-sig')
+    worker=Path('reports/worker.mjs').read_text(encoding='utf-8-sig')
+    import ast
+    projects=ast.literal_eval(re.search(r'^const projects=(\[.*\])$',worker,re.M)[1])
+    options=''.join('<option>'+escape(name)+'</option>' for name in projects)
+    form=form.replace('PROJECT_OPTIONS',options).replace('SITE_KEY',site).replace('WORKER_URL',endpoint)
+    Path('site/report.html').write_text(head+form+page[page.index('<footer>'):],encoding='utf8')
+    return page

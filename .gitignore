@@ -2,3 +2,6 @@ site/index.html
 __pycache__/
 site/*.html
 site/downloads/
+.wrangler/
+.dev.vars*
+.env*

@@ -1,0 +1,71 @@
+<style>
+.report{max-width:740px;margin:32px auto 64px;overflow-wrap:anywhere}
+.report h1{font-size:clamp(38px,5vw,58px);margin-top:28px}
+.report form{background:#252826;border-radius:12px;padding:clamp(16px,4vw,32px);margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.report label{font-weight:600}
+.report span{font-size:14px;font-weight:400;color:#ccc8bb}
+.report :is(input:not([type=checkbox]),select,textarea){background:#191b1a;color:#fff1d6;border:1px solid #64675f;border-radius:6px;font:inherit;font-weight:400;margin-top:6px;padding:11px;width:100%;box-sizing:border-box}
+.report textarea{resize:vertical}
+.report button{justify-self:start;background:#ffab62;color:#241f18;border:0;font:bold 16px system-ui;padding:13px 24px;border-radius:6px;cursor:pointer}
+.report button:disabled{opacity:.65}
+.report a,.report output{color:#ffac66}
+.report [hidden]{display:none}
+.report input[type=checkbox]{accent-color:#ffab62;width:18px;height:18px}
+.report .notice{padding:18px;border-left:3px solid #ffab62;background:#292722}
+</style>
+<main class="report">
+<a href="./">← Mod Hub</a>
+<h1>Report a bug</h1>
+<p>No GitHub account needed. Check <a href="https://github.com/21baronth/utsmods/issues">existing reports ↗</a> before submitting.</p>
+<div class="notice">Your report will appear publicly on GitHub. Remove names, email addresses, passwords and private file paths. Anyone can see the links and contact details you include.</div>
+<form id="report" method="post">
+<label>Project<select name="project" required><option value="">Choose a mod or tool</option>PROJECT_OPTIONS</select></label>
+<label>Short summary<input name="summary" required maxlength="100" placeholder="What went wrong?"></label>
+<label>Version and setup <span>· optional</span><input name="version" maxlength="200" placeholder="Game build, mod version, other mods or browser"></label>
+<label>What happened?<textarea name="problem" required maxlength="3500" rows="5" placeholder="Describe what you saw and what you expected."></textarea></label>
+<label>Steps to reproduce <span>· optional</span><textarea name="steps" maxlength="2200" rows="4" placeholder="What did you do just before the bug occurred?"></textarea></label>
+<label>Screenshot link <span>· optional, public HTTPS link</span><input type="url" name="screenshot" maxlength="500" pattern="https://.+" placeholder="https://"></label>
+<label>Public contact <span>· optional, e.g. a Discord handle</span><input name="contact" maxlength="100"></label>
+<label><input type="checkbox" name="public" required> I understand this report will be public.</label>
+<div class="cf-turnstile" data-sitekey="SITE_KEY" data-size="compact" data-theme="dark" data-action="bug_report"></div>
+<output aria-live="polite">Complete the verification before submitting.</output>
+<button type="submit">Submit report</button>
+</form>
+<div id="receipt" tabindex="-1" hidden><h2>Report received</h2><p></p><a href="https://github.com/21baronth/utsmods/issues">View public reports ↗</a></div>
+<p>Having trouble? <a href="https://github.com/21baronth/utsmods/issues/new?template=bug.yml">Use GitHub directly ↗</a></p>
+</main>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>
+const form=document.querySelector('#report')
+const output=form.querySelector('output')
+const button=form.querySelector('button')
+const receipt=document.querySelector('#receipt')
+const selected=new URLSearchParams(location.search).get('project')
+if(selected) form.elements.project.value=selected
+form.addEventListener('submit',async e=>{
+  e.preventDefault()
+  if(button.disabled) return
+  const data=Object.fromEntries(new FormData(form))
+  data.token=data['cf-turnstile-response']
+  delete data['cf-turnstile-response']
+  if(!data.token){ output.textContent='Please complete Cloudflare verification first.';return }
+  button.disabled=true
+  output.textContent='Sending…'
+  try{
+    const response=await fetch('WORKER_URL/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(30000)})
+    const result=await response.json()
+    if(response.status!==202 || !result.id){
+      output.textContent=result.error||'Check your entries and try again.'
+      window.turnstile?.reset()
+      return
+    }
+    form.hidden=true
+    receipt.hidden=false
+    receipt.querySelector('p').textContent='Save your reference '+result.id+'. Reports are queued for publication. GitHub checks every 15 minutes and may take longer.'
+    receipt.focus()
+  }catch{
+    output.textContent='Delivery could not be confirmed. Check existing reports before retrying.'
+    window.turnstile?.reset()
+  }finally{button.disabled=false}
+})
+</script>

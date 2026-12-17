@@ -1,0 +1,21 @@
+name: Publish bug reports
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+permissions:
+  contents: read
+  issues: write
+concurrency: publish-reports
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 reports/publish.py
+        env:
+          SYNC_KEY: ${{ secrets.REPORT_SYNC_KEY }}
+          GH_TOKEN: ${{ github.token }}

@@ -1,3 +1,4 @@
+from report_form import configure
 from packages import package
 from reference import reference
 from guides import guides
@@ -82,12 +83,15 @@ def card(pair):
     {reference(repo,api)}</main>"""
     before=page.split('<div class="hero">')[0].replace('<title>',f'<title>{title} · ').replace('href="#','href="./#')
     before=before.replace('</style>', '</style><link rel="stylesheet" href="guide.css">').replace('<strong>', '<strong><a href="./">').replace('</strong>', '</a></strong>')
+    from urllib.parse import quote
+    project='SIERRA' if repo=='utssierra' else title
+    before=before.replace('href="report.html"',f'href="report.html?project={quote(project)}"')
     Path(f'site/{slug}.html').write_text(before+body+page[page.index('<footer>'):],encoding='utf-8')
     return f"""<article class="project"><header><svg viewBox="0 0 24 24"><path d="{icons[i]}"/></svg>{kind}</header>
     <h3><a href="{slug}.html">{title}</a></h3><p>{desc}</p>{version_info}<div class="actions">{''.join(buttons)}</div>
     <div class="links"><a class="guide" href="{slug}.html">View details →</a><a href="{base}">GitHub ↗</a></div></article>"""
 
-page=Path('template.html').read_text(encoding='utf-8-sig')
+page=configure(Path('template.html').read_text(encoding='utf-8-sig'))
 with ThreadPoolExecutor(5) as pool:
     cards=list(pool.map(card,enumerate(projects)))
 Path('site/index.html').write_text(page.replace('MODCARDS',''.join(cards[:4])).replace('TOOLCARDS',''.join(cards[4:])),encoding='utf-8')
