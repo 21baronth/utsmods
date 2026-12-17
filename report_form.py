@@ -1,6 +1,6 @@
 from pathlib import Path
 from html import escape
-import json,re
+import json,re,urllib.request
 
 def configure(page):
     settings=Path('reports/public.json')
@@ -11,6 +11,14 @@ def configure(page):
     endpoint=config['endpoint']
     assert re.fullmatch(r'[\w-]{10,100}',site)
     assert re.fullmatch(r'https://utsmods-reports\.[a-z0-9-]+\.workers\.dev',endpoint)
+    # Leave the direct GitHub form available if the Worker is offline during a build.
+    try:
+        with urllib.request.urlopen(endpoint+'/health',timeout=10) as response:
+            if not json.load(response).get('ready'):
+                return page
+    except (OSError,ValueError):
+        print('Report service unreachable. Keeping the GitHub form for this build.')
+        return page
     original='https://github.com/21baronth/utsmods/issues/new?template=bug.yml'
     page=page.replace(original,'report.html')
     head=page.split('<div class="hero">')[0].replace('href="#','href="./#').replace('<title>','<title>Report a bug · ')
