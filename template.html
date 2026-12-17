@@ -68,6 +68,20 @@ footer{margin-top:48px;border-top:1px solid #444;justify-content:space-between;f
 .patchrow a{display:inline-block;padding:5px 0}
 @media(max-width:730px){.patchbox{padding:16px}.patchrow:not([hidden]){grid-template-columns:1fr;gap:2px}.patchbox label{flex:1 0 130px}.patchbox summary{line-height:1.6}}
 
+
+.installbox{border:1px solid #62533e;background:#282923;border-radius:12px;display:grid;grid-template-columns:1fr auto;gap:16px 28px;align-items:center;padding:23px 24px;margin:0 0 20px}
+.installbox h3{font-size:25px;margin:0 0 8px}
+.installbox p{line-height:1.5;margin:0;max-width:68ch}
+.installbox .get{text-align:center;min-width:248px}
+.installbox .get a{display:flex;gap:10px;align-items:center;justify-content:center;background:#ffab62;color:#241f18;min-height:50px;padding:11px 18px;border-radius:7px;font-weight:750}
+.installbox .get a:hover{background:#ffc087;text-decoration:none}
+.installbox .get svg{width:21px;flex-shrink:0}
+.installbox .get span{display:block;color:#dcd6c8;font-size:13px;margin:7px 0 0}
+.installbox details{grid-column:1/-1;min-width:0;overflow-wrap:anywhere}
+.installbox summary,.installbox details a{cursor:pointer;color:#ffb578;font-weight:650;font-size:14px}
+.installbox details p{margin-top:12px;max-width:88ch}
+.installbox code{font-size:13px;color:#efe3d3}
+@media(max-width:760px){.installbox{grid-template-columns:minmax(0,1fr);padding:18px}.installbox .get{min-width:0}.installbox h3{font-size:23px}}
 </style>
 <nav><strong><b>///</b> BARON</strong><a href="#mods">Mods</a><a href="#tools">Tools</a><a href="https://github.com/21baronth/utsmods">GitHub ↗</a><div class="community">
 <a href="https://store.steampowered.com/app/1062960/">Steam Store ↗</a>
@@ -76,7 +90,8 @@ footer{margin-top:48px;border-top:1px solid #444;justify-content:space-between;f
 </div></nav>
 <div class="hero"><div class="intro"><span>UNDER the SAND</span><h1>Baron’s Mod Hub</h1></div></div>
 <main>
-<section id="mods"><h2>Mods</h2>PATCHFINDER<div class="grid">MODCARDS</div></section>
+<section id="mods"><h2>Mods</h2>INSTALLERBOX
+PATCHFINDER<div class="grid">MODCARDS</div></section>
 <section id="tools"><h2>Workshop tools</h2><div class="grid">TOOLCARDS</div></section>
 </main>
 <footer>Unofficial community projects by 21baronth<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3857664895">Modding Policy ↗</a><a href="https://github.com/21baronth/utsmods/issues">View bug reports ↗</a></footer>

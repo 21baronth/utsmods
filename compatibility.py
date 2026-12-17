@@ -77,9 +77,8 @@ def finder():
     choices = ''.join(f'<label><input type="checkbox" value="{key}"> {name}</label>'
                       for key, name in mods.items())
     return f'''<div id="patch-finder" class="patchbox">
-    <h3>Some setups require compatibility patches</h3>
-    <p>Use the latest installers in any order. They add the right patches automatically.
-    If you copy PAKs by hand, missing or conflicting patches can affect pickups, returning home and cat interactions.</p>
+    <h3>Manual PAKs and compatibility patches</h3>
+    <p>All Windows installers handle patches automatically. If you copy PAKs by hand, missing or conflicting patches can affect pickups, returning home and cat interactions.</p>
     <details><summary>Find my patches for a manual install</summary>
     <p>Choose every mod you use from the current releases below. Copy only the listed patches alongside the main PAKs.
     After changing mods, remove any patches no longer listed or run Repair.cmd from any current installer.</p>

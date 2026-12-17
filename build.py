@@ -2,6 +2,7 @@ from gallery import gallery
 from report_form import configure
 from packages import package, mirror_patches
 from compatibility import panel, finder
+from windows import installer_box
 from reference import reference
 from guides import guides
 import json, os, re
@@ -107,4 +108,4 @@ page=configure(Path('template.html').read_text(encoding='utf-8-sig'))
 with ThreadPoolExecutor(5) as pool:
     cards=list(pool.map(card,enumerate(projects)))
 mirror_patches()
-Path('site/index.html').write_text(page.replace('PATCHFINDER',finder()).replace('MODCARDS',''.join(cards[:5])).replace('TOOLCARDS',''.join(cards[5:])),encoding='utf-8')
+Path('site/index.html').write_text(page.replace('INSTALLERBOX',installer_box(api)).replace('PATCHFINDER',finder()).replace('MODCARDS',''.join(cards[:5])).replace('TOOLCARDS',''.join(cards[5:])),encoding='utf-8')
