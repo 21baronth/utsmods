@@ -20,6 +20,18 @@ guides = {
 'Complete groups of tasks to unlock mastery bonuses. The handbook lists each requirement, effect and duration.',
 'Collect unique anniversary cakes for seven permanent perks. Your existing discoveries count, and duplicates give no extra credit.'], [],
 'No loader or other mod is required. Version 0.9.1 was tested on Steam build 24481784 with UTTAF Beta 15 and SIERRA 1.1.0.'),
+'utswagon': ('wagon', [
+    'Huntress and Outback are separate vehicles. Both use the steering wheel you are holding to show where it fits.',
+    'The Huntress rear cargo basket and roof rails have fitted collision shapes. The tailgate has a dedicated shovel mount.',
+    'Look for raised ivory lettering with a dark border on the Huntress dashboard. The wider tailgate badge reverses those colors.',
+    'Three return-home patches cover different game setups. Choose one so the game can select the vehicle for the trip home.'], [
+    'Close the game and back up %LOCALAPPDATA%/UnderTheSandREDUX/Saved/SaveGames. Choose one download.',
+    'Installer · Extract the whole ZIP and run Install.cmd. Confirm the game folder. The installer selects the return-home file and backs up recognized Wagon files.',
+    'Manual PAK · Extract the ZIP and move old Wagon files out of Paks. Copy the main PAK and exactly one file from ReturnHome into Paks.',
+    'Use Stock without SIERRA or UTTAF. Use Sierra104 for SIERRA 1.0.4 alone. With UTTAF 2.0 Beta 14 or 15, use UTTAFBeta14or15 even if SIERRA is installed.',
+    'On foot, face open ground. Press Ctrl+1 for the Outback or Ctrl+4 for the Huntress. The number pad also works. Check for an existing vehicle before trying again.',
+    'To roll back, close the game, remove both files and restore your previous files and save.'],
+    'Test build for Steam build 24481784. Return-home patches replace CONT_Level and can conflict with other mods that change it, including Kangaroo v0.5.0. Other versions of UTTAF and standalone SIERRA are unverified. Full trip returns and loaded basket physics still need gameplay testing.'),
 'utsvehicleworkshop': ('vehicle-workshop', [
 'Turn a model into a driveable vehicle with working panels, its own ID and a spawn shortcut.',
 'Use Material Manager to assign a finish to a whole object or to individual faces. Face assignments take priority.',

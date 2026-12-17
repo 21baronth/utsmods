@@ -17,6 +17,8 @@ def fetch(url):
         return stream.read()
 
 def package(repo,api):
+    if repo=='utswagon':
+        return wagon(api)
     prefix=names[repo]
     pattern=rf'UnderTheSand_{prefix}_v([0-9][0-9A-Za-z.-]*)_\d+_P\.pak'
     original=None
@@ -59,10 +61,9 @@ def package(repo,api):
               'utskangaroo':'Check for older CamperMini collision patches before playing.',
               'utsroadrituals':'Check for older Energized files before playing.'}[repo]
         script=Path('Install.ps1').read_text().replace('@PAK@',name).replace('@HASH@',digest).replace('@OLD@',retired).replace('@NOTE@',note)
-        cmd='@echo off\r\npowershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Install.ps1" %*\r\nset "result=%errorlevel%"\r\nif "%~1"=="" pause\r\nexit /b %result%\r\n'
         with ZipFile(target,'w',ZIP_DEFLATED) as archive:
             archive.writestr(name,data)
-            archive.writestr('Install.cmd',cmd)
+            archive.writestr('Install.cmd',CMD)
             archive.writestr('Install.ps1',script)
             archive.writestr('Readme.txt',f'Close the game and back up saves. Extract all files and run Install.cmd. Select your UNDER the SAND folder. Previous recognized versions go to UnderTheSandREDUX/Content/ModHubBackups. {note}\nManual install: copy only {name} to UnderTheSandREDUX/Content/Paks.\nSHA-256 {digest}\nInstaller built with OpenAI Codex (GPT-6).')
     print(repo,name,digest)
@@ -70,3 +71,39 @@ def package(repo,api):
 
 def r_is_beta(releases,asset):
     return next(r['prerelease'] for r in releases if asset in r['assets'])
+
+CMD='@echo off\r\npowershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Install.ps1" %*\r\nset "result=%errorlevel%"\r\nif "%~1"=="" pause\r\nexit /b %result%\r\n'
+
+def wagon(api):
+    pattern=r'UnderTheSand_Wagon_v(\d+\.\d+\.\d+)_Test\.zip'
+    releases=sorted(api('utswagon','releases'),key=lambda r:r['published_at'] or '',reverse=True)
+    asset=next(a for r in releases if not r['draft'] for a in r['assets']
+               if a['state']=='uploaded' and re.fullmatch(pattern,a['name']))
+    name=asset['name']
+    version=re.fullmatch(pattern,name)[1]
+    data=fetch(asset['browser_download_url'])
+    digest=sha256(data).hexdigest()
+    if asset.get('digest')!='sha256:'+digest:
+        raise ValueError('Wagon release digest mismatch')
+    main=f'UnderTheSand_Wagon_v{version}_23_P.pak'
+    variants=['Stock','Sierra104','UTTAFBeta14or15']
+    with ZipFile(BytesIO(data)) as z:
+        returns=[f'UnderTheSand_Wagon_Return_{v}_27_P.pak' for v in variants]
+        files={n:z.read('ReturnHome/'+n) for n in returns}
+        files[main]=z.read(main)
+    if any(bytes.fromhex('e1126f5a') not in pak[-2048:] for pak in files.values()):
+        raise ValueError('Invalid Wagon PAK')
+    hashes='; '.join(f"'{n}'='{sha256(files[n]).hexdigest()}'" for n in returns)
+    retired=r'^UnderTheSand_Wagon_(v[\d.]+_\d+|Return_(Stock|Sierra104|UTTAFBeta14or15)_27)_P( ?\(\d+\))?\.pak$'
+    script=Path('Wagon.ps1').read_text().replace('@RETURNS@',hashes).replace('@PAK@',main).replace('@HASH@',sha256(files[main]).hexdigest()).replace('@OLD@',retired)
+    folder=Path('site/downloads')
+    folder.mkdir(exist_ok=True)
+    (folder/name).write_bytes(data)
+    target=folder/f'utswagon_v{version}_Installer.zip'
+    with ZipFile(target,'w',ZIP_DEFLATED) as z:
+        for n,pak in files.items():
+            z.writestr(n,pak)
+        z.writestr('Install.cmd',CMD)
+        z.writestr('Install.ps1',script)
+        z.writestr('Readme.txt','Close the game and back up saves. Extract the whole archive and run Install.cmd. Do not copy all files into Paks. Check the selected return variant after installation. Previous Wagon files go to UnderTheSandREDUX/Content/ModHubBackups.')
+    return name,target.name,'v'+version+' Test',digest

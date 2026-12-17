@@ -15,6 +15,7 @@ projects = [
  ('utskangaroo','Kangaroo','Camper','Tow a compact home with folding stairs, a working bed and 39 cargo mounts. Bring mounted cargo home between trips.', ''),
  ('utssierra','SIERRA ’98 & ’99','Vehicles','Add two full-size pickups with swappable panels. The installer includes the UTTAF Beta 15 patch.', ''),
  ('utsroadrituals','Road Rituals','Perks','Prep your vehicle, feed the cat and pack supplies to earn buffs. Press B in the garage to check your progress.', ''),
+ ('utswagon','Wagon','Vehicles','Drive the Huntress and Outback. Pack the Huntress cargo basket, mount a shovel on the tailgate and try different steering wheels.', ''),
  ('utsvehicleworkshop','Vehicle Workshop','Vehicles','Fit panels and components to a 3D model and export a vehicle PAK. The Windows edition needs Python and Tk.', 'dist/'),
  ('utspoicreator','POI Creator','World building','Sculpt terrain, arrange roadside buildings and export playable locations. Use the browser for the newest editor features.', '/'),
  ('utscollisionworkshop','Collision Workshop','Physics','Adjust vehicle collision shapes in 3D and export a patch. The Windows source includes the native convex cooking tools.', '/')]
@@ -23,6 +24,7 @@ icons = [
  'M2 17V8q0-4 4-4h8q5 0 5 8v5h-7m-6 0H2m17 0h4M5 8h5v4H5zM14 17V9h2M6 17a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
  'M2 16V9h8V5h5l3 5 4 1v5h-2m-4 0H8m-4 0H2M10 9h7M4 16a2 2 0 1 0 4 0 2 2 0 1 0-4 0M16 16a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
  'M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z',
+ 'M2 16V9l2-4h11l4 5 3 1v5h-2m-4 0H8m-4 0H2M3 10h16M10 5v5M4 16a2 2 0 1 0 4 0 2 2 0 1 0-4 0M16 16a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
  'M21 4l-5 5-3-3 4-4a6 6 0 0 0-8 8L2 17l5 5 7-8a6 6 0 0 0 7-10z',
  'M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15',
  'M12 2l10 5v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10']
@@ -57,9 +59,9 @@ def card(pair):
         pak,installer,version,digest=package(repo,api)
         version_info=f'<div class="version">{escape(version)}</div>'
         buttons=[f'<a href="downloads/{file}" download>{label}</a>' for file,label in [(pak,'PAK'),(installer,'Installer')]]
-        integrity=f'<details><summary>PAK filename and SHA-256</summary><p><code>{pak}</code></p><code>{digest}</code></details>'
+        integrity=f'<details><summary>Manual download filename and SHA-256</summary><p><code>{pak}</code></p><code>{digest}</code></details>'
     slug,features,steps,note=guides[repo]
-    if not web:
+    if not web and repo!='utswagon':
         steps=[
             'Close the game and back up %LOCALAPPDATA%/UnderTheSandREDUX/Saved/SaveGames. Choose one installation method below.',
             'Installer · Extract the entire ZIP and run Install.cmd. Select your UNDER the SAND folder if prompted. Recognized older versions are backed up outside Paks.',
@@ -95,4 +97,4 @@ def card(pair):
 page=configure(Path('template.html').read_text(encoding='utf-8-sig'))
 with ThreadPoolExecutor(5) as pool:
     cards=list(pool.map(card,enumerate(projects)))
-Path('site/index.html').write_text(page.replace('MODCARDS',''.join(cards[:4])).replace('TOOLCARDS',''.join(cards[4:])),encoding='utf-8')
+Path('site/index.html').write_text(page.replace('MODCARDS',''.join(cards[:5])).replace('TOOLCARDS',''.join(cards[5:])),encoding='utf-8')

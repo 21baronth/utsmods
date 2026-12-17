@@ -2,7 +2,7 @@ const origin = 'https://21baronth.github.io'
 const headers = {'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, OPTIONS',
   'Access-Control-Allow-Headers':'Content-Type','Cache-Control':'no-store'}
 const reply = (msg,status=200)=>Response.json(msg,{status,headers})
-const projects=['Under the Tweaks and Fixes','Kangaroo','SIERRA','Road Rituals','Vehicle Workshop','POI Creator','Collision Workshop','Mod Hub']
+const projects=['Under the Tweaks and Fixes','Kangaroo','SIERRA','Road Rituals','Wagon','Vehicle Workshop','POI Creator','Collision Workshop','Mod Hub']
 const limits={summary:100,version:200,problem:3500,steps:2200,contact:100,screenshot:500}
 export default {
   async fetch(request,env){
