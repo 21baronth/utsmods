@@ -1,3 +1,5 @@
+from packages import package
+from reference import reference
 from guides import guides
 import json, os, re
 from html import escape
@@ -7,9 +9,9 @@ from concurrent.futures import ThreadPoolExecutor
 
 owner = '21baronth'
 projects = [
- ('uttaf','Under the Tweaks and Fixes','Gameplay','Customize garage features, vehicle handling and roadside repairs. Choose the beta PAK bundle or the older configurable installer.', ''),
- ('utskangaroo','Kangaroo','Camper','Tow a compact home with folding stairs, a working bed and 39 cargo mounts. The standalone PAK is also inside the ZIP.', ''),
- ('utssierra','SIERRA ’98 & ’99','Vehicles','Add two full-size pickups with swappable panels. Extract the Windows ZIP and run Install.cmd. It includes the UTTAF Beta 15 patch. Rerun after changing UTTAF.', ''),
+ ('uttaf','Under the Tweaks and Fixes','Gameplay','Customize garage features, vehicle handling and roadside repairs. Monitor battery charge, patch tires and tune your controls.', ''),
+ ('utskangaroo','Kangaroo','Camper','Tow a compact home with folding stairs, a working bed and 39 cargo mounts. Bring mounted cargo home between trips.', ''),
+ ('utssierra','SIERRA ’98 & ’99','Vehicles','Add two full-size pickups with swappable panels. The installer includes the UTTAF Beta 15 patch.', ''),
  ('utsroadrituals','Road Rituals','Perks','Prep your vehicle, feed the cat and pack supplies to earn buffs. Press B in the garage to check your progress.', ''),
  ('utsvehicleworkshop','Vehicle Workshop','Vehicles','Fit panels and components to a 3D model and export a vehicle PAK. The Windows edition needs Python and Tk.', 'dist/'),
  ('utspoicreator','POI Creator','World building','Sculpt terrain, arrange roadside buildings and export playable locations. Use the browser for the newest editor features.', '/'),
@@ -36,63 +38,53 @@ def card(pair):
     buttons=[]
     def link(label,url):
         buttons.append(f'<a href="{escape(url)}">{escape(label)}</a>')
+    version_info=integrity=''
     if web:
         link('Open editor ↗',f'https://{owner}.github.io/{repo}/'+web.lstrip('/'))
-    seen=set()
-    for release in sorted(api(repo,'releases'),key=lambda r:r['published_at'] or '',reverse=True):
-        beta=release['prerelease']
-        if release['draft'] or beta in seen:
-            continue
-        for a in release['assets']:
-            name=a['name'].lower()
-            if a['state']!='uploaded' or not name.endswith(('.zip','.pak')) or re.search(r'web|source|debug|symbols', name):
+        for release in sorted(api(repo,'releases'),key=lambda r:r['published_at'] or '',reverse=True):
+            if release['draft'] or release['prerelease']:
                 continue
-            label=('Windows ZIP' if web or repo=='utssierra' and name.endswith('.zip') else name[-3:].upper())+' · '+release['tag_name']
-            link(label+(' beta' if beta else ''),a['browser_download_url'])
-            seen.add(beta)
-    if repo=='uttaf':
-        files=api(repo,'contents/releases')
-        for beta in (True,False):
-            matches=[a for a in files if a['name'].lower().endswith('.zip') and ('beta' in a['name'].lower())==beta]
-            if matches:
-                asset=max(matches,key=lambda a:tuple(map(int,re.findall(r'\d+',a['name']))))
-                version=re.search(r'\d.*',asset['name'][:-4])[0].replace('_',' ')
-                link(('ZIP · ' if beta else 'Installer · ')+version,asset['download_url'])
-    if repo in ('utssierra','utscollisionworkshop') and not seen:
-        link('Installer source ZIP' if not web else 'Windows source ZIP',base+'/archive/refs/heads/main.zip')
-    if repo=='utsroadrituals' and not seen:
-        tree=api(repo,'git/trees/HEAD?recursive=1')
-        packages=[]
-        for file in tree['tree']:
-            match=re.fullmatch(r'UnderTheSand_RoadRituals_Standalone_v(\d+\.\d+\.\d+)_\d+_P\.pak',Path(file['path']).name)
-            if match and file.get('size',0)>1024:
-                packages.append((tuple(map(int,match[1].split('.'))),file['path']))
-        if packages:
-            from urllib.parse import quote
-            version,path=max(packages)
-            link('PAK · v'+'.'.join(map(str,version)),f"https://raw.githubusercontent.com/{owner}/{repo}/{tree['sha']}/{quote(path)}")
-    if not buttons:
-        buttons.append('<small>Download pending</small>')
+            for asset in release['assets']:
+                if asset['state']=='uploaded' and re.search('windows.*[.]zip$',asset['name'],re.I):
+                    link('Windows ZIP · '+release['tag_name'],asset['browser_download_url'])
+            if len(buttons)>1:
+                break
+        if repo=='utscollisionworkshop' and len(buttons)==1:
+            link('Windows source ZIP',base+'/archive/refs/heads/main.zip')
+    else:
+        pak,installer,version,digest=package(repo,api)
+        version_info=f'<div class="version">{escape(version)}</div>'
+        buttons=[f'<a href="downloads/{file}" download>{label}</a>' for file,label in [(pak,'PAK'),(installer,'Installer')]]
+        integrity=f'<details><summary>PAK filename and SHA-256</summary><p><code>{pak}</code></p><code>{digest}</code></details>'
     slug,features,steps,note=guides[repo]
+    if not web:
+        steps=[
+            'Close the game and back up %LOCALAPPDATA%/UnderTheSandREDUX/Saved/SaveGames. Choose one installation method below.',
+            'Installer · Extract the entire ZIP and run Install.cmd. Select your UNDER the SAND folder if prompted. Recognized older versions are backed up outside Paks.',
+            'Manual PAK · Move older versions out of UnderTheSandREDUX/Content/Paks, then copy the downloaded PAK there without renaming it.',
+            {'utssierra':'Use the installer with UTTAF Beta 15. The manual PAK contains the standalone trucks only.',
+             'uttaf':'Keep vehicle files installed. Run the SIERRA installer again after changing UTTAF.',
+             'utskangaroo':'Remove leftover CamperMini_CollisionProfile files. On foot, press Ctrl+Y on level ground with 10 metres clear ahead.',
+             'utsroadrituals':'Remove any leftover Energized PAKs. Press B in the garage to open the handbook.'}[repo]]
     def items(lines):
         return ''.join(f'<li>{escape(line)}</li>' for line in lines)
     category='tools' if web else 'mods'
-    body=f"""<main class="detail">
-    <a class="back" href="./#{category}">← All {category}</a>
+    body=f"""<main class="detail" id="top">
+    <a class="back" href="./#{category}">← All {category}</a> <a class="jump" href="#manual">Browse all topics ↓</a>
     <header><svg viewBox="0 0 24 24"><path d="{icons[i]}"/></svg>{kind}</header>
     <h1>{title}</h1><p>{desc}</p>
-    <div class="actions">{''.join(buttons)}</div>
-    <div class="guidegrid"><article><h2>Features</h2><ul>{items(features)}</ul></article>
+    {version_info}<div class="actions">{''.join(buttons)}</div>
+    {integrity}<div class="guidegrid"><article><h2>Features</h2><ul>{items(features)}</ul></article>
     <article><h2>Getting started</h2><ol>{items(steps)}</ol></article></div>
     <aside><h2>Compatibility</h2><p>{escape(note)}</p>
     <p>Game folder <code>UnderTheSandREDUX/Content/Paks</code></p>
-    <div class="links"><a class="guide" href="{base}#readme">Full guide ↗</a><a href="{base}">GitHub ↗</a></div></aside>
-    </main>"""
+    <div class="links"><a class="guide" href="{base}#readme">Project README ↗</a><a href="{base}">GitHub ↗</a></div></aside>
+    {reference(repo,api)}</main>"""
     before=page.split('<div class="hero">')[0].replace('<title>',f'<title>{title} · ').replace('href="#','href="./#')
-    before=before.replace('<strong>', '<strong><a href="./">').replace('</strong>', '</a></strong>')
+    before=before.replace('</style>', '</style><link rel="stylesheet" href="guide.css">').replace('<strong>', '<strong><a href="./">').replace('</strong>', '</a></strong>')
     Path(f'site/{slug}.html').write_text(before+body+page[page.index('<footer>'):],encoding='utf-8')
     return f"""<article class="project"><header><svg viewBox="0 0 24 24"><path d="{icons[i]}"/></svg>{kind}</header>
-    <h3><a href="{slug}.html">{title}</a></h3><p>{desc}</p><div class="actions">{''.join(buttons)}</div>
+    <h3><a href="{slug}.html">{title}</a></h3><p>{desc}</p>{version_info}<div class="actions">{''.join(buttons)}</div>
     <div class="links"><a class="guide" href="{slug}.html">View details →</a><a href="{base}">GitHub ↗</a></div></article>"""
 
 page=Path('template.html').read_text(encoding='utf-8-sig')
