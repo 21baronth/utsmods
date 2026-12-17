@@ -23,7 +23,7 @@ def package(repo,api):
     pattern=rf'UnderTheSand_{prefix}_v([0-9][0-9A-Za-z.-]*)_\d+_P\.pak'
     original=None
     if repo=='uttaf':
-        candidates=[f for f in api(repo,'contents/releases') if re.fullmatch(r'UTTAF_[\d.]+_Beta\d+\.zip',f['name'],re.I)]
+        candidates=[f for f in api(repo,'contents/releases') if re.fullmatch(r'UTTAF_[\d.]+_Beta\d+(?:\.\d+)?\.zip',f['name'],re.I)]
         file=max(candidates,key=lambda f:tuple(map(int,re.findall(r'\d+',f['name']))))
         data=fetch(file['download_url'])
     else:
@@ -59,8 +59,8 @@ def package(repo,api):
                 z.write('MODDING_POLICY.md')
     else:
         old={'utskangaroo':'CamperMini(?:_CollisionProfile)?','utsroadrituals':'(?:RoadRituals(?:_Standalone)?|Energized)'}.get(repo,prefix)
-        retired=rf'^UnderTheSand_{old}_v[0-9][0-9a-z.-]*_\d+_P( \(\d+\))?\.pak$'
-        note={'uttaf':'If using SIERRA, run its installer again to update the compatibility patch.',
+        retired=rf'^UnderTheSand_{old}_v[0-9][0-9a-z.-]*_\d+_P( ?\(\d+\))?\.pak$'
+        note={'uttaf':'Check the SIERRA installer supports your UTTAF version before combining them.',
               'utskangaroo':'Check for older CamperMini collision patches before playing.',
               'utsroadrituals':'Check for older Energized files before playing.'}[repo]
         script=Path('Install.ps1').read_text().replace('@PAK@',name).replace('@HASH@',digest).replace('@OLD@',retired).replace('@NOTE@',note)

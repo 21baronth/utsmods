@@ -33,7 +33,7 @@ $tweaks = @($files | Where-Object Name -match 'UnderTheTweaksAndFixes|UTTAF' | W
 $sierra = @($files | Where-Object Name -match 'UnderTheSand_Sierra')
 $variant = 'Stock'
 if ($tweaks.Count) {
-    if ($tweaks.Count -ne 1 -or $tweaks[0].Name -notmatch '_v2\.0\.0-beta1[45]_') { throw 'Expected one UTTAF Beta 14 or 15. Check installed mods.' }
+    if ($tweaks.Count -ne 1 -or $tweaks[0].Name -notmatch '_v2\.0\.0-beta1(4|5(\.1)?)_') { throw 'Expected one UTTAF Beta 14, 15 or 15.1. Check installed mods.' }
     $variant = 'UTTAFBeta14or15'
 } elseif ($sierra.Count) {
     if ($sierra.Count -ne 1 -or $sierra[0].Name -notmatch '_v1\.0\.4_') { throw 'Only Sierra 1.0.4 is supported without UTTAF.' }

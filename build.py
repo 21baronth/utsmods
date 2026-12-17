@@ -13,7 +13,7 @@ owner = '21baronth'
 projects = [
  ('uttaf','Under the Tweaks and Fixes','Gameplay','Customize garage features, vehicle handling and roadside repairs. Monitor battery charge, patch tires and tune your controls.', ''),
  ('utskangaroo','Kangaroo','Camper','Tow a compact home with folding stairs, a working bed and 39 cargo mounts. Bring mounted cargo home between trips.', ''),
- ('utssierra','SIERRA ’98 & ’99','Vehicles','Add two full-size pickups with swappable panels. The installer includes the UTTAF Beta 15 patch.', ''),
+ ('utssierra','SIERRA ’98 & ’99','Vehicles','Add two full-size pickups with swappable panels. The installer includes the UTTAF compatibility patch.', ''),
  ('utsroadrituals','Road Rituals','Perks','Prep your vehicle, feed the cat and pack supplies to earn buffs. Press B in the garage to check your progress.', ''),
  ('utswagon','Wagon','Vehicles','Drive the Huntress and Outback. Pack the Huntress cargo basket, mount a shovel on the tailgate and try different steering wheels.', ''),
  ('utsvehicleworkshop','Vehicle Workshop','Vehicles','Fit panels and components to a 3D model and export a vehicle PAK. The Windows edition needs Python and Tk.', 'dist/'),
@@ -58,6 +58,13 @@ def card(pair):
     else:
         pak,installer,version,digest=package(repo,api)
         version_info=f'<div class="version">{escape(version)}</div>'
+        legacy = {'utssierra':'v1.1.0','utskangaroo':'v0.5.0 Public Beta','utswagon':'v0.3.10 Test'}
+        if version==legacy.get(repo):
+            version_info+='<p>Pre-Update 36 download. New vehicle releases are on hold for licensing review.</p>'
+            if repo=='utssierra':
+                version_info+='<p>This version overrides the new primer and its installer does not support UTTAF Beta 15.1.</p>'
+        elif repo in ('uttaf','utsroadrituals') and version in ('v2.0.0-beta15.1','v0.9.2'):
+            version_info+='<p>Update 36 · Steam build 27473603</p>'
         buttons=[f'<a href="downloads/{file}" download>{label}</a>' for file,label in [(pak,'PAK'),(installer,'Installer')]]
         integrity=f'<details><summary>Manual download filename and SHA-256</summary><p><code>{pak}</code></p><code>{digest}</code></details>'
     slug,features,steps,note=guides[repo]
@@ -66,8 +73,8 @@ def card(pair):
             'Close the game and back up %LOCALAPPDATA%/UnderTheSandREDUX/Saved/SaveGames. Choose one installation method below.',
             'Installer · Extract the entire ZIP and run Install.cmd. Select your UNDER the SAND folder if prompted. Recognized older versions are backed up outside Paks.',
             'Manual PAK · Move older versions out of UnderTheSandREDUX/Content/Paks, then copy the downloaded PAK there without renaming it.',
-            {'utssierra':'Use the installer with UTTAF Beta 15. The manual PAK contains the standalone trucks only.',
-             'uttaf':'Keep vehicle files installed. Run the SIERRA installer again after changing UTTAF.',
+            {'utssierra':'Check the installer version against your UTTAF release first. The manual PAK contains the standalone trucks only.',
+             'uttaf':'Keep vehicle files installed. SIERRA 1.1.0 does not support this UTTAF patch.',
              'utskangaroo':'Remove leftover CamperMini_CollisionProfile files. On foot, press Ctrl+Y on level ground with 10 metres clear ahead.',
              'utsroadrituals':'Remove any leftover Energized PAKs. Press B in the garage to open the handbook.'}[repo]]
     def items(lines):
