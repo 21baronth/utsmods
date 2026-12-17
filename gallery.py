@@ -7,9 +7,9 @@ photos = {
         ('storage', 'Shelves for spare parts and the tire racks beside the display.'),
         ('parking', 'The extended parking area outside the garage.')],
     'utskangaroo': [
-        ('stairs', 'The entry steps fold out beneath the open door.'),
-        ('cabin', 'The table and bed sit on opposite sides of the aisle.'),
-        ('cargo', 'A full cassette rack between the two windows.')],
+        ('kangaroo-050-steps', 'The entry door is open and the folding steps are down.'),
+        ('kangaroo-050-cabin', 'The sleeping area, bedside lamp and dining table viewed from the front of the cabin.'),
+        ('kangaroo-050-kitchen', 'The kitchenette with its microwave and window blinds.')],
     'utsroadrituals': [
         ('buffs', 'The Vehicle tab shows the oil level needed for Well Lubricated.'),
         ('mastery', 'The Mastery tab tracks groups of preparation tasks.'),
@@ -30,7 +30,7 @@ def gallery(repo):
             raise FileNotFoundError(url)
         caption=escape(caption)
         frames.append(f'<figure><a href="{url}" aria-label="Enlarge image. {caption}"><img src="{url}" alt="{caption}" decoding="async"></a><figcaption>{caption}</figcaption></figure>')
-    note='<p>Earlier builds shown (v0.4.18 and v0.4.21).</p>' if repo=='utskangaroo' else ''
+    note='<p>Captured in Kangaroo v0.5.0 Public Beta.</p>' if repo=='utskangaroo' else ''
     return f"""<section class="gallery" aria-label="In-game screenshots">
     <h2>In-game screenshots</h2>{note}<div class="frames">{''.join(frames)}</div>
     <dialog class="viewer" aria-label="Screenshot viewer"><div class="bar">
