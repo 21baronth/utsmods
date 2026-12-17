@@ -1,0 +1,38 @@
+#web-install{padding:24px;background:#202b29;border:1px solid #476058;border-radius:12px;margin-bottom:14px;overflow-wrap:anywhere}
+#web-install [hidden]{display:none}
+#web-install button{display:inline-flex;gap:10px;align-items:center;justify-content:center;cursor:pointer;border:1px solid #668b7e;color:#e2f1e9;background:#303f3b;border-radius:7px;padding:9px 14px;font:650 14px/1.35 system-ui}
+#web-install button:is(#choose-folder,#install-selected){min-height:50px;min-width:248px;border:none;background:#a0e6c9;color:#132a23;font-size:16px}
+#web-install button:enabled:hover{filter:brightness(1.13)}
+#web-install button:disabled{opacity:.53;cursor:default}
+#web-install input{width:18px;height:18px;accent-color:#99e9c3;cursor:pointer;margin:0}
+#web-install h3{font-size:25px}
+#web-install p{color:#dde5df;margin:8px 0 0;max-width:72ch}
+#web-install summary{color:#a5e5cc;font-size:14px;font-weight:650;cursor:pointer;margin-top:16px}
+#web-install details p{font-size:15px}
+#web-install svg{width:21px}
+.install-start,.folder-bar,#commit{display:flex;gap:16px 28px;align-items:center;justify-content:space-between}
+.folder-bar,#commit,#review:not(:empty){margin-top:20px;border-top:1px solid #476058;padding-top:18px}
+.folder-bar{color:#a0e6c9}
+#web-install fieldset{min-width:0;border:0;padding:0;margin:16px 0 0}
+#web-install legend,#review h4{font-size:19px;font-weight:700;margin:0 0 10px;padding:0}
+#mod-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(174px,100%),1fr));gap:10px}
+#mod-choices label{display:grid;grid-template-columns:auto 1fr;gap:1px 9px;align-content:start;align-items:center;cursor:pointer;padding:13px;background:#263533;border:1px solid #4a665c;border-radius:8px}
+#mod-choices label:has(:checked){background:#294d40;border-color:#a0e6c9}
+#mod-choices span,#mod-choices em{grid-column:2;font:14px/1.5 system-ui;color:#c4cec7}
+#mod-choices em{color:#ffc383;font-weight:650}
+.all-controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+#review ul{padding:0;margin:12px 0 0}
+#review li{display:grid;grid-template-columns:185px 1fr;color:#ffd7a4;font-size:15px;padding:6px 0}
+#review code{color:#eee6d9;align-self:center}
+#commit label{display:flex;align-items:center;gap:10px;cursor:pointer}
+#commit input{flex:none}
+#install-status:empty{display:none}
+#web-install #install-status{margin-top:18px;background:#142320;padding:12px 16px;border-left:3px solid #a0e6c9;color:#c4ffe2}
+#web-install #install-status[data-state=error]{border-color:#ffac66;color:#ffcdab}
+@media(max-width:760px){
+  #web-install{padding:18px}
+  .install-start,#commit{flex-direction:column;align-items:stretch}
+  #web-install button:is(#choose-folder,#install-selected){min-width:0}
+  .folder-bar{flex-wrap:wrap}
+  #review li{grid-template-columns:1fr}
+}

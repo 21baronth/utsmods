@@ -34,7 +34,7 @@ def installer_box(api):
     data = fetch(asset)
     (directory / EXE).write_bytes(data)
     return f"""<div id="installer" class="installbox">
-    <div><h3>Choose your mods in one installer</h3>
+    <div><h3>Prefer an offline installer?</h3>
     <p>Pick any of the five mods or install them all. The app detects your game folder and adds the required patches. Unchecked mods stay installed.</p></div>
     <div class="get"><a download href="downloads/{EXE}">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download Windows installer</a>

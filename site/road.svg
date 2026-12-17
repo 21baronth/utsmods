@@ -1,17 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 360">
+<svg xmlns="http://www.w3.org/2000/svg" class="road" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1600 360">
 <defs>
-<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ee9252"/><stop offset=".63" stop-color="#ffd88b"/></linearGradient>
-<path id="pole" d="M-4 0l1-115h6L5 0M-24-100v-5h48v5" fill="#422e2c"/>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="var(--sky-top,#ee9252)"/><stop offset=".63" stop-color="var(--sky-base,#ffd88b)"/></linearGradient>
+<path id="pole" d="M-4 0l1-115h6L5 0M-24-100v-5h48v5" fill="var(--poles,#422e2c)"/>
 </defs>
 <rect width="1600" height="360" fill="url(#sky)"/>
-<circle cx="1190" cy="153" r="105" fill="#ffefaf"/>
-<path fill="#d77c46" d="M0 195l200 38 170-23 220 29 190-34 93 10 72-35 55-4 22-40 49-1 6 34 18 6 31 37 104 12 180-70 190 31v175H0"/>
-<path fill="#af5134" d="M0 170l86 9 42 48 270 19 221-13 148 15 257-20 145 15 100-48 30-90 86-5 16 54 26-7 17-87 89-5 18 90 49 27v188H0"/>
-<path fill="#733831" d="M1270 214l52-58 63-56 16 54 26-7 17-87 37 65 52-70 18 90 49 27v130z"/>
-<path fill="#ed904c" d="M0 254l490-5 528 7 582-19v123H0"/>
-<path fill="#a44a32" d="M0 269l867-8-578 32 491-10L0 353m1600-101-457 10 457 42"/>
-<path fill="#382e30" d="M1010 255h19l340 105H510z"/>
-<path fill="#ffd079" d="M1017 260h4l-4 6h-6m-8 9h9l-12 16h-17m-24 21h27l-31 48h-56"/>
+<g id="stars" fill="#fffae5"/>
+<g id="orb" transform="translate(1190 153)">
+<circle r="115" fill="var(--light,#ffefaf)" opacity=".13"/>
+<circle r="98" fill="var(--light,#ffefaf)"/>
+<g id="craters" opacity="0" fill="#bbcbe0">
+<circle cx="-37" cy="-35" r="17"/><circle cx="12" cy="-56" r="9"/><circle cx="39" cy="20" r="21"/><circle cx="12" cy="47" r="7"/>
+</g></g>
+<path fill="var(--distance,#d77c46)" d="M0 195l200 38 170-23 220 29 190-34 93 10 72-35 55-4 22-40 49-1 6 34 18 6 31 37 104 12 180-70 190 31v175H0"/>
+<path fill="var(--mesa,#af5134)" d="M0 170l86 9 42 48 270 19 221-13 148 15 257-20 145 15 100-48 30-90 86-5 16 54 26-7 17-87 89-5 18 90 49 27v188H0"/>
+<path fill="var(--rock,#733831)" d="M1270 214l52-58 63-56 16 54 26-7 17-87 37 65 52-70 18 90 49 27v130z"/>
+<path fill="var(--sand,#ed904c)" d="M0 254l490-5 528 7 582-19v123H0"/>
+<path fill="var(--shadow,#a44a32)" d="M0 269l867-8-578 32 491-10L0 353m1600-101-457 10 457 42"/>
+<path fill="var(--road,#382e30)" d="M1010 255h19l340 105H510z"/>
+<path fill="var(--lines,#ffd079)" d="M1017 260h4l-4 6h-6m-8 9h9l-12 16h-17m-24 21h27l-31 48h-56"/>
 <use href="#pole" transform="translate(1340 304) scale(1.45)"/><use href="#pole" transform="translate(1162 276) scale(.67)"/><use href="#pole" transform="translate(1092 265) scale(.32)"/>
-<path stroke="#422e2c" fill="none" stroke-width="2" d="M1092 232q35 0 70-25 78 14 178-52 133-6 260-123"/>
+<path stroke="var(--poles,#422e2c)" fill="none" stroke-width="2" d="M1092 232q35 0 70-25 78 14 178-52 133-6 260-123"/>
 </svg>

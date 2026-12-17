@@ -1,7 +1,7 @@
 from gallery import gallery
 from report_form import configure
 from packages import package, mirror_patches
-from compatibility import panel, finder
+from compatibility import panel, finder, browser_installer
 from windows import installer_box
 from reference import reference
 from guides import guides
@@ -45,6 +45,7 @@ def card(pair):
     def link(label,url):
         buttons.append(f'<a href="{escape(url)}">{escape(label)}</a>')
     version_info=integrity=''
+    download=None
     if web:
         link('Open editor ↗',f'https://{owner}.github.io/{repo}/'+web.lstrip('/'))
         for release in sorted(api(repo,'releases'),key=lambda r:r['published_at'] or '',reverse=True):
@@ -59,6 +60,7 @@ def card(pair):
             link('Windows source ZIP',base+'/archive/refs/heads/main.zip')
     else:
         pak,installer,version,digest,compatibility=package(repo,api)
+        download=(repo, dict(file=pak, version=version, digest=digest))
         version_info=f'<div class="version">{escape(version)}</div>'
         if compatibility:
             version_info+=f'<p>{escape(compatibility)}</p>'
@@ -102,10 +104,12 @@ def card(pair):
     Path(f'site/{slug}.html').write_text(before+body+page[page.index('<footer>'):],encoding='utf-8')
     return f"""<article class="project"><header><svg viewBox="0 0 24 24"><path d="{icons[i]}"/></svg>{kind}</header>
     <h3><a href="{slug}.html">{title}</a></h3><p>{desc}</p>{version_info}<div class="actions">{''.join(buttons)}</div>
-    <div class="links"><a class="guide" href="{slug}.html">View details →</a>{patch_link}<a href="{base}">GitHub ↗</a></div></article>"""
+    <div class="links"><a class="guide" href="{slug}.html">View details →</a>{patch_link}<a href="{base}">GitHub ↗</a></div></article>""",download
 
 page=configure(Path('template.html').read_text(encoding='utf-8-sig'))
 with ThreadPoolExecutor(5) as pool:
-    cards=list(pool.map(card,enumerate(projects)))
+    cards, downloads=zip(*pool.map(card,enumerate(projects)))
 mirror_patches()
+page=page.replace('ROADSCENE',Path('site/road.svg').read_text(encoding='utf-8'))
+page=page.replace('BROWSERINSTALLER',browser_installer(dict(d for d in downloads if d)))
 Path('site/index.html').write_text(page.replace('INSTALLERBOX',installer_box(api)).replace('PATCHFINDER',finder()).replace('MODCARDS',''.join(cards[:5])).replace('TOOLCARDS',''.join(cards[5:])),encoding='utf-8')

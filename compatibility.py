@@ -1,5 +1,6 @@
 """Manual downloads for the supported Windows release set."""
 from html import escape
+import json
 
 files = {'combined': 'UnderTheSand_BaronCombined_v36.1_35_P.pak',
  'trucks': 'UnderTheSand_Sierra_v1.1.1_UTTAFbeta15_34_P.pak',
@@ -73,12 +74,54 @@ def panel(repo):
     </div>'''
 
 
+def browser_installer(downloads):
+    """Embed the digests checked for this build, including shared patches."""
+    if set(downloads) != set(mods):
+        raise ValueError('Incomplete browser installer catalog')
+    catalog = {
+        'mods': {k: dict(downloads[k], title=name) for k, name in mods.items()},
+        'patches': {k: dict(file=name, digest=hashes[name], title=titles[k]) for k, name in files.items()}
+    }
+    data = json.dumps(catalog).replace('<', r'\u003c')
+    return f'''<section id="web-install" aria-labelledby="install-title">
+    <div class="install-start">
+      <div><h3 id="install-title">Install from your browser</h3>
+      <p id="pick-hint">Choose your <strong>UNDER the SAND</strong> folder. Select mods, review the matching patches and install them directly. Your files stay on this device.</p></div>
+      <button id="choose-folder" type="button" disabled aria-describedby="pick-hint">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6V4h7l2 3h11v13H2zM2 10h20"/></svg>Choose game folder</button>
+    </div>
+    <noscript>Enable JavaScript or use a Windows installer below.</noscript>
+    <div id="selection" hidden>
+      <div class="folder-bar"><strong id="folder-label"></strong><button type="button" id="forget-folder">Disconnect</button></div>
+      <fieldset><legend>Choose mods to install or update</legend>
+        <div id="mod-choices"></div>
+        <p>Unchecked mods stay installed. Patches include those mods too.</p>
+        <div class="all-controls"><button type="button" id="all-mods">Select all</button>
+          <button type="button" id="clear-mods">Clear selection</button></div>
+      </fieldset>
+      <div id="review" aria-live="polite"></div>
+      <div id="commit" hidden>
+        <label><input type="checkbox" id="closed"> I closed the game and backed up my saves.</label>
+        <button type="button" id="install-selected" disabled>Install selected mods</button>
+      </div>
+    </div>
+    <p id="install-status" role="status"></p>
+    <details><summary>Folder access, backups and recovery</summary>
+      <p>For Steam Update 36 on Windows. Use a desktop browser with folder write access, such as Chrome or Edge. If the browser blocks the game folder, use the Windows installer below.</p>
+      <p>Choose the game folder or its <code>UnderTheSandREDUX/Content</code> folder. The installer checks the original PAK and recognized mods in <code>Content/Paks</code>. Review the file list before allowing writes. Keep the tab open and avoid other installers until it finishes.</p>
+      <p>Back up <code>%LOCALAPPDATA%/UnderTheSandREDUX/Saved/SaveGames</code> separately. To undo an install with the game closed, remove the files listed as added or replaced and copy the previous PAKs from the indicated <code>Content/ModHubBackups</code> folder back into <code>Content/Paks</code>.</p>
+    </details>
+    <script id="mod-catalog" type="application/json">{data}</script>
+    <script type="module" src="installer.js"></script>
+    </section>'''
+
+
 def finder():
     choices = ''.join(f'<label><input type="checkbox" value="{key}"> {name}</label>'
                       for key, name in mods.items())
     return f'''<div id="patch-finder" class="patchbox">
     <h3>Manual PAKs and compatibility patches</h3>
-    <p>All Windows installers handle patches automatically. If you copy PAKs by hand, missing or conflicting patches can affect pickups, returning home and cat interactions.</p>
+    <p>Both the browser and Windows installers handle patches automatically. If you copy PAKs by hand, missing or conflicting patches can affect pickups, returning home and cat interactions.</p>
     <details><summary>Find my patches for a manual install</summary>
     <p>Choose every mod you use from the current releases below. Copy only the listed patches alongside the main PAKs.
     After changing mods, remove any patches no longer listed or run Repair.cmd from any current installer.</p>
@@ -86,4 +129,4 @@ def finder():
     <output aria-live="polite"></output>
     <noscript>Use the compatibility list on each mod page if JavaScript is disabled.</noscript>
     <div id="matches" hidden>{links(files)}</div>
-    </details></div><script src="patches.js" defer></script>'''
+    </details></div><script type="module" src="patches.js"></script>'''
