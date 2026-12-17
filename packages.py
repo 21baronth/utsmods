@@ -54,6 +54,9 @@ def package(repo,api):
     target=folder/f'{repo}_v{version}_Installer.zip'
     if original:
         target.write_bytes(original)
+        with ZipFile(target,'a',ZIP_DEFLATED) as z:
+            if 'MODDING_POLICY.md' not in z.namelist():
+                z.write('MODDING_POLICY.md')
     else:
         old={'utskangaroo':'CamperMini(?:_CollisionProfile)?','utsroadrituals':'(?:RoadRituals(?:_Standalone)?|Energized)'}.get(repo,prefix)
         retired=rf'^UnderTheSand_{old}_v[0-9][0-9a-z.-]*_\d+_P( \(\d+\))?\.pak$'
@@ -65,6 +68,7 @@ def package(repo,api):
             archive.writestr(name,data)
             archive.writestr('Install.cmd',CMD)
             archive.writestr('Install.ps1',script)
+            archive.write('MODDING_POLICY.md')
             archive.writestr('Readme.txt',f'Close the game and back up saves. Extract all files and run Install.cmd. Select your UNDER the SAND folder. Previous recognized versions go to UnderTheSandREDUX/Content/ModHubBackups. {note}\nManual install: copy only {name} to UnderTheSandREDUX/Content/Paks.\nSHA-256 {digest}\nInstaller built with OpenAI Codex (GPT-6).')
     print(repo,name,digest)
     return name,target.name,'v'+version+(' Public Beta' if repo=='utskangaroo' and r_is_beta(releases,asset) else ''),digest
@@ -105,5 +109,6 @@ def wagon(api):
             z.writestr(n,pak)
         z.writestr('Install.cmd',CMD)
         z.writestr('Install.ps1',script)
+        z.write('MODDING_POLICY.md')
         z.writestr('Readme.txt','Close the game and back up saves. Extract the whole archive and run Install.cmd. Do not copy all files into Paks. Check the selected return variant after installation. Previous Wagon files go to UnderTheSandREDUX/Content/ModHubBackups.')
     return name,target.name,'v'+version+' Test',digest
