@@ -53,6 +53,21 @@ footer{margin-top:48px;border-top:1px solid #444;justify-content:space-between;f
 .detail aside{border-left:3px solid #ffac66;padding:0 22px}
 @media(max-width:730px){.guidegrid{grid-template-columns:1fr}.back{margin:12px 0 28px}}
 .version{font:bold 14px monospace;color:#ffbf86;margin:auto 0 14px}.version+.actions{margin-top:0}
+.patchbox{background:#282723;border:1px solid #755334;border-left:4px solid #ffac66;border-radius:9px;padding:19px 22px;margin:22px 0}
+.patchbox h3,.detail .patchbox h2{font-size:21px;line-height:1.25;margin:0}
+.patchbox p{margin:8px 0 12px;max-width:92ch;color:#e1dccf}
+.patchbox a,.patchbox summary{color:#ffb578;font-weight:650;cursor:pointer}
+.patchbox fieldset{border:0;display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;padding:0;min-width:0}
+.patchbox legend{font-weight:bold;padding:0;margin:8px 0}
+.patchbox label{display:flex;gap:8px;align-items:center;cursor:pointer;font-size:15px;background:#383934;border:1px solid #57594f;padding:10px 12px;border-radius:6px;min-height:44px}
+.patchbox label:has(:checked){border-color:#ffac66;background:#403326}
+.patchbox input{width:18px;height:18px;margin:0;accent-color:#ffac66}
+.patchbox output{display:block;margin:16px 0 0;font-weight:650}
+.patchrow:not([hidden]){display:grid;grid-template-columns:minmax(205px,32%) 1fr;align-items:center;gap:16px;padding:12px 0 0;margin-top:12px;border-top:1px solid #524b40}
+.patchrow span{color:#dad6cb;font-size:15px}
+.patchrow a{display:inline-block;padding:5px 0}
+@media(max-width:730px){.patchbox{padding:16px}.patchrow:not([hidden]){grid-template-columns:1fr;gap:2px}.patchbox label{flex:1 0 130px}.patchbox summary{line-height:1.6}}
+
 </style>
 <nav><strong><b>///</b> BARON</strong><a href="#mods">Mods</a><a href="#tools">Tools</a><a href="https://github.com/21baronth/utsmods">GitHub ↗</a><div class="community">
 <a href="https://store.steampowered.com/app/1062960/">Steam Store ↗</a>
@@ -61,7 +76,7 @@ footer{margin-top:48px;border-top:1px solid #444;justify-content:space-between;f
 </div></nav>
 <div class="hero"><div class="intro"><span>UNDER the SAND</span><h1>Baron’s Mod Hub</h1></div></div>
 <main>
-<section id="mods"><h2>Mods</h2><div class="grid">MODCARDS</div></section>
+<section id="mods"><h2>Mods</h2>PATCHFINDER<div class="grid">MODCARDS</div></section>
 <section id="tools"><h2>Workshop tools</h2><div class="grid">TOOLCARDS</div></section>
 </main>
 <footer>Unofficial community projects by 21baronth<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3857664895">Modding Policy ↗</a><a href="https://github.com/21baronth/utsmods/issues">View bug reports ↗</a></footer>

@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 from urllib.request import urlopen
 from zipfile import ZipFile
+from compatibility import files, hashes, parents
 
 names = {
     'uttaf': 'BaronsUnderTheTweaksAndFixes',
@@ -13,7 +14,6 @@ names = {
     'utssierra': 'SIERRA98',
     'utswagon': 'Wagon',
 }
-variants = ('Stock', 'Sierra104', 'UTTAFBeta14or15')
 
 
 def fetch(asset):
@@ -31,23 +31,31 @@ def unpack(data, expected):
         return {Path(n).name: z.read(n) for n in expected}
 
 
-def verify(repo, tag, name, manual, installer):
-    files = ['Install.cmd', 'Install.ps1', 'MODDING_POLICY.md', 'Readme.txt']
-    if repo == 'utswagon':
-        main = f'UnderTheSand_Wagon_{tag}_23_P.pak'
-        patches = [f'ReturnHome/UnderTheSand_Wagon_Return_{v}_27_P.pak' for v in variants]
-        bundle = unpack(manual, [main, 'README.txt', 'MODDING_POLICY.md', *patches])
-        payload = {n: data for n, data in bundle.items() if n.endswith('.pak')}
-    else:
-        payload = {name: manual}
-    if repo == 'utssierra':
-        files.append('beta15.pak')
-    installed = unpack(installer, files + list(payload))
-    if any(installed[n] != data for n, data in payload.items()):
+def verify(repo, name, manual, installer, assets):
+    contents = ['Install.cmd', 'Repair.cmd', 'Install.ps1', 'MODDING_POLICY.md', 'Readme.txt', name]
+    installed = unpack(installer, contents + ['Patches/' + n for n in hashes])
+    if installed[name] != manual:
         raise ValueError(f'{repo} manual and installer PAKs differ')
+    for n, digest in hashes.items():
+        if sha256(installed[n]).hexdigest() != digest:
+            raise ValueError(f'Unexpected patch in {repo} installer: {n}')
+    for key in parents[repo]:
+        n = files[key]
+        if assets[n]['digest'] != 'sha256:' + hashes[n]:
+            raise ValueError(f'Patch differs in parent release: {repo}/{n}')
     for n, data in installed.items():
         if n.endswith('.pak') and bytes.fromhex('e1126f5a') not in data[-2048:]:
             raise ValueError(f'Invalid PAK footer in {n}')
+    return installed
+
+
+# Collect from one verified release per patch. Write once after all workers finish.
+mirrors = {}
+
+
+def mirror_patches():
+    for name in hashes:
+        (Path('site/downloads') / name).write_bytes(mirrors[name])
 
 
 def package(repo, api):
@@ -58,16 +66,32 @@ def package(repo, api):
     if not re.fullmatch(r'v\d+\.\d+\.\d+(?:-beta\d+(?:\.\d+)?)?', tag):
         raise ValueError(f'Unexpected version for {repo}')
     assets = {a['name']: a for a in release['assets'] if a['state'] == 'uploaded'}
-    suffix = r'Test\.zip' if repo == 'utswagon' else r'\d+_P\.pak'
+    suffix = r'\d+_P\.pak'
     pattern = rf'UnderTheSand_{names[repo]}_{re.escape(tag)}_{suffix}'
     name, = [n for n in assets if re.fullmatch(pattern, n)]
     setup = f'{repo}_{tag}_Installer.zip'
     manual, installer = fetch(assets[name]), fetch(assets[setup])
-    verify(repo, tag, name, manual, installer)
+    installed = verify(repo, name, manual, installer, assets)
+    for key in parents[repo]:
+        n = files[key]
+        if repo == next(r for r in parents if key in parents[r]):
+            if fetch(assets[n]) != installed[n]:
+                raise ValueError(f'Manual patch differs from installer: {n}')
+            mirrors[n] = installed[n]
     folder = Path('site/downloads')
     folder.mkdir(exist_ok=True)
     (folder / name).write_bytes(manual)
     (folder / setup).write_bytes(installer)
+    # Preserve existing Wagon bundle bookmarks, including the original return variants.
+    bundle_name = f'UnderTheSand_Wagon_{tag}_Test.zip'
+    if repo == 'utswagon' and bundle_name in assets:
+        data = fetch(assets[bundle_name])
+        returns = ['ReturnHome/' + files[k] for k in ('stock', 'sierra', 'tweaks')]
+        bundle = unpack(data, [name, 'README.txt', 'MODDING_POLICY.md', *returns])
+        for n, pak in bundle.items():
+            if n.endswith('.pak') and pak != installed[n]:
+                raise ValueError(f'Inconsistent Wagon bundle: {n}')
+        (folder / bundle_name).write_bytes(data)
     version = tag + {'utskangaroo': ' Public Beta', 'utswagon': ' Test'}.get(repo, '')
     build = re.search(r'Update (\d+) \(Windows build (\d+)\)', release['body'] or '')
     compatibility = f'Update {build[1]} · Steam build {build[2]}' if build else ''

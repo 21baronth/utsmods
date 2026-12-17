@@ -1,6 +1,7 @@
 from gallery import gallery
 from report_form import configure
-from packages import package
+from packages import package, mirror_patches
+from compatibility import panel, finder
 from reference import reference
 from guides import guides
 import json, os, re
@@ -63,15 +64,20 @@ def card(pair):
         buttons=[f'<a href="downloads/{file}" download>{label}</a>' for file,label in [(pak,'PAK'),(installer,'Installer')]]
         integrity=f'<details><summary>Manual download filename and SHA-256</summary><p><code>{pak}</code></p><code>{digest}</code></details>'
     slug,features,steps,note=guides[repo]
-    if not web and repo!='utswagon':
+    if not web:
         steps=[
-            'Close the game and back up %LOCALAPPDATA%/UnderTheSandREDUX/Saved/SaveGames. Choose one installation method below.',
-            'Installer · Extract the entire ZIP and run Install.cmd. Select your UNDER the SAND folder if prompted. Recognized older versions are backed up outside Paks.',
-            'Manual PAK · Move older versions out of UnderTheSandREDUX/Content/Paks, then copy the downloaded PAK there without renaming it.',
-            {'utssierra':'If you use UTTAF Beta 15 or 15.1, install it before running the SIERRA installer. The manual PAK contains the standalone trucks only.',
-             'uttaf':'Install UTTAF first. With SIERRA, run the SIERRA 1.1.1 installer afterward.',
-             'utskangaroo':'Remove leftover CamperMini_CollisionProfile files. On foot, press Ctrl+Y on level ground with 10 metres clear ahead.',
-             'utsroadrituals':'Remove any leftover Energized PAKs. Press B in the garage to open the handbook.'}[repo]]
+            'Close the game and back up %LOCALAPPDATA%/UnderTheSandREDUX/Saved/SaveGames.',
+            'Installer · Extract each ZIP into its own folder and run Install.cmd. Install your mods in any order. Keep the Patches folder beside Install.cmd.',
+            'Manual · Move old versions outside Paks. Copy the main PAK and only the matching patches into UnderTheSandREDUX/Content/Paks. Keep their original names.',
+            'Run Repair.cmd from any current installer after changing mods by hand. Previous files are backed up under Content/ModHubBackups.']
+        if repo=='utswagon':
+            steps.append('On foot, face open ground and press Ctrl+1 for the Outback or Ctrl+4 for the Huntress.')
+        elif repo=='utskangaroo':
+            steps.append('On foot, press Ctrl+Y on level ground with 10 metres clear ahead.')
+        elif repo=='utsroadrituals':
+            steps.append('Press B in the garage to open the handbook.')
+    patch_panel=panel(repo) if not web else ''
+    patch_link=f'<a class="guide" href="{slug}.html#patches">Compatibility PAKs ↓</a>' if not web else ''
     def items(lines):
         return ''.join(f'<li>{escape(line)}</li>' for line in lines)
     credits='<p class="model-link"><a href="#credits">Model credits ↓</a></p>' if repo in ('utswagon','utssierra','utskangaroo') else ''
@@ -81,7 +87,7 @@ def card(pair):
     <header><svg viewBox="0 0 24 24"><path d="{icons[i]}"/></svg>{kind}</header>
     <h1>{title}</h1><p>{desc}</p>
     {version_info}<div class="actions">{''.join(buttons)}</div>
-    {integrity}{credits}{gallery(repo)}<div class="guidegrid"><article><h2>Features</h2><ul>{items(features)}</ul></article>
+    {patch_panel}{integrity}{credits}{gallery(repo)}<div class="guidegrid"><article><h2>Features</h2><ul>{items(features)}</ul></article>
     <article><h2>Getting started</h2><ol>{items(steps)}</ol></article></div>
     <aside><h2>Compatibility</h2><p>{escape(note)}</p>
     <p>Game folder <code>UnderTheSandREDUX/Content/Paks</code></p>
@@ -95,9 +101,10 @@ def card(pair):
     Path(f'site/{slug}.html').write_text(before+body+page[page.index('<footer>'):],encoding='utf-8')
     return f"""<article class="project"><header><svg viewBox="0 0 24 24"><path d="{icons[i]}"/></svg>{kind}</header>
     <h3><a href="{slug}.html">{title}</a></h3><p>{desc}</p>{version_info}<div class="actions">{''.join(buttons)}</div>
-    <div class="links"><a class="guide" href="{slug}.html">View details →</a><a href="{base}">GitHub ↗</a></div></article>"""
+    <div class="links"><a class="guide" href="{slug}.html">View details →</a>{patch_link}<a href="{base}">GitHub ↗</a></div></article>"""
 
 page=configure(Path('template.html').read_text(encoding='utf-8-sig'))
 with ThreadPoolExecutor(5) as pool:
     cards=list(pool.map(card,enumerate(projects)))
-Path('site/index.html').write_text(page.replace('MODCARDS',''.join(cards[:5])).replace('TOOLCARDS',''.join(cards[5:])),encoding='utf-8')
+mirror_patches()
+Path('site/index.html').write_text(page.replace('PATCHFINDER',finder()).replace('MODCARDS',''.join(cards[:5])).replace('TOOLCARDS',''.join(cards[5:])),encoding='utf-8')
