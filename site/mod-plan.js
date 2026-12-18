@@ -34,6 +34,7 @@ export function identify(file) {
   const match = /^UnderTheSand_(.+)_P(?:\s*\(\d+\))?\.pak$/i.exec(file)
   if (!match) return null
   const key = match[1]
+  if (/^BaronInstalledMods_40$/i.test(key)) return {kind:'patch', id:'menu'}
   if (patch.test(key)) return {kind:'patch'}
   for (const [id, pattern] of Object.entries(builds)) {
     if (pattern.test(key)) return {kind:'mod', id}
@@ -58,6 +59,7 @@ export function plan(catalog, files, selected) {
       } else kept.push(mod)
     }
   }
+  if (active.size) desired.push(catalog.menu)
   const patches = [...requiredPatches(active)].map(key => catalog.patches[key])
   for (const item of [...desired, ...patches]) {
     const index = previous.findIndex(f => f.file.toLowerCase() === item.file.toLowerCase())

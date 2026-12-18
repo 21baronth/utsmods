@@ -11,7 +11,7 @@ import sys
 from compatibility import mods
 from guides import guides
 from packages import api, describe, fetch, mirror_patches, package
-from windows import BUILDER, current, marker, snapshot, verified_asset
+from windows import BUILDER, check_companions, current, marker, snapshot, verified_asset
 
 REPO = '21baronth/utsmods'
 STAGE = Path('.offline-stage')
@@ -90,15 +90,21 @@ def publish():
     data = exe.read_bytes()
     if not data.startswith(b'MZ'):
         raise ValueError('Missing tested Windows installer')
+    checked = check_companions(saved, STAGE, lambda n: (STAGE / n).read_bytes())
     body = notes(saved, exe.name, sha256(data).hexdigest())
     tag = 'installer-v' + version
-    # GitHub stages the asset on a draft before publishing it.
-    subprocess.run(['gh','release','create',tag,str(exe),'--repo',REPO,'--latest',
+    # Upload only the validated outputs. The input PAKs and build files stay local.
+    subprocess.run(['gh','release','create',tag,str(exe),*[str(STAGE / n) for n in checked],
+                    '--repo',REPO,'--latest',
                     '--title',f'Baron’s Mod Installer {version} · Windows',
                     '--notes-file','-'], input=body.encode('utf8'), check=True)
     published = api('utsmods','releases/tags/'+tag)
     if published['draft'] or marker(saved) not in published['body'] or fetch(verified_asset(published)) != data:
         raise RuntimeError('Published installer verification failed')
+    assets = {a['name']: a for a in published['assets'] if a['state'] == 'uploaded'}
+    for name, content in checked.items():
+        if fetch(assets[name]) != content:
+            raise RuntimeError('Published asset differs from the tested file: ' + name)
     print('Published and downloaded verified build', version)
 
 

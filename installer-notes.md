@@ -1,5 +1,9 @@
 Choose any of the five mods in one offline Windows app. The installer detects your Steam game folder, displays existing mods and selects the required compatibility PAKs. It installs or updates only the mods you check and backs up replaced files under `UnderTheSandREDUX/Content/ModHubBackups`.
 
+The in-game main menu lists the supported mods it detects, with versions for matching filenames. Compatibility patches stay out of the list. All five individual installer ZIPs include the same menu file.
+
+Already installed the mods? Close the game and run Repair.cmd from any new ZIP. For a manual update, copy one [menu PAK](https://21baronth.github.io/utsmods/downloads/UnderTheSand_BaronInstalledMods_40_P.pak) into `UnderTheSandREDUX/Content/Paks`. Keep the mod filenames unchanged. Remove the menu PAK with the last supported mod.
+
 ## Getting started
 
 1. Close the game and back up `%LOCALAPPDATA%/UnderTheSandREDUX/Saved/SaveGames`.

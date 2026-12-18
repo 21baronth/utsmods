@@ -99,10 +99,10 @@ if (!supported) {
   pick.hidden = true
   el('pick-hint').textContent = 'For direct installation, open this site in desktop Chrome or Edge on Windows. You can also download the offline installer or individual PAKs.'
 } else {
-  for (const [kind, items] of [['mod',catalog.mods],['patch',catalog.patches]]) {
+  for (const [kind, items] of [['mod',catalog.mods],['patch',{...catalog.patches, menu:catalog.menu}]]) {
     for (const [key,item] of Object.entries(items)) {
       const type = identify(item.file)
-      if (type?.kind !== kind || (kind === 'mod' && type.id !== key) || !/^[a-f0-9]{64}$/.test(item.digest)) {
+      if (type?.kind !== kind || ((kind === 'mod' || key === 'menu') && type.id !== key) || !/^[a-f0-9]{64}$/.test(item.digest)) {
         display('Unsupported catalog. Please use a Windows installer below.', 'error')
         throw new Error('Invalid mod catalog')
       }

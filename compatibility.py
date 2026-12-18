@@ -2,6 +2,13 @@
 from html import escape
 import json
 
+MENU = 'UnderTheSand_BaronInstalledMods_40_P.pak'
+
+
+def menu_link():
+    return f'''<p><a download href="downloads/{MENU}">In-game mod list PAK ↓</a> · All installers include it. For manual installs, add one copy to <code>Content/Paks</code> to see installed Baron mods on the main menu. Keep the original filenames for versions. Remove it with the last mod.</p>'''
+
+
 files = {'combined': 'UnderTheSand_BaronCombined_v36.1_35_P.pak',
  'trucks': 'UnderTheSand_Sierra_v1.1.1_UTTAFbeta15_34_P.pak',
  'stock': 'UnderTheSand_Wagon_Return_Stock_27_P.pak',
@@ -69,16 +76,18 @@ def panel(repo):
     return f'''<div id="patches" class="patchbox">
     <h2>Compatibility patches</h2>
     <p><b>Manual installation warning</b> · {escape(warnings[repo])}</p>
-    <p>Installer 1.1.0 handles these files in any order. Run Repair.cmd after adding or removing mods by hand. <a href="./#patch-finder">Find patches for your setup →</a></p>
+    <p>Installer 1.1.1 handles these files in any order. Run Repair.cmd after adding or removing mods by hand. <a href="./#patch-finder">Find patches for your setup →</a></p>
+    {menu_link()}
     {links(parents[repo])}
     </div>'''
 
 
-def browser_installer(downloads):
+def browser_installer(downloads, menu_digest):
     """Embed the digests checked for this build, including shared patches."""
     if set(downloads) != set(mods):
         raise ValueError('Incomplete browser installer catalog')
     catalog = {
+        'menu': dict(file=MENU, digest=menu_digest, title='In-game mod list'),
         'mods': {k: dict(downloads[k], title=name) for k, name in mods.items()},
         'patches': {k: dict(file=name, digest=hashes[name], title=titles[k]) for k, name in files.items()}
     }
@@ -96,7 +105,7 @@ def browser_installer(downloads):
       <fieldset><legend>Choose mods to install or update</legend>
         <p>We recommend <strong>Under the Tweaks and Fixes (UTTAF)</strong> as a base for game fixes and improvements. The other four mods also work without it.</p>
         <div id="mod-choices"></div>
-        <p>Unchecked mods stay installed. Patches include those mods too.</p>
+        <p>Unchecked mods stay installed. The installer includes the main menu list and matching patches.</p>
         <div class="all-controls"><button type="button" id="all-mods">Select all</button>
           <button type="button" id="clear-mods">Clear selection</button></div>
       </fieldset>
@@ -122,7 +131,8 @@ def finder():
                       for key, name in mods.items())
     return f'''<div id="patch-finder" class="patchbox">
     <h3>Manual PAKs</h3>
-    <p>Both installers include required patches. For manual installs, missing or conflicting patches can affect pickups, returning home and cat interactions.</p>
+    {menu_link()}
+    <p>All installers include required patches. For manual installs, missing or conflicting patches can affect pickups, returning home and cat interactions.</p>
     <details><summary>Find compatibility patches</summary>
     <p>Choose every mod you use from the current releases. Copy only the listed patches alongside the main PAKs.
     After changing mods, remove any patches no longer listed or run Repair.cmd from any current installer.</p>

@@ -13,6 +13,12 @@
 
 The Hub checks recognized top-level PAKs locally and verifies downloads and writes with SHA-256. It leaves unrelated files alone. For each install, `UnderTheSandREDUX/Content/ModHubBackups/Web-…` contains `Changes.txt` and any PAKs replaced or retired. To undo the most recent install, close the game, remove the installed files listed in that receipt from `Content/Paks` and copy the backed-up PAKs into `Content/Paks`.
 
+## In-game mod list
+
+The browser installer, offline EXE and all five individual installers include the main menu list. It detects the supported mods when the game opens and shows versions for recognized filenames. It leaves compatibility patches out of the list.
+
+For an existing install, close the game and run Repair.cmd from a current ZIP. To update manually, put one [menu PAK](https://21baronth.github.io/utsmods/downloads/UnderTheSand_BaronInstalledMods_40_P.pak) in UnderTheSandREDUX/Content/Paks. Keep the original filenames. Remove the menu PAK when you remove the last mod. Other mods that override the same menu can conflict.
+
 ## Windows installer
 
 [Download the current offline installer](https://21baronth.github.io/utsmods/#installer) · [Release notes, checksum and credits](https://github.com/21baronth/utsmods/releases/latest)
@@ -27,9 +33,9 @@ Use Python 3.10+ with python -m pip install -r requirements.txt, then python bui
 
 The [Refresh catalog workflow](https://github.com/21baronth/utsmods/actions/workflows/pages.yml) checks the five mod repositories every 15 minutes, on pushes to main and on manual runs. It includes published prereleases. Drafts are ignored. It refreshes the entire site at minute 23 each hour, on pushes, on manual runs and after each new installer.
 
-Publish each complete mod release with its main PAK, matching installer ZIP, parent patches and Steam build in the release notes. When the versions or PAK checksums change, the workflow verifies all five packages, rebuilds on Windows and tests all 32 selections. It checks for newer releases again before publishing a versioned EXE with credits and SHA-256. The Hub verifies the download before deployment. A failed build leaves the previous site online. Fix the release and rerun the workflow or let the next check pick it up.
+Publish each complete mod release with its main PAK, matching installer ZIP, parent patches and Steam build in the release notes. When the versions or PAK checksums change, the workflow verifies all five packages, rebuilds on Windows and tests all 32 selections. It checks for newer releases again before publishing a versioned EXE, the shared menu PAK and all five individual ZIPs with matching files. The Hub verifies the download before deployment. A failed build leaves the previous site online. Fix the release and rerun the workflow or let the next check pick it up.
 
-Each mod has a direct main PAK, a Windows installer and direct compatibility PAKs. [Select the installed mods](https://21baronth.github.io/utsmods/#patch-finder) before a manual install. Never copy every patch. Installer 1.1.0 installs the current releases in any order. Run Repair.cmd from any current installer after manual changes.
+Each mod has a direct main PAK, a Windows installer and direct compatibility PAKs. [Select the installed mods](https://21baronth.github.io/utsmods/#patch-finder) before a manual install. Never copy every patch. Installer 1.1.1 installs the current releases in any order. Run Repair.cmd from any current installer after manual changes.
 
 The installer release notes contain a machine-readable catalog checksum. Keep that line and the EXE checksum intact when editing notes. The private builder revision is pinned in windows.py. Change the revision for installer code changes. Ordinary mod updates need no edits to the Hub. The Hub mirrors the latest published releases, including public test builds. The build checks GitHub asset digests, ZIP contents, PAK footers, shared patch hashes and agreement between main and installer PAKs. Each parent release supplies its patches. Keep compatibility.py and site/mod-plan.js in sync with the Windows installers when supported combinations change. Missing or unexpected packages stop deployment.
 

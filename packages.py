@@ -5,7 +5,7 @@ from pathlib import Path
 import json, os, re
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
-from compatibility import files, hashes, parents
+from compatibility import MENU, files, hashes, parents
 
 names = {
     'uttaf': 'BaronsUnderTheTweaksAndFixes',
@@ -38,9 +38,15 @@ def unpack(data, expected):
         return {Path(n).name: z.read(n) for n in expected}
 
 
-def verify(repo, name, manual, installer, assets):
+def verify(repo, name, manual, installer, assets, menu=None):
     contents = ['Install.cmd', 'Repair.cmd', 'Install.ps1', 'MODDING_POLICY.md', 'Readme.txt', name]
+    # Older parent releases predate the shared menu. Hub ZIPs must match it exactly.
+    with ZipFile(BytesIO(installer)) as z:
+        if 'Patches/' + MENU in z.namelist():
+            contents.append('Patches/' + MENU)
     installed = unpack(installer, contents + ['Patches/' + n for n in hashes])
+    if menu is not None and installed.get(MENU) != menu:
+        raise ValueError(f'Missing or mismatched menu in {repo}')
     if installed[name] != manual:
         raise ValueError(f'{repo} manual and installer PAKs differ')
     for n, digest in hashes.items():
@@ -48,7 +54,7 @@ def verify(repo, name, manual, installer, assets):
             raise ValueError(f'Unexpected patch in {repo} installer: {n}')
     for key in parents[repo]:
         n = files[key]
-        if assets[n]['digest'] != 'sha256:' + hashes[n]:
+        if assets is not None and assets[n]['digest'] != 'sha256:' + hashes[n]:
             raise ValueError(f'Patch differs in parent release: {repo}/{n}')
     for n, data in installed.items():
         if n.endswith('.pak') and bytes.fromhex('e1126f5a') not in data[-2048:]:

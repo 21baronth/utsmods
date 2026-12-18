@@ -1,7 +1,8 @@
 from gallery import gallery
 from report_form import configure
 from packages import api, package, mirror_patches
-from compatibility import panel, finder, browser_installer
+from hashlib import sha256
+from compatibility import MENU, panel, finder, browser_installer
 from windows import installer_box
 from reference import reference
 from guides import guides
@@ -107,5 +108,7 @@ with ThreadPoolExecutor(5) as pool:
 mirror_patches()
 page=page.replace('ROADSCENE',Path('site/road.svg').read_text(encoding='utf-8'))
 catalog=dict(d for d in downloads if d)
-page=page.replace('BROWSERINSTALLER',browser_installer(catalog))
-Path('site/index.html').write_text(page.replace('INSTALLERBOX',installer_box(api, catalog)).replace('PATCHFINDER',finder()).replace('MODCARDS',''.join(cards[:5])).replace('TOOLCARDS',''.join(cards[5:])),encoding='utf-8')
+setup_box=installer_box(api, catalog)
+menu_digest=sha256((Path('site/downloads') / MENU).read_bytes()).hexdigest()
+page=page.replace('BROWSERINSTALLER',browser_installer(catalog, menu_digest))
+Path('site/index.html').write_text(page.replace('INSTALLERBOX',setup_box).replace('PATCHFINDER',finder()).replace('MODCARDS',''.join(cards[:5])).replace('TOOLCARDS',''.join(cards[5:])),encoding='utf-8')

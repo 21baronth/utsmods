@@ -3,10 +3,10 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
-from compatibility import mods, files, hashes
-from packages import fetch
+from compatibility import MENU, mods, files, hashes
+from packages import fetch, verify
 
-BUILDER = 'b6165fac43459e419c12ebd7f4f6a8f8c032e349'
+BUILDER = 'c067524a99a06e209c74ffdfc4168baed1e67a6f'
 
 
 def snapshot(downloads):
@@ -51,6 +51,27 @@ def verified_asset(release):
     return asset
 
 
+def companions(bundle):
+    return [MENU, *(f"{k}_{item['version'].split()[0]}_Installer.zip"
+                    for k, item in bundle['mods'].items())]
+
+
+def check_companions(bundle, folder, read):
+    names = companions(bundle)
+    menu = read(MENU)
+    if bytes.fromhex('e1126f5a') not in menu[-2048:]:
+        raise ValueError('Invalid mod list PAK')
+    checked = {MENU: menu}
+    for (key, item), name in zip(bundle['mods'].items(), names[1:], strict=True):
+        package = read(name)
+        main = (folder / item['file']).read_bytes()
+        if sha256(main).hexdigest() != item['digest']:
+            raise ValueError('Main PAK changed for ' + key)
+        verify(key, item['file'], main, package, None, menu)
+        checked[name] = package
+    return checked
+
+
 def installer_box(api, downloads):
     bundle = snapshot(downloads)
     _, release = current(api)
@@ -62,10 +83,15 @@ def installer_box(api, downloads):
     exe, digest = asset['name'], asset['digest'].removeprefix('sha256:')
     update = bundle['game'][0]
     data = fetch(asset)
-    (Path('site/downloads') / exe).write_bytes(data)
+    folder = Path('site/downloads')
+    assets = {a['name']: a for a in release['assets'] if a['state'] == 'uploaded'}
+    checked = check_companions(bundle, folder, lambda n: fetch(assets[n]))
+    for name, content in checked.items():
+        (folder / name).write_bytes(content)
+    (folder / exe).write_bytes(data)
     return f"""<div id="installer" class="installbox">
     <div><h3>Offline installer</h3>
-    <p>Choose any of the five mods. The installer finds your game folder and adds the required patches. Unchecked mods stay installed.</p></div>
+    <p>Choose any of the five mods. The installer finds your game folder and adds the in-game mod list and required patches. Unchecked mods stay installed.</p></div>
     <div class="get"><a download href="downloads/{exe}">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download Windows installer</a>
     <span>Offline EXE · v{version} · {len(data)/1000000:.1f} MB · Update {update}</span></div>

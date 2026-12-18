@@ -25,10 +25,12 @@ const expected = [
 const stock = 'UnderTheSandREDUX-WindowsNoEditor.pak'
 const custom = 'UnderTheSand_MyCar_42_P.pak'
 const assets = new Map()
-for (const entry of [...Object.values(catalog.mods), ...Object.values(catalog.patches)]) {
+for (const entry of [...Object.values(catalog.mods), ...Object.values(catalog.patches), catalog.menu]) {
   assert(identify(entry.file))
   assets.set(entry.file, await readFile(new URL('downloads/'+entry.file, site)))
 }
+const menuCopy = catalog.menu.file.replace('.pak',' (1).pak')
+assert.deepEqual(identify(menuCopy), {kind:'patch', id:'menu'})
 let brokenDownload
 globalThis.fetch = async url => {
   const name = decodeURIComponent(url.slice('downloads/'.length))
@@ -102,6 +104,7 @@ for (const [mask, patches] of expected.entries()) {
   }
   assert(await apply(game,mods))
   const names = [...mods].map(id => catalog.mods[id].file)
+  names.push(catalog.menu.file)
   for (const key of patches.split('+').filter(Boolean)) names.push(catalog.patches[key].file)
   assert.deepEqual([...game.paks.children.keys()].sort(), [stock,custom,...names].sort())
   assert.equal(await apply(game,mods), null)
@@ -145,7 +148,15 @@ assert.equal(await backup.text(duplicate),'duplicate')
 assert((await backup.text('Changes.txt')).includes(duplicate))
 assert(!paks.children.has(duplicate))
 assert(paks.children.has(catalog.patches.stock.file))
+paks.add(menuCopy,'duplicate')
+paks.add(catalog.menu.file,'stale menu')
+brokenDownload = catalog.menu.file
+await assert.rejects(apply(game,tweaksOnly), /verification failed/)
+assert.equal(await paks.text(catalog.menu.file),'stale menu')
+brokenDownload = null
 await apply(game,tweaksOnly)
+assert(!paks.children.has(menuCopy))
+assert.equal(await apply(game,tweaksOnly), null)
 assert(paks.children.has(wagon))
 assert(!paks.children.has(catalog.patches.stock.file))
 assert(paks.children.has(catalog.patches.tweaks.file))

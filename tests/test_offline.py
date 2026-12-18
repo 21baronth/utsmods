@@ -6,7 +6,10 @@ from unittest.mock import patch
 
 import offline
 from packages import names
-from windows import marker
+from windows import marker, companions, MENU
+from packages import verify
+from io import BytesIO
+from zipfile import ZipFile
 
 
 def release(key, tag='v1.0.0'):
@@ -58,6 +61,34 @@ class ReleaseTest(unittest.TestCase):
         item['assets'].pop()
         with self.assertRaises(ValueError):
             offline.catalog(self.read)
+
+    def test_menu_stays_separate_from_compatibility_patches(self):
+        files = companions(self.before)
+        self.assertEqual(files[0], MENU)
+        self.assertEqual(len(set(files)), 6)
+        self.assertIn('utswagon_v1.0.0_Installer.zip', files)
+        self.assertEqual(len(self.before['patches']), 7)
+
+    def test_generated_installers_require_the_same_menu(self):
+        footer = bytes.fromhex('e1126f5a')
+        main = b'main' + footer
+        menu = b'menu' + footer
+        def package(extra):
+            stream = BytesIO()
+            with ZipFile(stream, 'w') as z:
+                z.writestr('mod.pak', main)
+                for name in ['Install.cmd', 'Repair.cmd', 'Install.ps1', 'MODDING_POLICY.md', 'Readme.txt']:
+                    z.writestr(name, b'test')
+                for name, data in extra.items():
+                    z.writestr('Patches/' + name, data)
+            return stream.getvalue()
+        with patch('packages.hashes', {}):
+            args = ('uttaf', 'mod.pak', main)
+            verify(*args, package({}), None)
+            verify(*args, package({MENU: menu}), None, menu)
+            for other in [{}, {MENU: footer}, {MENU: menu, 'extra': b'other'}]:
+                with self.assertRaises(ValueError):
+                    verify(*args, package(other), None, menu)
 
     def test_changed_while_building(self):
         newer = deepcopy(self.before)
