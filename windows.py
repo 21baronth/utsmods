@@ -1,46 +1,75 @@
-"""Expose the offline Windows build only while its payload matches the catalog."""
+"""Match one published offline EXE to the complete, verified catalog."""
 from hashlib import sha256
+import json
 from pathlib import Path
+import re
+from compatibility import mods, files, hashes
 from packages import fetch
 
-VERSION = '1.0.1'
-TAG = f'installer-v{VERSION}'
-EXE = f'Baron-Mod-Installer-{VERSION}.exe'
-DIGEST = '7f30c23eb58c2b167c5f801194421dd6e03d301cc9aaff6fcfae0debb3f39b94'
-PAYLOAD = {
-    "UnderTheSand_BaronsUnderTheTweaksAndFixes_v2.0.0-beta15.1_26_P.pak": "7b7ea978063d2ad7d9ff1e1912d1fb34712613cafa5a2d727ec7b23676254e2d",
-    "UnderTheSand_SIERRA98_v1.1.1_2_P.pak": "270092d9a0146e8024cd58b1cdd0ed776719cc7cda7398c1fbe665df2d274368",
-    "UnderTheSand_Wagon_v0.3.11_23_P.pak": "b370bbc3b48c04269babb1fe183d8861f294778651f9f72c6ab259501d0e4421",
-    "UnderTheSand_CamperMini_v0.5.1_27_P.pak": "8bcce79902f327fd2945bcd5a7bb4ae9baef7df1afa9c58e28d13a7460dfba6f",
-    "UnderTheSand_RoadRituals_Standalone_v0.9.2_1_P.pak": "73bf60c95aa7b17c64cbe159b33831fe272ca77b8efa6dbafd50762115a2bd24",
-    "UnderTheSand_BaronCombined_v36.1_35_P.pak": "54f835fab410074c3ef94a1732c20602977e775be56d788b42dd425c7da35ee8",
-    "UnderTheSand_Sierra_v1.1.1_UTTAFbeta15_34_P.pak": "b059f56fe335be61362e02a0c375a6058f286cdcbd3efbdb982f9317ea7f3b86",
-    "UnderTheSand_Wagon_Return_Stock_27_P.pak": "1b4af2d5638130e193be72d118873b0a225aebe9403dc4256d2345bbda443a9d",
-    "UnderTheSand_Wagon_Return_UTTAFBeta14or15_27_P.pak": "5d41ca2a6db97ecd1a2303db22609c2c9bbb6adc9826fc5907901d87c69854ec",
-    "UnderTheSand_Wagon_Return_Sierra104_27_P.pak": "d74a0d079355c3556b4fca00beb1ba93ab8179615938512456ab328b6fa26d00",
-    "UnderTheSand_Wagon_Kangaroo_v36.1_35_P.pak": "cc54447454e75e51eab2968df8d48ad60d00939270be4993981112ee70d3b726",
-    "UnderTheSand_RoadRituals_Kangaroo_v36.1_36_P.pak": "65152b63389375fc24ca40dab5b434000a8f55279bb80e3acd0884e5688d9f1c"
-}
+BUILDER = 'b6165fac43459e419c12ebd7f4f6a8f8c032e349'
 
 
-def installer_box(api):
-    directory = Path('site/downloads')
-    if any(not (directory / name).is_file() or sha256((directory / name).read_bytes()).hexdigest() != digest
-           for name, digest in PAYLOAD.items()):
-        return '<p>For the current versions, use the individual mod installers.</p>'
-    release = api('utsmods', 'releases/tags/' + TAG)
-    asset, = [a for a in release['assets'] if a['name'] == EXE and a['state'] == 'uploaded']
-    if release['draft'] or asset['digest'] != 'sha256:' + DIGEST:
-        raise ValueError('Unverified Windows installer')
+def snapshot(downloads):
+    if set(downloads) != set(mods):
+        raise ValueError('Missing mod releases')
+    targets = {d['compatibility'] for d in downloads.values()}
+    game = re.fullmatch(r'Update (\d+) · Steam build (\d+)', next(iter(targets)))
+    if len(targets) != 1 or not game:
+        raise ValueError('All five releases must target the same Steam build')
+    return {
+        'builder': BUILDER,
+        'game': list(game.groups()),
+        'mods': {k: downloads[k] for k in mods},
+        'patches': {k: {'file': n, 'digest': hashes[n]} for k, n in files.items()},
+    }
+
+
+def marker(bundle):
+    # Include the row order, release tags, private builder revision and all PAK hashes.
+    key = json.dumps([list(bundle['mods']), bundle], sort_keys=True).encode()
+    return '<!-- offline-bundle-sha256 ' + sha256(key).hexdigest() + ' -->'
+
+
+def current(api):
+    found = {}
+    for release in api('utsmods', 'releases?per_page=100'):
+        match = re.fullmatch(r'installer-v1\.0\.(\d+)', release['tag_name'])
+        if match and not release['draft'] and not release['prerelease']:
+            found[int(match[1])] = release
+    if not found:
+        raise ValueError('Cannot determine the current installer version')
+    return max(found), found[max(found)]
+
+
+def verified_asset(release):
+    version = release['tag_name'].removeprefix('installer-v')
+    expected = f'Baron-Mod-Installer-{version}.exe'
+    asset, = [a for a in release['assets'] if a['name'] == expected and a['state'] == 'uploaded']
+    digest = asset['digest'].removeprefix('sha256:')
+    if not re.fullmatch('[0-9a-f]{64}', digest) or f'`{digest}`' not in release['body']:
+        raise ValueError('Offline installer checksum differs from the release notes')
+    return asset
+
+
+def installer_box(api, downloads):
+    bundle = snapshot(downloads)
+    _, release = current(api)
+    if marker(bundle) not in release['body']:
+        raise ValueError('Offline installer rebuild required. Keeping the previous deployment.')
+    asset = verified_asset(release)
+    tag = release['tag_name']
+    version = tag.removeprefix('installer-v')
+    exe, digest = asset['name'], asset['digest'].removeprefix('sha256:')
+    update = bundle['game'][0]
     data = fetch(asset)
-    (directory / EXE).write_bytes(data)
+    (Path('site/downloads') / exe).write_bytes(data)
     return f"""<div id="installer" class="installbox">
     <div><h3>Offline installer</h3>
     <p>Choose any of the five mods. The installer finds your game folder and adds the required patches. Unchecked mods stay installed.</p></div>
-    <div class="get"><a download href="downloads/{EXE}">
+    <div class="get"><a download href="downloads/{exe}">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download Windows installer</a>
-    <span>Offline EXE · v{VERSION} · {len(data)/1000000:.1f} MB · Update 36</span></div>
+    <span>Offline EXE · v{version} · {len(data)/1000000:.1f} MB · Update {update}</span></div>
     <details><summary>How to install &amp; verify the download</summary>
     <p>Close the game and back up your saves. Run the downloaded file, confirm the game folder, choose your mods and click Install. No extraction is needed. The app backs up files it replaces in UnderTheSandREDUX/Content/ModHubBackups.</p>
-    <p>Requires .NET Framework 4.8. This executable is unsigned. Check the SHA-256 against the <a href="https://github.com/21baronth/utsmods/releases/tag/{TAG}">release notes and credits ↗</a>.</p>
-    <p><code>{DIGEST}</code></p></details></div>"""
+    <p>Requires .NET Framework 4.8. This executable is unsigned. Check the SHA-256 against the <a href="https://github.com/21baronth/utsmods/releases/tag/{tag}">release notes and credits ↗</a>.</p>
+    <p><code>{digest}</code></p></details></div>"""

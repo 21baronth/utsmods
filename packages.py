@@ -2,8 +2,8 @@
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
-import re
-from urllib.request import urlopen
+import json, os, re
+from urllib.request import Request, urlopen
 from zipfile import ZipFile
 from compatibility import files, hashes, parents
 
@@ -15,6 +15,13 @@ names = {
     'utswagon': 'Wagon',
 }
 
+
+def api(repo, path):
+    headers = {}
+    if os.getenv('GH_TOKEN'):
+        headers['Authorization'] = 'Bearer '+os.environ['GH_TOKEN']
+    with urlopen(Request(f'https://api.github.com/repos/21baronth/{repo}/{path}',headers=headers),timeout=30) as response:
+        return json.load(response)
 
 def fetch(asset):
     with urlopen(asset['browser_download_url'], timeout=90) as stream:
@@ -58,7 +65,7 @@ def mirror_patches():
         (Path('site/downloads') / name).write_bytes(mirrors[name])
 
 
-def package(repo, api):
+def describe(repo, api):
     # Prereleases include the public camper beta and Wagon test builds.
     releases = sorted(api(repo, 'releases'), key=lambda r: r['published_at'] or '', reverse=True)
     release = next(r for r in releases if not r['draft'] and r['published_at'])
@@ -70,6 +77,17 @@ def package(repo, api):
     pattern = rf'UnderTheSand_{names[repo]}_{re.escape(tag)}_{suffix}'
     name, = [n for n in assets if re.fullmatch(pattern, n)]
     setup = f'{repo}_{tag}_Installer.zip'
+    version = tag + {'utskangaroo': ' Public Beta', 'utswagon': ' Test'}.get(repo, '')
+    build = re.search(r'Update (\d+) \(Windows build (\d+)\)', release['body'] or '')
+    compatibility = f'Update {build[1]} · Steam build {build[2]}' if build else ''
+    if setup not in assets:
+        raise ValueError(f'Missing Windows installer for {repo} {tag}')
+    return assets, name, setup, version, compatibility
+
+
+def package(repo, api):
+    assets, name, setup, version, compatibility = describe(repo, api)
+    tag = version.split()[0]
     manual, installer = fetch(assets[name]), fetch(assets[setup])
     installed = verify(repo, name, manual, installer, assets)
     for key in parents[repo]:
@@ -92,7 +110,4 @@ def package(repo, api):
             if n.endswith('.pak') and pak != installed[n]:
                 raise ValueError(f'Inconsistent Wagon bundle: {n}')
         (folder / bundle_name).write_bytes(data)
-    version = tag + {'utskangaroo': ' Public Beta', 'utswagon': ' Test'}.get(repo, '')
-    build = re.search(r'Update (\d+) \(Windows build (\d+)\)', release['body'] or '')
-    compatibility = f'Update {build[1]} · Steam build {build[2]}' if build else ''
     return name, setup, version, sha256(manual).hexdigest(), compatibility

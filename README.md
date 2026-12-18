@@ -15,21 +15,23 @@ The Hub checks recognized top-level PAKs locally and verifies downloads and writ
 
 ## Windows installer
 
-[Download Baron’s Mod Installer 1.0.1](https://github.com/21baronth/utsmods/releases/download/installer-v1.0.1/Baron-Mod-Installer-1.0.1.exe) · [Release notes and credits](https://github.com/21baronth/utsmods/releases/tag/installer-v1.0.1)
+[Download the current offline installer](https://21baronth.github.io/utsmods/#installer) · [Release notes, checksum and credits](https://github.com/21baronth/utsmods/releases/latest)
 
-One offline Windows app includes the five Update 36 mods and their compatibility PAKs. Close the game and back up saves. Run the executable, confirm the game folder, choose the mods to install or update, then click Install. Unchecked mods stay installed. Requires .NET Framework 4.8. The application is unsigned.
+One offline Windows app includes the five mods and their compatibility PAKs. Close the game and back up saves. Run the executable, confirm the game folder, choose the mods to install or update, then click Install. Unchecked mods stay installed. Requires .NET Framework 4.8. The application is unsigned.
 
-SHA-256 • 7f30c23eb58c2b167c5f801194421dd6e03d301cc9aaff6fcfae0debb3f39b94
+Download a fresh copy for new releases. An EXE you already have works offline and keeps the versions it shipped with.
 
 ## Catalog maintenance
 
 Use Python 3.10+ with python -m pip install -r requirements.txt, then python build.py and python -m http.server --directory site. Set GH_TOKEN when running frequent builds to avoid anonymous API limits.
 
-The Pages workflow runs at minute 23 each hour, on pushes to main and manually. The previous deployment stays online if a build fails.
+The [Refresh catalog workflow](https://github.com/21baronth/utsmods/actions/workflows/pages.yml) checks the five mod repositories every 15 minutes, on pushes to main and on manual runs. It includes published prereleases. Drafts are ignored. It refreshes the entire site at minute 23 each hour, on pushes, on manual runs and after each new installer.
+
+Publish each complete mod release with its main PAK, matching installer ZIP, parent patches and Steam build in the release notes. When the versions or PAK checksums change, the workflow verifies all five packages, rebuilds on Windows and tests all 32 selections. It checks for newer releases again before publishing a versioned EXE with credits and SHA-256. The Hub verifies the download before deployment. A failed build leaves the previous site online. Fix the release and rerun the workflow or let the next check pick it up.
 
 Each mod has a direct main PAK, a Windows installer and direct compatibility PAKs. [Select the installed mods](https://21baronth.github.io/utsmods/#patch-finder) before a manual install. Never copy every patch. Installer 1.1.0 installs the current releases in any order. Run Repair.cmd from any current installer after manual changes.
 
-The homepage offers the all-in-one installer when its bundled PAK hashes match the current catalog. Update the release and SHA-256 pins in windows.py when rebuilding it. The Hub mirrors the latest published releases, including public test builds. The build checks GitHub asset digests, ZIP contents, PAK footers, shared patch hashes and agreement between main and installer PAKs. Each parent release supplies its patches. Keep compatibility.py and site/mod-plan.js in sync with the Windows installers when supported combinations change. Missing or unexpected packages stop deployment.
+The installer release notes contain a machine-readable catalog checksum. Keep that line and the EXE checksum intact when editing notes. The private builder revision is pinned in windows.py. Change the revision for installer code changes. Ordinary mod updates need no edits to the Hub. The Hub mirrors the latest published releases, including public test builds. The build checks GitHub asset digests, ZIP contents, PAK footers, shared patch hashes and agreement between main and installer PAKs. Each parent release supplies its patches. Keep compatibility.py and site/mod-plan.js in sync with the Windows installers when supported combinations change. Missing or unexpected packages stop deployment.
 
 After building the site, run `node tests/installer.mjs` with Node 24 to test the generated downloads, all 32 combinations, backup and rollback in an isolated in-memory folder.
 

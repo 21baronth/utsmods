@@ -2,6 +2,8 @@ site/index.html
 __pycache__/
 site/*.html
 site/downloads/
+.offline-stage/
+.offline-src/
 .wrangler/
 .dev.vars*
 .env*

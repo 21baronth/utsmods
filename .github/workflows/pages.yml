@@ -5,15 +5,73 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '23 * * * *'
+    - cron: '8,38,53 * * * *'
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      rebuild: ${{ steps.plan.outputs.rebuild }}
+      builder: ${{ steps.plan.outputs.builder }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p 'test_*.py'
+      - id: plan
+        run: python3 offline.py check
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  installer:
+    needs: check
+    if: needs.check.outputs.rebuild == 'yes'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Verify each mod release and prepare the installer
+        run: python offline.py prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Check out the pinned Windows builder
+        uses: actions/checkout@v7
+        with:
+          repository: 21baronth/utsmods-installer
+          ref: ${{ needs.check.outputs.builder }}
+          path: .offline-src
+          ssh-key: ${{ secrets.OFFLINE_BUILDER_READ_KEY }}
+          persist-credentials: false
+      - name: Compile and test all 32 selections in isolated folders
+        run: python .offline-src/build.py .offline-stage
+      - name: Recheck inputs and publish only the tested EXE
+        run: python offline.py publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   publish:
+    needs: [check, installer]
+    if: >-
+      !cancelled() && needs.check.result == 'success' &&
+      (needs.installer.result == 'success' ||
+      (needs.check.outputs.rebuild == 'no' &&
+      (github.event_name != 'schedule' || github.event.schedule == '23 * * * *')))
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -26,6 +84,7 @@ jobs:
       - run: python3 build.py
         env:
           GH_TOKEN: ${{ github.token }}
+      - run: node tests/installer.mjs
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
@@ -33,6 +92,3 @@ jobs:
         run: sleep 10
       - id: deploy
         uses: actions/deploy-pages@v5
-
-
-

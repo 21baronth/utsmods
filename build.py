@@ -1,14 +1,13 @@
 from gallery import gallery
 from report_form import configure
-from packages import package, mirror_patches
+from packages import api, package, mirror_patches
 from compatibility import panel, finder, browser_installer
 from windows import installer_box
 from reference import reference
 from guides import guides
-import json, os, re
+import re
 from html import escape
 from pathlib import Path
-from urllib.request import Request, urlopen
 from concurrent.futures import ThreadPoolExecutor
 
 owner = '21baronth'
@@ -30,13 +29,6 @@ icons = [
  'M21 4l-5 5-3-3 4-4a6 6 0 0 0-8 8L2 17l5 5 7-8a6 6 0 0 0 7-10z',
  'M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15',
  'M12 2l10 5v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10']
-
-def api(repo, path):
-    headers = {}
-    if os.getenv('GH_TOKEN'):
-        headers['Authorization'] = 'Bearer '+os.environ['GH_TOKEN']
-    with urlopen(Request(f'https://api.github.com/repos/{owner}/{repo}/{path}',headers=headers),timeout=30) as response:
-        return json.load(response)
 
 def card(pair):
     i,(repo,title,kind,desc,web) = pair
@@ -60,7 +52,7 @@ def card(pair):
             link('Windows source ZIP',base+'/archive/refs/heads/main.zip')
     else:
         pak,installer,version,digest,compatibility=package(repo,api)
-        download=(repo, dict(file=pak, version=version, digest=digest))
+        download=(repo, dict(file=pak, version=version, digest=digest, compatibility=compatibility))
         version_info=f'<span class="version">{escape(version)}</span>'
         if compatibility:
             version_info+=f'<span class="build">{escape(compatibility)}</span>'
@@ -114,5 +106,6 @@ with ThreadPoolExecutor(5) as pool:
     cards, downloads=zip(*pool.map(card,enumerate(projects)))
 mirror_patches()
 page=page.replace('ROADSCENE',Path('site/road.svg').read_text(encoding='utf-8'))
-page=page.replace('BROWSERINSTALLER',browser_installer(dict(d for d in downloads if d)))
-Path('site/index.html').write_text(page.replace('INSTALLERBOX',installer_box(api)).replace('PATCHFINDER',finder()).replace('MODCARDS',''.join(cards[:5])).replace('TOOLCARDS',''.join(cards[5:])),encoding='utf-8')
+catalog=dict(d for d in downloads if d)
+page=page.replace('BROWSERINSTALLER',browser_installer(catalog))
+Path('site/index.html').write_text(page.replace('INSTALLERBOX',installer_box(api, catalog)).replace('PATCHFINDER',finder()).replace('MODCARDS',''.join(cards[:5])).replace('TOOLCARDS',''.join(cards[5:])),encoding='utf-8')

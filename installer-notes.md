@@ -1,0 +1,28 @@
+Choose any of the five mods in one offline Windows app. The installer detects your Steam game folder, displays existing mods and selects the required compatibility PAKs. It installs or updates only the mods you check and backs up replaced files under `UnderTheSandREDUX/Content/ModHubBackups`.
+
+## Getting started
+
+1. Close the game and back up `%LOCALAPPDATA%/UnderTheSandREDUX/Saved/SaveGames`.
+2. Download **@EXE@**. This standalone executable is unsigned. Verify the SHA-256 below.
+3. Check the game folder, select your mods and click Install. No extraction or internet connection is needed.
+4. Open Help & credits for rollback instructions, attribution and policy details. The installer leaves unchecked mods installed. Avoid replacing newer releases with an older installer.
+
+Requires Windows with .NET Framework 4.8 and a purchased copy of UNDER the SAND, Steam Update @UPDATE@ (build @BUILD@). This is an unofficial community project. Read [IndieMax’s Modding Policy](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664895) and the [policy notice](https://github.com/21baronth/utsmods/blob/main/MODDING_POLICY.md).
+
+## Included versions
+
+@VERSIONS@
+
+All 31 nonempty selections passed file and patch checks in isolated folders. The installer also blocked the empty selection and passed repeat installation and backup checks.
+
+## Credits
+
+[Chevy Silverado 1500 1998 Offroader](https://sketchfab.com/3d-models/chevy-silverado-1500-1998-offroader-a860d3dda964454f8fc3c692bfd8cf08) by [David_Holiday](https://sketchfab.com/David_Holiday) • [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Baron adapted the model for Sierra, adjusting bodywork, separating moving parts and fitting it to the game’s vehicle system. No endorsement is implied.
+
+[Stylized Cartoon Wagon Car 80s](https://www.cgtrader.com/3d-models/car/car/stylized-cartoon-vagon-car-80s) and [Stylized Small Camper Trailer Classic](https://www.cgtrader.com/3d-models/vehicle/other/stylized-small-camper-trailer-classic) by [slvpnk](https://www.cgtrader.com/designers/slvpnk) on CGTrader, adapted by Baron for Wagon and Kangaroo.
+
+Mod design by Baron. Installer developed with OpenAI Codex (GPT-6). [Report a problem](https://21baronth.github.io/utsmods/report.html).
+
+SHA-256 for the Windows executable
+
+`@SHA@`
