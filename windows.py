@@ -3,9 +3,10 @@ from hashlib import sha256
 from pathlib import Path
 from packages import fetch
 
-TAG = 'installer-v1.0.0'
-EXE = 'Baron-Mod-Installer-1.0.0.exe'
-DIGEST = '1dbf122cadb66ea5c5841d857a92408141a4c96c25dcb7ed57d172e5f3b80cf8'
+VERSION = '1.0.1'
+TAG = f'installer-v{VERSION}'
+EXE = f'Baron-Mod-Installer-{VERSION}.exe'
+DIGEST = '7f30c23eb58c2b167c5f801194421dd6e03d301cc9aaff6fcfae0debb3f39b94'
 PAYLOAD = {
     "UnderTheSand_BaronsUnderTheTweaksAndFixes_v2.0.0-beta15.1_26_P.pak": "7b7ea978063d2ad7d9ff1e1912d1fb34712613cafa5a2d727ec7b23676254e2d",
     "UnderTheSand_SIERRA98_v1.1.1_2_P.pak": "270092d9a0146e8024cd58b1cdd0ed776719cc7cda7398c1fbe665df2d274368",
@@ -38,7 +39,7 @@ def installer_box(api):
     <p>Choose any of the five mods. The installer finds your game folder and adds the required patches. Unchecked mods stay installed.</p></div>
     <div class="get"><a download href="downloads/{EXE}">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download Windows installer</a>
-    <span>Offline EXE · v1.0.0 · {len(data)/1000000:.1f} MB · Update 36</span></div>
+    <span>Offline EXE · v{VERSION} · {len(data)/1000000:.1f} MB · Update 36</span></div>
     <details><summary>How to install &amp; verify the download</summary>
     <p>Close the game and back up your saves. Run the downloaded file, confirm the game folder, choose your mods and click Install. No extraction is needed. The app backs up files it replaces in UnderTheSandREDUX/Content/ModHubBackups.</p>
     <p>Requires .NET Framework 4.8. This executable is unsigned. Check the SHA-256 against the <a href="https://github.com/21baronth/utsmods/releases/tag/{TAG}">release notes and credits ↗</a>.</p>

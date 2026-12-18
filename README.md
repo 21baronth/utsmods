@@ -15,11 +15,11 @@ The Hub checks recognized top-level PAKs locally and verifies downloads and writ
 
 ## Windows installer
 
-[Download Baron’s Mod Installer 1.0.0](https://github.com/21baronth/utsmods/releases/download/installer-v1.0.0/Baron-Mod-Installer-1.0.0.exe) · [Release notes and credits](https://github.com/21baronth/utsmods/releases/tag/installer-v1.0.0)
+[Download Baron’s Mod Installer 1.0.1](https://github.com/21baronth/utsmods/releases/download/installer-v1.0.1/Baron-Mod-Installer-1.0.1.exe) · [Release notes and credits](https://github.com/21baronth/utsmods/releases/tag/installer-v1.0.1)
 
 One offline Windows app includes the five Update 36 mods and their compatibility PAKs. Close the game and back up saves. Run the executable, confirm the game folder, choose the mods to install or update, then click Install. Unchecked mods stay installed. Requires .NET Framework 4.8. The application is unsigned.
 
-SHA-256 • 1dbf122cadb66ea5c5841d857a92408141a4c96c25dcb7ed57d172e5f3b80cf8
+SHA-256 • 7f30c23eb58c2b167c5f801194421dd6e03d301cc9aaff6fcfae0debb3f39b94
 
 ## Catalog maintenance
 
