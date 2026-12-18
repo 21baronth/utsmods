@@ -163,3 +163,30 @@ assert(paks.children.has(catalog.patches.tweaks.file))
 paks.removeEntry(stock)
 await assert.rejects(locate(content), /Original game PAK/)
 console.log('Folder validation, corrupt download, changed files, rollback, backups and patch replacement passed')
+
+async function repair(game, set = new Set()) {
+  return install(game, catalog, set, await scan(game.paks), () => {}, true)
+}
+for (const [mask, patches] of expected.entries()) {
+  const game = await gameFolder()
+  const mods = new Set(keys.filter((_,i) => mask & (1<<i)))
+  if (mask) await apply(game,mods)
+  const {paks} = game
+  paks.add(catalog.menu.file,'leave menu alone')
+  for (const {file} of Object.values(catalog.patches)) {
+    if (paks.children.has(file)) paks.removeEntry(file)
+    else paks.add(file, 'obsolete')
+  }
+  paks.add(catalog.patches.combined.file.replace('.pak',' (1).pak'),'browser duplicate')
+  await assert.rejects(repair(game,wagonOnly), /cannot install mods/)
+  assert(await repair(game))
+  const wanted = [...mods].map(id => catalog.mods[id].file)
+  for (const key of patches.split('+').filter(Boolean)) wanted.push(catalog.patches[key].file)
+  assert.deepEqual([...paks.children.keys()].sort(),[stock,custom,catalog.menu.file,...wanted].sort())
+  assert.equal(await paks.text(catalog.menu.file),'leave menu alone')
+  assert.equal(await repair(game),null)
+  paks.add(wagon,'different build')
+  await assert.rejects(repair(game), /Repair stopped/)
+  assert.equal(await paks.text(wagon),'different build')
+}
+console.log('Patch-only browser repair passed all 32 combinations including orphaned patches')

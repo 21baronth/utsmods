@@ -6,6 +6,17 @@ const catalog = JSON.parse(el('mod-catalog').textContent)
 const pick = el('choose-folder'), choices = el('mod-choices'), status = el('install-status')
 const confirm = el('closed'), apply = el('install-selected')
 let game, files, pending = false
+const repairMode = new URLSearchParams(location.search).get('repair') === '1'
+if (repairMode) {
+  el('install-title').textContent = 'Repair compatibility patches'
+  el('pick-hint').textContent = 'Wait for the game to close. Choose your UNDER the SAND folder to review patch changes. Your mods and saves stay in place.'
+  el('selection').querySelector('fieldset').hidden = true
+  apply.textContent = 'Repair patches'
+  const normal = document.createElement('a')
+  normal.href = './#web-install'
+  normal.textContent = 'Switch to full installer'
+  el('pick-hint').after(normal)
+}
 
 function display(text, state = '') {
   status.textContent = text
@@ -38,6 +49,7 @@ function lock(value) {
   apply.disabled = value || !confirm.checked
 }
 function selected() {
+  if (repairMode) return new Set()
   return new Set(Array.from(choices.querySelectorAll(':checked'), box => box.value))
 }
 function node(tag, text) {
@@ -52,8 +64,8 @@ function review() {
   confirm.checked = false
   el('commit').hidden = apply.disabled = true
   display('')
-  if (!chosen.size) return
-  const result = plan(catalog, files, chosen)
+  if (!chosen.size && !repairMode) return
+  const result = plan(catalog, files, chosen, repairMode)
   if (result.issues.length) return display(result.issues.join(' '), 'error')
   const {patches, writes, previous, kept} = result
   panel.append(node('h4', 'Review changes'))
@@ -72,13 +84,13 @@ function review() {
     line.append(node('code',item.file))
     list.append(line)
   }
-  if (!list.children.length) return display('Your selection and its patches are up to date.', 'ok')
+  if (!list.children.length) return display(repairMode ? 'Compatibility patches are up to date. You can reopen the game.' : 'Your selection and its patches are up to date.', 'ok')
   panel.append(list)
   el('commit').hidden = false
 }
 function populate() {
   choices.replaceChildren()
-  for (const [id, item] of Object.entries(catalog.mods)) {
+  for (const [id, item] of Object.entries(repairMode ? {} : catalog.mods)) {
     const found = files.filter(f => f.kind === 'mod' && f.id === id)
     const current = found.length === 1 && found[0].digest === item.digest &&
       found[0].file.toLowerCase() === item.file.toLowerCase()
@@ -147,10 +159,11 @@ apply.onclick = async () => {
       throw new DOMException('Write permission denied.', 'NotAllowedError')
     const location = await navigator.locks.request('uts-mod-install', {ifAvailable:true}, lock => {
       if (!lock) throw new Error('An install is running in another tab.')
-      return install(game,catalog,chosen,files,display)
+      return install(game,catalog,chosen,files,display,repairMode)
     })
     reset()
-    display(location ? 'Installation verified. Find Changes.txt and any previous PAKs in '+location+'.' : 'Already up to date.', 'ok')
+    const done = repairMode ? 'Repair verified. You can reopen the game.' : 'Installation verified.'
+    display(location ? done+' Find Changes.txt and any previous PAKs in '+location+'.' : 'Already up to date.', 'ok')
   } catch (error) {
     reset()
     fail(error)

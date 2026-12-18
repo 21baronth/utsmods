@@ -1,6 +1,8 @@
 Choose any of the five mods in one offline Windows app. The installer detects your Steam game folder, displays existing mods and selects the required compatibility PAKs. It installs or updates only the mods you check and backs up replaced files under `UnderTheSandREDUX/Content/ModHubBackups`.
 
-The in-game main menu lists the supported mods it detects, with versions for matching filenames. An amber **PATCH WARNING** names missing or conflicting compatibility patches. The check covers the five supported mods and seven patches, including the Combined and Wagon return variants. It also flags common duplicate downloads. The warning leaves Play available and never changes files. Close the game and run Repair.cmd from an extracted, up-to-date individual mod ZIP to fix the patch selection. All five individual installer ZIPs include the same menu file.
+The in-game main menu lists the supported mods it detects, with versions for matching filenames. An amber **PATCH WARNING** names missing or conflicting compatibility patches. The check covers the five supported mods and seven patches, including the Combined and Wagon return variants. It also flags common duplicate downloads. Choose **Exit & Fix Patches** when the warning appears. The Windows installers place a versioned `BaronPatchRepair` app in `UnderTheSandREDUX/Content`. It runs only on request, waits for the game to close, backs up conflicts and restores required patches offline. Reopen the game after confirmation. Play stays available.
+
+Without the matching app, the button opens [Hub repair](https://21baronth.github.io/utsmods/?repair=1#web-install). Wait for the game to close, choose your folder in desktop Chrome or Edge, review changes and allow writes. Patch repair leaves mods and saves alone. If Windows blocks the app or a mod build differs, close the game and use the current Windows installer.
 
 Already installed the mods? Close the game and run Repair.cmd from any new ZIP. For a manual update, replace the [menu PAK](https://21baronth.github.io/utsmods/downloads/UnderTheSand_BaronInstalledMods_40_P.pak) in `UnderTheSandREDUX/Content/Paks`. Keep the mod filenames unchanged. Remove the menu PAK with the last supported mod.
 
@@ -17,7 +19,7 @@ Requires Windows with .NET Framework 4.8 and a purchased copy of UNDER the SAND,
 
 @VERSIONS@
 
-The compiled warning logic passed all 4,096 combinations of mods and compatibility patches. All 31 nonempty selections passed file and patch checks in isolated folders. The installer also blocked the empty selection and passed repeat installation and backup checks.
+The compiled warning logic passed all 4,096 combinations of mods and compatibility patches. All 32 patch repair combinations and all 31 nonempty selections passed file and patch checks in isolated folders. The installer also blocked the empty selection and passed repeat installation and backup checks.
 
 ## Credits
 

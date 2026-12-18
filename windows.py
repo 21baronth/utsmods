@@ -4,9 +4,9 @@ import json
 from pathlib import Path
 import re
 from compatibility import MENU, mods, files, hashes
-from packages import fetch, verify
+from packages import fetch, verify, unpack
 
-BUILDER = 'add7f3f1d7de138f1b763b99c6279ff4019830a7'
+BUILDER = '89e448c41ae97c12c165ae7c9bbefb3e63fb9a2a'
 
 
 def snapshot(downloads):
@@ -56,18 +56,31 @@ def companions(bundle):
                     for k, item in bundle['mods'].items())]
 
 
-def check_companions(bundle, folder, read):
+def check_companions(bundle, folder, read, installer=None, version=None):
     names = companions(bundle)
     menu = read(MENU)
     if bytes.fromhex('e1126f5a') not in menu[-2048:]:
         raise ValueError('Invalid mod list PAK')
     checked = {MENU: menu}
+    helper = None
+    if installer is not None:
+        app = f'BaronPatchRepair-{version}.exe'
+        payload = unpack(installer, [app, MENU, *hashes, *(item['file'] for item in bundle['mods'].values())])
+        if payload[MENU] != menu or any(sha256(payload[n]).hexdigest() != digest for n, digest in hashes.items()):
+            raise ValueError('Windows installer and Hub patches differ')
+        helper = (app, payload[app])
     for (key, item), name in zip(bundle['mods'].items(), names[1:], strict=True):
         package = read(name)
         main = (folder / item['file']).read_bytes()
         if sha256(main).hexdigest() != item['digest']:
             raise ValueError('Main PAK changed for ' + key)
-        verify(key, item['file'], main, package, None, menu)
+        installed = verify(key, item['file'], main, package, None, menu)
+        if installer is not None and payload[item['file']] != main:
+            raise ValueError('Different Windows installer PAK for ' + key)
+        apps = [(n, data) for n, data in installed.items() if n.endswith('.exe')]
+        if len(apps) != 1 or (helper is not None and apps[0] != helper):
+            raise ValueError('Missing or mismatched repair app for ' + key)
+        helper = apps[0]
         checked[name] = package
     return checked
 
@@ -85,17 +98,17 @@ def installer_box(api, downloads):
     data = fetch(asset)
     folder = Path('site/downloads')
     assets = {a['name']: a for a in release['assets'] if a['state'] == 'uploaded'}
-    checked = check_companions(bundle, folder, lambda n: fetch(assets[n]))
+    checked = check_companions(bundle, folder, lambda n: fetch(assets[n]), data, version)
     for name, content in checked.items():
         (folder / name).write_bytes(content)
     (folder / exe).write_bytes(data)
     return f"""<div id="installer" class="installbox">
     <div><h3>Offline installer</h3>
-    <p>Choose any of the five mods. The installer finds your game folder and adds the in-game mod list and required patches. Unchecked mods stay installed.</p></div>
+    <p>Choose any of the five mods. The installer finds your game folder and adds the mod list, required patches and offline repair app. Unchecked mods stay installed.</p></div>
     <div class="get"><a download href="downloads/{exe}">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download Windows installer</a>
     <span>Offline EXE · v{version} · {len(data)/1000000:.1f} MB · Update {update}</span></div>
     <details><summary>How to install &amp; verify the download</summary>
-    <p>Close the game and back up your saves. Run the downloaded file, confirm the game folder, choose your mods and click Install. No extraction is needed. The app backs up files it replaces in UnderTheSandREDUX/Content/ModHubBackups.</p>
+    <p>Close the game and back up your saves. Run the downloaded file, confirm the game folder, choose your mods and click Install. No extraction is needed. If a patch warning appears, choose Exit &amp; Fix Patches in the main menu. The local repair app waits for the game to close. Reopen the game after it finishes. The app backs up files it replaces in UnderTheSandREDUX/Content/ModHubBackups.</p>
     <p>Requires .NET Framework 4.8. This executable is unsigned. Check the SHA-256 against the <a href="https://github.com/21baronth/utsmods/releases/tag/{tag}">release notes and credits ↗</a>.</p>
     <p><code>{digest}</code></p></details></div>"""

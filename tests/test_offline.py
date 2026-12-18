@@ -1,5 +1,6 @@
 """Exercise the release decision without writing to GitHub."""
 from copy import deepcopy
+from hashlib import sha256
 import json
 import unittest
 from unittest.mock import patch
@@ -89,6 +90,30 @@ class ReleaseTest(unittest.TestCase):
             for other in [{}, {MENU: footer}, {MENU: menu, 'extra': b'other'}]:
                 with self.assertRaises(ValueError):
                     verify(*args, package(other), None, menu)
+
+    def test_repair_app_must_match_script_and_patch_set(self):
+        def archive(members):
+            b = BytesIO()
+            with ZipFile(b, 'w') as z:
+                for name, data in members.items():
+                    z.writestr(name, data)
+            return b.getvalue()
+        app = 'BaronPatchRepair-1.0.5.exe'
+        main = b'mod' + bytes.fromhex('e1126f5a')
+        patch_data = b'patch' + bytes.fromhex('e1126f5a')
+        def test_package(payload, correct_digest=True):
+            helper = b'MZ' + archive(payload)
+            digest = sha256(helper).hexdigest().encode() if correct_digest else b'wrong'
+            records = dict.fromkeys(['Install.cmd', 'Repair.cmd', 'Readme.txt', 'MODDING_POLICY.md'], b'doc')
+            records.update({app: helper, 'Install.ps1': digest, 'mod.pak': main, 'Patches/fix.pak': patch_data})
+            verify('uttaf', 'mod.pak', main, archive(records), None)
+        with patch('packages.hashes', {'fix.pak': sha256(patch_data).hexdigest()}):
+            test_package({'fix.pak': patch_data})
+            with self.assertRaises(ValueError):
+                test_package({'fix.pak': patch_data}, False)
+            for payload in [{}, {'fix.pak': main}, {'fix.pak': patch_data, 'extra': main}]:
+                with self.assertRaises(ValueError):
+                    test_package(payload)
 
     def test_changed_while_building(self):
         newer = deepcopy(self.before)

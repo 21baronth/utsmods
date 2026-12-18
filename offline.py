@@ -90,7 +90,7 @@ def publish():
     data = exe.read_bytes()
     if not data.startswith(b'MZ'):
         raise ValueError('Missing tested Windows installer')
-    checked = check_companions(saved, STAGE, lambda n: (STAGE / n).read_bytes())
+    checked = check_companions(saved, STAGE, lambda n: (STAGE / n).read_bytes(), data, version)
     body = notes(saved, exe.name, sha256(data).hexdigest())
     tag = 'installer-v' + version
     # Upload only the validated outputs. The input PAKs and build files stay local.

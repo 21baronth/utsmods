@@ -6,7 +6,8 @@ MENU = 'UnderTheSand_BaronInstalledMods_40_P.pak'
 
 
 def menu_link():
-    return f'''<p><a download href="downloads/{MENU}">Mod list &amp; patch warnings PAK ↓</a> · All installers include it. For manual installs, replace the old menu file in <code>Content/Paks</code>. Keep one copy and remove it with the last mod. An amber <strong>PATCH WARNING</strong> names missing or conflicting patches. Close the game and run Repair.cmd from an extracted mod ZIP.</p>'''
+    return f'''<p><a download href="downloads/{MENU}">Mod list &amp; patch warnings PAK ↓</a> · Included in every installer. If a <strong>PATCH WARNING</strong> appears, choose <strong>Exit &amp; Fix Patches</strong> and reopen the game after repair. Windows installers add an offline repair app. For browser and PAK installs, the button opens <a href="./?repair=1#web-install">Hub repair</a>. Choose your game folder and confirm the changes.</p>
+    <p><a download href="addons/UnderTheSand_BaronSpawnShortcuts_41_P.pak">Spawn Shortcuts PAK ↓</a> · Optional. Press Esc during a trip to see spawn keys for your installed mods. <a href="addons/spawn-shortcuts.png">Preview ↗</a></p>'''
 
 
 files = {'combined': 'UnderTheSand_BaronCombined_v36.1_35_P.pak',
@@ -76,7 +77,7 @@ def panel(repo):
     return f'''<div id="patches" class="patchbox">
     <h2>Compatibility patches</h2>
     <p><b>Manual installation warning</b> · {escape(warnings[repo])}</p>
-    <p>Installer 1.1.2 handles these files in any order. Run Repair.cmd after adding or removing mods by hand. <a href="./#patch-finder">Find patches for your setup →</a></p>
+    <p>Installer 1.2.0 handles these files in any order. <a href="./#patch-finder">Find patches for your setup →</a></p>
     {menu_link()}
     {links(parents[repo])}
     </div>'''
@@ -105,7 +106,7 @@ def browser_installer(downloads, menu_digest):
       <fieldset><legend>Choose mods to install or update</legend>
         <p>We recommend <strong>Under the Tweaks and Fixes (UTTAF)</strong> as a base for game fixes and improvements. The other four mods also work without it.</p>
         <div id="mod-choices"></div>
-        <p>Unchecked mods stay installed. The installer includes the main menu list and matching patches.</p>
+        <p>Unchecked mods stay installed. Includes the main menu list and matching patches. Browser installs use Hub repair.</p>
         <div class="all-controls"><button type="button" id="all-mods">Select all</button>
           <button type="button" id="clear-mods">Clear selection</button></div>
       </fieldset>
@@ -132,10 +133,10 @@ def finder():
     return f'''<div id="patch-finder" class="patchbox">
     <h3>Manual PAKs</h3>
     {menu_link()}
-    <p>All installers include required patches. For manual installs, missing or conflicting patches can affect pickups, returning home and cat interactions.</p>
+    <p>With the game closed, copy manual PAKs into <code>UnderTheSandREDUX/Content/Paks</code>. Keep one copy of each file. Other mods replacing the same menu can conflict.</p>
     <details><summary>Find compatibility patches</summary>
     <p>Choose every mod you use from the current releases. Copy only the listed patches alongside the main PAKs.
-    After changing mods, remove any patches no longer listed or run Repair.cmd from any current installer.</p>
+    After changing mods, remove patches no longer listed or use <a href="./?repair=1#web-install">Hub repair</a>. Remove the menu PAK with the last mod.</p>
     <fieldset><legend>Installed mods</legend>{choices}</fieldset>
     <output aria-live="polite"></output>
     <noscript>Use the compatibility list on each mod page if JavaScript is disabled.</noscript>

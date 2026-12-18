@@ -44,9 +44,20 @@ def verify(repo, name, manual, installer, assets, menu=None):
     with ZipFile(BytesIO(installer)) as z:
         if 'Patches/' + MENU in z.namelist():
             contents.append('Patches/' + MENU)
+        helpers = [n for n in z.namelist() if re.fullmatch(r'BaronPatchRepair-1\.0\.\d+\.exe', n)]
+        if len(helpers) > 1:
+            raise ValueError('Multiple repair apps in ' + repo)
+        contents.extend(helpers)
     installed = unpack(installer, contents + ['Patches/' + n for n in hashes])
     if menu is not None and installed.get(MENU) != menu:
         raise ValueError(f'Missing or mismatched menu in {repo}')
+    if helpers:
+        helper = installed[helpers[0]]
+        if not helper.startswith(b'MZ') or sha256(helper).hexdigest().encode() not in installed['Install.ps1']:
+            raise ValueError('Unverified repair app in ' + repo)
+        embedded = unpack(helper, list(hashes))
+        if any(embedded[n] != installed[n] for n in hashes):
+            raise ValueError('Repair patches differ in ' + repo)
     if installed[name] != manual:
         raise ValueError(f'{repo} manual and installer PAKs differ')
     for n, digest in hashes.items():

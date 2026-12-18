@@ -85,10 +85,10 @@ async function download(item) {
 
 // Only verified catalog entries can be download targets. Unknown game files,
 // including third-party PAKs and saves, are never part of the change list.
-export async function install(game, catalog, selected, files, progress) {
+export async function install(game, catalog, selected, files, progress, repairOnly = false) {
   const {root, content, paks} = game
-  const {previous, writes, issues} = plan(catalog, files, selected)
-  if (issues.length || !selected.size) throw new Error(issues[0] || 'Select a mod first.')
+  const {previous, writes, issues} = plan(catalog, files, selected, repairOnly)
+  if (issues.length || (!repairOnly && !selected.size)) throw new Error(issues[0] || 'Select a mod first.')
   if (!previous.length && !writes.length) return null
 
   const payload = new Map()
@@ -138,7 +138,7 @@ export async function install(game, catalog, selected, files, progress) {
       changes.push({name:old.file, old})
     }
     progress('Checking installed mods and patches…')
-    const after = plan(catalog, await scan(paks), selected)
+    const after = plan(catalog, await scan(paks), selected, repairOnly)
     if (after.issues.length || after.writes.length || after.previous.length) throw new Error(changed)
     return location
   } catch (error) {

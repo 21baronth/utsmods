@@ -43,10 +43,11 @@ export function identify(file) {
   return null
 }
 
-export function plan(catalog, files, selected) {
+export function plan(catalog, files, selected, repairOnly = false) {
+  if (repairOnly && selected.size) throw new Error('Patch repair cannot install mods.')
   const active = new Set(selected)
   const kept = [], issues = [], writes = []
-  const previous = files.filter(f => f.kind === 'patch' || selected.has(f.id))
+  const previous = files.filter(f => (f.kind === 'patch' && (!repairOnly || f.id !== 'menu')) || selected.has(f.id))
   const desired = []
   for (const [id, mod] of Object.entries(catalog.mods)) {
     const found = files.filter(f => f.id === id && f.kind === 'mod')
@@ -55,11 +56,11 @@ export function plan(catalog, files, selected) {
       desired.push(mod)
     } else if (found.length) {
       if (found.length !== 1 || !matches(found[0], mod)) {
-        issues.push('Select '+mod.title+' to replace its older, duplicate or modified files with '+mod.version+', or move them outside Paks first.')
+        issues.push(repairOnly ? 'Repair stopped. Use the full installer to check the build of '+mod.title+'.' : 'Select '+mod.title+' to replace its older, duplicate or modified files with '+mod.version+', or move them outside Paks first.')
       } else kept.push(mod)
     }
   }
-  if (active.size) desired.push(catalog.menu)
+  if (active.size && !repairOnly) desired.push(catalog.menu)
   const patches = [...requiredPatches(active)].map(key => catalog.patches[key])
   for (const item of [...desired, ...patches]) {
     const index = previous.findIndex(f => f.file.toLowerCase() === item.file.toLowerCase())

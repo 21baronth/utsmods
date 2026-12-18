@@ -65,7 +65,7 @@ def card(pair):
             'Close the game and back up %LOCALAPPDATA%/UnderTheSandREDUX/Saved/SaveGames.',
             'Installer · Extract each ZIP into its own folder and run Install.cmd. Install your mods in any order. Keep the Patches folder beside Install.cmd.',
             'Manual · Move old versions outside Paks. Copy the main PAK and only the matching patches into UnderTheSandREDUX/Content/Paks. Keep their original names.',
-            'Run Repair.cmd from any current installer after changing mods by hand. Previous files are backed up under Content/ModHubBackups.']
+            'If the main menu warns about patches, choose Exit & Fix Patches. Wait for confirmation before reopening the game. Previous files are backed up under Content/ModHubBackups.']
         if repo=='utswagon':
             steps.append('On foot, face open ground and press Ctrl+1 for the Outback or Ctrl+4 for the Huntress.')
         elif repo=='utskangaroo':
