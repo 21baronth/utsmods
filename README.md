@@ -15,7 +15,9 @@ The Hub checks recognized top-level PAKs locally and verifies downloads and writ
 
 ## In-game mod list
 
-The browser installer, offline EXE and all five individual installers include the main menu list. It detects the supported mods when the game opens and shows versions for recognized filenames. It leaves compatibility patches out of the list.
+The browser installer, offline EXE and all five individual installers include the main menu list. It detects the supported mods when the game opens and shows versions for recognized filenames. An amber **PATCH WARNING** appears above the list when a required patch is missing or another patch conflicts with the installed mods. Close the game, extract a current individual mod ZIP, run Repair.cmd and relaunch. The menu never modifies files or blocks Play.
+
+The check covers the seven supported compatibility patches. It also recognizes the retired Sierra + UTTAF v1.1.0 filename and common browser duplicates. It cannot detect arbitrary third-party conflicts or verify file contents. The installers check file hashes.
 
 For an existing install, close the game and run Repair.cmd from a current ZIP. To update manually, put one [menu PAK](https://21baronth.github.io/utsmods/downloads/UnderTheSand_BaronInstalledMods_40_P.pak) in UnderTheSandREDUX/Content/Paks. Keep the original filenames. Remove the menu PAK when you remove the last mod. Other mods that override the same menu can conflict.
 
@@ -35,7 +37,7 @@ The [Refresh catalog workflow](https://github.com/21baronth/utsmods/actions/work
 
 Publish each complete mod release with its main PAK, matching installer ZIP, parent patches and Steam build in the release notes. When the versions or PAK checksums change, the workflow verifies all five packages, rebuilds on Windows and tests all 32 selections. It checks for newer releases again before publishing a versioned EXE, the shared menu PAK and all five individual ZIPs with matching files. The Hub verifies the download before deployment. A failed build leaves the previous site online. Fix the release and rerun the workflow or let the next check pick it up.
 
-Each mod has a direct main PAK, a Windows installer and direct compatibility PAKs. [Select the installed mods](https://21baronth.github.io/utsmods/#patch-finder) before a manual install. Never copy every patch. Installer 1.1.1 installs the current releases in any order. Run Repair.cmd from any current installer after manual changes.
+Each mod has a direct main PAK, a Windows installer and direct compatibility PAKs. [Select the installed mods](https://21baronth.github.io/utsmods/#patch-finder) before a manual install. Never copy every patch. Installer 1.1.2 installs the current releases in any order. Run Repair.cmd from any current installer after manual changes.
 
 The installer release notes contain a machine-readable catalog checksum. Keep that line and the EXE checksum intact when editing notes. The private builder revision is pinned in windows.py. Change the revision for installer code changes. Ordinary mod updates need no edits to the Hub. The Hub mirrors the latest published releases, including public test builds. The build checks GitHub asset digests, ZIP contents, PAK footers, shared patch hashes and agreement between main and installer PAKs. Each parent release supplies its patches. Keep compatibility.py and site/mod-plan.js in sync with the Windows installers when supported combinations change. Missing or unexpected packages stop deployment.
 

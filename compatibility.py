@@ -6,7 +6,7 @@ MENU = 'UnderTheSand_BaronInstalledMods_40_P.pak'
 
 
 def menu_link():
-    return f'''<p><a download href="downloads/{MENU}">In-game mod list PAK ↓</a> · All installers include it. For manual installs, add one copy to <code>Content/Paks</code> to see installed Baron mods on the main menu. Keep the original filenames for versions. Remove it with the last mod.</p>'''
+    return f'''<p><a download href="downloads/{MENU}">Mod list &amp; patch warnings PAK ↓</a> · All installers include it. For manual installs, replace the old menu file in <code>Content/Paks</code>. Keep one copy and remove it with the last mod. An amber <strong>PATCH WARNING</strong> names missing or conflicting patches. Close the game and run Repair.cmd from an extracted mod ZIP.</p>'''
 
 
 files = {'combined': 'UnderTheSand_BaronCombined_v36.1_35_P.pak',
@@ -76,7 +76,7 @@ def panel(repo):
     return f'''<div id="patches" class="patchbox">
     <h2>Compatibility patches</h2>
     <p><b>Manual installation warning</b> · {escape(warnings[repo])}</p>
-    <p>Installer 1.1.1 handles these files in any order. Run Repair.cmd after adding or removing mods by hand. <a href="./#patch-finder">Find patches for your setup →</a></p>
+    <p>Installer 1.1.2 handles these files in any order. Run Repair.cmd after adding or removing mods by hand. <a href="./#patch-finder">Find patches for your setup →</a></p>
     {menu_link()}
     {links(parents[repo])}
     </div>'''
@@ -87,7 +87,7 @@ def browser_installer(downloads, menu_digest):
     if set(downloads) != set(mods):
         raise ValueError('Incomplete browser installer catalog')
     catalog = {
-        'menu': dict(file=MENU, digest=menu_digest, title='In-game mod list'),
+        'menu': dict(file=MENU, digest=menu_digest, title='In-game mod list and patch warnings'),
         'mods': {k: dict(downloads[k], title=name) for k, name in mods.items()},
         'patches': {k: dict(file=name, digest=hashes[name], title=titles[k]) for k, name in files.items()}
     }
