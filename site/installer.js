@@ -97,7 +97,7 @@ function populate() {
 const supported = window.isSecureContext && window.showDirectoryPicker && navigator.locks && crypto.subtle
 if (!supported) {
   pick.hidden = true
-  el('pick-hint').textContent = 'For direct installation, open this site in desktop Chrome or Edge on Windows. You can also download the offline installer or individual PAKs below.'
+  el('pick-hint').textContent = 'For direct installation, open this site in desktop Chrome or Edge on Windows. You can also download the offline installer or individual PAKs.'
 } else {
   for (const [kind, items] of [['mod',catalog.mods],['patch',catalog.patches]]) {
     for (const [key,item] of Object.entries(items)) {

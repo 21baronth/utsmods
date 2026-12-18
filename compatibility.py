@@ -86,7 +86,7 @@ def browser_installer(downloads):
     return f'''<section id="web-install" aria-labelledby="install-title">
     <div class="install-start">
       <div><h3 id="install-title">Install from your browser</h3>
-      <p id="pick-hint">Choose your <strong>UNDER the SAND</strong> folder. Select mods, review the matching patches and install them directly. Your files stay on this device.</p></div>
+      <p id="pick-hint">Select your <strong>UNDER the SAND</strong> folder, choose mods and review patches. Your files stay on this device.</p></div>
       <button id="choose-folder" type="button" disabled aria-describedby="pick-hint">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6V4h7l2 3h11v13H2zM2 10h20"/></svg>Choose game folder</button>
     </div>
@@ -121,10 +121,10 @@ def finder():
     choices = ''.join(f'<label><input type="checkbox" value="{key}"> {name}</label>'
                       for key, name in mods.items())
     return f'''<div id="patch-finder" class="patchbox">
-    <h3>Manual PAKs and compatibility patches</h3>
-    <p>Both the browser and Windows installers handle patches automatically. If you copy PAKs by hand, missing or conflicting patches can affect pickups, returning home and cat interactions.</p>
-    <details><summary>Find my patches for a manual install</summary>
-    <p>Choose every mod you use from the current releases below. Copy only the listed patches alongside the main PAKs.
+    <h3>Manual PAKs</h3>
+    <p>Both installers include required patches. For manual installs, missing or conflicting patches can affect pickups, returning home and cat interactions.</p>
+    <details><summary>Find compatibility patches</summary>
+    <p>Choose every mod you use from the current releases. Copy only the listed patches alongside the main PAKs.
     After changing mods, remove any patches no longer listed or run Repair.cmd from any current installer.</p>
     <fieldset><legend>Installed mods</legend>{choices}</fieldset>
     <output aria-live="polite"></output>

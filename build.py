@@ -61,9 +61,9 @@ def card(pair):
     else:
         pak,installer,version,digest,compatibility=package(repo,api)
         download=(repo, dict(file=pak, version=version, digest=digest))
-        version_info=f'<div class="version">{escape(version)}</div>'
+        version_info=f'<span class="version">{escape(version)}</span>'
         if compatibility:
-            version_info+=f'<p>{escape(compatibility)}</p>'
+            version_info+=f'<span class="build">{escape(compatibility)}</span>'
         buttons=[f'<a href="downloads/{file}" download>{label}</a>' for file,label in [(pak,'PAK'),(installer,'Installer')]]
         integrity=f'<details><summary>Manual download filename and SHA-256</summary><p><code>{pak}</code></p><code>{digest}</code></details>'
     slug,features,steps,note=guides[repo]
@@ -80,16 +80,18 @@ def card(pair):
         elif repo=='utsroadrituals':
             steps.append('Press B in the garage to open the handbook.')
     patch_panel=panel(repo) if not web else ''
-    patch_link=f'<a class="guide" href="{slug}.html#patches">Compatibility PAKs ↓</a>' if not web else ''
+    patch_link=f'<a class="guide" href="{slug}.html#patches">Patch PAKs ↓</a>' if not web else ''
     def items(lines):
         return ''.join(f'<li>{escape(line)}</li>' for line in lines)
     credits='<p class="model-link"><a href="#credits">Model credits ↓</a></p>' if repo in ('utswagon','utssierra','utskangaroo') else ''
     category='tools' if web else 'mods'
     body=f"""<main class="detail" id="top">
     <a class="back" href="./#{category}">← All {category}</a> <a class="jump" href="#manual">Browse all topics ↓</a>
-    <header><svg viewBox="0 0 24 24"><path d="{icons[i]}"/></svg>{kind}</header>
-    <h1>{title}</h1><p>{desc}</p>
-    {version_info}<div class="actions">{''.join(buttons)}</div>
+    <div class="overview">
+      <div class="meta"><header><svg viewBox="0 0 24 24"><path d="{icons[i]}"/></svg>{kind}</header>{version_info}</div>
+      <h1>{title}</h1><p>{desc}</p>
+      <div class="actions">{''.join(buttons)}</div>
+    </div>
     {patch_panel}{integrity}{credits}{gallery(repo)}<div class="guidegrid"><article><h2>Features</h2><ul>{items(features)}</ul></article>
     <article><h2>Getting started</h2><ol>{items(steps)}</ol></article></div>
     <aside><h2>Compatibility</h2><p>{escape(note)}</p>
@@ -102,8 +104,9 @@ def card(pair):
     project='SIERRA' if repo=='utssierra' else title
     before=before.replace('href="report.html"',f'href="report.html?project={quote(project)}"')
     Path(f'site/{slug}.html').write_text(before+body+page[page.index('<footer>'):],encoding='utf-8')
-    return f"""<article class="project"><header><svg viewBox="0 0 24 24"><path d="{icons[i]}"/></svg>{kind}</header>
-    <h3><a href="{slug}.html">{title}</a></h3><p>{desc}</p>{version_info}<div class="actions">{''.join(buttons)}</div>
+    return f"""<article class="project">
+    <div class="meta"><header><svg viewBox="0 0 24 24"><path d="{icons[i]}"/></svg>{kind}</header>{version_info}</div>
+    <h3><a href="{slug}.html">{title}</a></h3><p>{desc}</p><div class="actions">{''.join(buttons)}</div>
     <div class="links"><a class="guide" href="{slug}.html">View details →</a>{patch_link}<a href="{base}">GitHub ↗</a></div></article>""",download
 
 page=configure(Path('template.html').read_text(encoding='utf-8-sig'))

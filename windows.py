@@ -26,7 +26,7 @@ def installer_box(api):
     directory = Path('site/downloads')
     if any(not (directory / name).is_file() or sha256((directory / name).read_bytes()).hexdigest() != digest
            for name, digest in PAYLOAD.items()):
-        return '<p>For the current versions, use the individual installers below.</p>'
+        return '<p>For the current versions, use the individual mod installers.</p>'
     release = api('utsmods', 'releases/tags/' + TAG)
     asset, = [a for a in release['assets'] if a['name'] == EXE and a['state'] == 'uploaded']
     if release['draft'] or asset['digest'] != 'sha256:' + DIGEST:
@@ -34,8 +34,8 @@ def installer_box(api):
     data = fetch(asset)
     (directory / EXE).write_bytes(data)
     return f"""<div id="installer" class="installbox">
-    <div><h3>Prefer an offline installer?</h3>
-    <p>Pick any of the five mods or install them all. The app detects your game folder and adds the required patches. Unchecked mods stay installed.</p></div>
+    <div><h3>Offline installer</h3>
+    <p>Choose any of the five mods. The installer finds your game folder and adds the required patches. Unchecked mods stay installed.</p></div>
     <div class="get"><a download href="downloads/{EXE}">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download Windows installer</a>
     <span>Offline EXE · v1.0.0 · {len(data)/1000000:.1f} MB · Update 36</span></div>
