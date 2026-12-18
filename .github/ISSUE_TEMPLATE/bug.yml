@@ -12,9 +12,9 @@ body:
       label: Affected project
       options:
         - Under the Tweaks and Fixes
-        - Kangaroo
-        - SIERRA
         - Road Rituals
+        - Kangaroo
+        - Sierra
         - Wagon
         - Vehicle Workshop
         - POI Creator

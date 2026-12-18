@@ -17,29 +17,29 @@ parents = {'uttaf': ['trucks', 'tweaks', 'combined'],
  'utsroadrituals': ['cat', 'combined']}
 
 mods = {'uttaf': 'UTTAF',
- 'utssierra': 'SIERRA',
- 'utswagon': 'Wagon',
+ 'utsroadrituals': 'Road Rituals',
  'utskangaroo': 'Kangaroo',
- 'utsroadrituals': 'Road Rituals'}
+ 'utssierra': 'Sierra',
+ 'utswagon': 'Wagon'}
 
-titles = {'trucks': 'SIERRA + UTTAF',
+titles = {'trucks': 'Sierra + UTTAF',
  'stock': 'Wagon return · Stock',
- 'sierra': 'Wagon return · SIERRA',
+ 'sierra': 'Wagon return · Sierra',
  'tweaks': 'Wagon return · UTTAF',
  'camper': 'Wagon + Kangaroo',
  'cat': 'Kangaroo + Road Rituals',
  'combined': 'All five · Combined'}
 
-descriptions = {'trucks': 'Use with SIERRA and UTTAF to keep both pickups compatible with vehicle changes.',
- 'stock': 'Use with Wagon when neither SIERRA nor UTTAF is installed.',
- 'sierra': 'Use with Wagon and SIERRA without UTTAF. The Sierra104 file also fits SIERRA 1.1.1.',
- 'tweaks': 'Use with Wagon and UTTAF, even with SIERRA installed.',
+descriptions = {'trucks': 'Use with Sierra and UTTAF to keep both pickups compatible with vehicle changes.',
+ 'stock': 'Use with Wagon when neither Sierra nor UTTAF is installed.',
+ 'sierra': 'Use with Wagon and Sierra without UTTAF. The Sierra104 file also fits Sierra 1.1.1.',
+ 'tweaks': 'Use with Wagon and UTTAF, even with Sierra installed.',
  'camper': 'Keeps the correct car and camper together on return. Skip this file if using all five mods.',
  'cat': 'Preserves cat interactions and preparation buffs. Skip this file if using all five mods.',
- 'combined': 'Only for all five current mods. Keep SIERRA + UTTAF and Wagon return · UTTAF. Remove both '
+ 'combined': 'Only for all five current mods. Keep Sierra + UTTAF and Wagon return · UTTAF. Remove both '
              'separate Kangaroo patches.'}
 
-warnings = {'uttaf': 'With SIERRA or Wagon, add the matching patch for each. With all five, also add Combined.',
+warnings = {'uttaf': 'With Sierra or Wagon, add the matching patch for each. With all five, also add Combined.',
  'utssierra': 'With UTTAF, add the pickup patch. With Wagon, choose exactly one return file on its page.',
  'utswagon': 'Wagon requires exactly one return PAK. Use the one that matches your setup. Add the camper '
              'or combined patch when needed.',

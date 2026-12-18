@@ -14,18 +14,18 @@ from concurrent.futures import ThreadPoolExecutor
 owner = '21baronth'
 projects = [
  ('uttaf','Under the Tweaks and Fixes','Recommended base','UTTAF is the foundation of Baron’s mod collection. It fixes bugs, improves driving and towing, expands your garage and lets you find supported mod vehicles on the road.', ''),
- ('utskangaroo','Kangaroo','Camper','Tow a compact home with folding stairs, a working bed and 39 cargo mounts. Bring mounted cargo home between trips.', ''),
- ('utssierra','SIERRA ’98 & ’99','Vehicles','Add two full-size pickups with swappable panels. The installer includes the UTTAF compatibility patch.', ''),
  ('utsroadrituals','Road Rituals','Perks','Prep your vehicle, feed the cat and pack supplies to earn buffs. Press B in the garage to check your progress.', ''),
+ ('utskangaroo','Kangaroo','Camper','Tow a compact home with folding stairs, a working bed and 39 cargo mounts. Bring mounted cargo home between trips.', ''),
+ ('utssierra','Sierra','Vehicles','Drive the ’98 and ’99 pickups with swappable panels. The installer includes the UTTAF compatibility patch.', ''),
  ('utswagon','Wagon','Vehicles','Drive the Huntress and Outback. Pack the Huntress cargo basket, mount a shovel on the tailgate and try different steering wheels.', ''),
  ('utsvehicleworkshop','Vehicle Workshop','Vehicles','Fit panels and components to a 3D model and export a vehicle PAK. The Windows edition needs Python and Tk.', 'dist/'),
  ('utspoicreator','POI Creator','World building','Sculpt terrain, arrange roadside buildings and export playable locations. Use the browser for the newest editor features.', '/'),
  ('utscollisionworkshop','Collision Workshop','Physics','Adjust vehicle collision shapes in 3D and export a patch. The Windows source includes the native convex cooking tools.', '/')]
 icons = [
  'M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11M8 4h4v4H8zM14 10h4v4h-4zM6 16h4v4H6z',
+ 'M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z',
  'M2 17V8q0-4 4-4h8q5 0 5 8v5h-7m-6 0H2m17 0h4M5 8h5v4H5zM14 17V9h2M6 17a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
  'M2 16V9h8V5h5l3 5 4 1v5h-2m-4 0H8m-4 0H2M10 9h7M4 16a2 2 0 1 0 4 0 2 2 0 1 0-4 0M16 16a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
- 'M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z',
  'M2 16V9l2-4h11l4 5 3 1v5h-2m-4 0H8m-4 0H2M3 10h16M10 5v5M4 16a2 2 0 1 0 4 0 2 2 0 1 0-4 0M16 16a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
  'M21 4l-5 5-3-3 4-4a6 6 0 0 0-8 8L2 17l5 5 7-8a6 6 0 0 0 7-10z',
  'M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15',
@@ -109,7 +109,7 @@ def card(pair):
     <h3><a href="{slug}.html">{title}</a></h3><p>{desc}</p><div class="actions">{''.join(buttons)}</div>
     <div class="links"><a class="guide" href="{slug}.html">View details →</a>{patch_link}<a href="{base}">GitHub ↗</a></div></article>""",download
 
-page=configure(Path('template.html').read_text(encoding='utf-8-sig'))
+page=configure(Path('template.html').read_text(encoding='utf-8-sig'), [p[1] for p in projects])
 with ThreadPoolExecutor(5) as pool:
     cards, downloads=zip(*pool.map(card,enumerate(projects)))
 mirror_patches()

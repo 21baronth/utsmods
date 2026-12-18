@@ -8,7 +8,12 @@ const site = new URL('../site/', import.meta.url)
 const html = await readFile(new URL('index.html', site), 'utf8')
 const catalog = JSON.parse(html.match(/<script id="mod-catalog" type="application\/json">([^<]+)</)[1])
 const keys = ['uttaf', 'utssierra', 'utswagon', 'utskangaroo', 'utsroadrituals']
-assert.deepEqual(Object.keys(catalog.mods), keys)
+// Windows selection bits stay fixed when the public display order changes.
+const displayOrder = ['uttaf', 'utsroadrituals', 'utskangaroo', 'utssierra', 'utswagon']
+assert.deepEqual(Object.keys(catalog.mods), displayOrder)
+assert.equal(catalog.mods.utssierra.title, 'Sierra')
+assert.deepEqual([...html.matchAll(/<h3><a href="([^"]+)">/g)].slice(0,5).map(m => m[1]),
+  ['tweaks-and-fixes.html', 'road-rituals.html', 'kangaroo.html', 'sierra.html', 'wagon.html'])
 // Windows installer patch sets, indexed by the five selection bits above.
 const expected = [
   '', '', '', 'trucks', 'stock', 'tweaks', 'sierra', 'trucks+tweaks',

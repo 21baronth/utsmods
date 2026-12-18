@@ -7,13 +7,13 @@ tools = {
         ('poi-generator', 'The layout generator previews the road and building footprints before placing the scene.'),
         ('poi-stock-0', 'The stock PLACE_01 scrapyard opened for editing, with vehicles and spawn markers visible.')],
     'utsvehicleworkshop': [
-        ('vehicle-parts', 'A two-tone SIERRA project with the body selected in the Parts tab.'),
+        ('vehicle-parts', 'A two-tone Sierra project with the body selected in the Parts tab.'),
         ('vehicle-materials', 'Material Manager highlights the hood for a new finish.'),
         ('vehicle-engine', 'The engine bay editor shows component placement from above.')],
     'utscollisionworkshop': [
         ('collision-practice', 'The practice pickup with its cab collision box selected.'),
         ('collision-side', 'A side view of the Bear shows how the collision shapes line up.'),
-        ('collision-sierra', 'The SIERRA ’98 body with collision tools open and a box selected.')],
+        ('collision-sierra', 'The Sierra ’98 body with collision tools open and a box selected.')],
 }
 
 photos = {
@@ -37,7 +37,7 @@ photos = {
     'utssierra': [
         ('twins', 'The extended-cab ’99 and the ’98 parked together outside the garage.'),
         ('pickup', 'Bed rails, an exterior fuel can and a tailgate-mounted shovel.'),
-        ('front', 'The SIERRA ’98 with a grille guard and roof lights.')],
+        ('front', 'The Sierra ’98 with a grille guard and roof lights.')],
 }
 
 def gallery(repo):

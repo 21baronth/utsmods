@@ -2,7 +2,7 @@ from pathlib import Path
 from html import escape
 import json,re,urllib.request
 
-def configure(page):
+def configure(page, titles):
     settings=Path('reports/public.json')
     if not settings.exists():
         return page
@@ -26,7 +26,10 @@ def configure(page):
     worker=Path('reports/worker.mjs').read_text(encoding='utf-8-sig')
     import ast
     projects=ast.literal_eval(re.search(r'^const projects=(\[.*\])$',worker,re.M)[1])
-    options=''.join('<option>'+escape(name)+'</option>' for name in projects)
+    # Match the catalog order while retaining the Worker’s existing project IDs.
+    ids={name.casefold():name for name in projects}
+    options=''.join(f'<option value="{escape(ids[name.casefold()])}">{escape(name)}</option>'
+                    for name in [*titles, 'Mod Hub'])
     form=form.replace('PROJECT_OPTIONS',options).replace('SITE_KEY',site).replace('WORKER_URL',endpoint)
     Path('site/report.html').write_text(head+form+page[page.index('<footer>'):],encoding='utf8')
     return page

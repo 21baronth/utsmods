@@ -5,7 +5,7 @@ guides = {
 'Remap keys under Settings → Keyboard. Choose an engine for fuel economy or hauling, fit tires for the terrain and tow with more stable trailer suspension.',
 'Check battery charge on a 0–14 scale and patch worn tires on the road. On supported dashboards, warning lights blink below 20% and stay on at zero or when a part is missing.',
 'Store up to 45 tires and 14 steering wheels in your garage. When space allows, the vehicle you drive home gets the indoor bay.',
-'Find SIERRA pickups and Wagon vehicles at roadside spawn points when their mods are installed. UTTAF skips occupied spots and vehicles you have already discovered.'], [],
+'Find Sierra pickups and Wagon vehicles at roadside spawn points when their mods are installed. UTTAF skips occupied spots and vehicles you have already discovered.'], [],
 'UTTAF works on its own and is the recommended base for this collection. The other four mods can also run without it. Use Beta 15.1 for Update 36 and keep standalone Trailer Carryover separate.'),
 'utskangaroo': ('kangaroo', [
 'Open the door, blinds and curtains with the interact key. Rest in the bed while parked.',
