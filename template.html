@@ -87,8 +87,16 @@ footer{margin-top:48px;border-top:1px solid #444;justify-content:space-between;f
 .installbox details p{margin-top:12px;max-width:88ch}
 .installbox code{font-size:13px;color:#efe3d3}
 @media(max-width:760px){.installbox{grid-template-columns:minmax(0,1fr);padding:18px}.installbox .get{min-width:0}.installbox h3{font-size:23px}}
+
+nav{flex-wrap:wrap}
+#workshop-guides p{max-width:78ch;color:#dcd6c8}
+#workshop-guides p a{color:#ffb578;text-decoration:underline}
+.workshop-languages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:10px}
+.workshop-languages a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 16px;background:#282923;border:1px solid #62533e;border-radius:8px;font-weight:650}
+.workshop-languages a:hover,.workshop-languages a:focus-visible{border-color:#ffab62;background:#363229}
+.workshop-languages span{color:#ffb578;font-size:12px;letter-spacing:1px}
 </style>
-<nav><strong><b>///</b> BARON</strong><a href="#mods">Mods</a><a href="#web-install">Install</a><a href="#tools">Tools</a><a href="https://github.com/21baronth/utsmods">GitHub ↗</a><div class="community">
+<nav><strong><b>///</b> BARON</strong><a href="#mods">Mods</a><a href="#web-install">Install</a><a href="#tools">Tools</a><a href="#workshop-guides">Guides</a><a href="https://github.com/21baronth/utsmods">GitHub ↗</a><div class="community">
 <a href="https://store.steampowered.com/app/1062960/">Steam Store ↗</a>
 <a href="https://discord.gg/FknyGfh">Discord ↗</a>
 <a class="bug" href="https://github.com/21baronth/utsmods/issues/new?template=bug.yml">Report a bug</a>
@@ -101,6 +109,26 @@ footer{margin-top:48px;border-top:1px solid #444;justify-content:space-between;f
 INSTALLERBOX
 PATCHFINDER<div class="grid">MODCARDS</div></section>
 <section id="tools"><h2>Workshop tools</h2><div class="grid">TOOLCARDS</div></section>
+<section id="workshop-guides" aria-labelledby="workshop-title">
+  <h2 id="workshop-title">Steam Workshop guides</h2>
+  <p>Learn how to upload, test and update a mod with SteamCMD on Windows. Choose a language to open the three-page PDF.</p>
+  <p>These community guides use an example folder layout that still needs testing in UNDER the SAND. Start with a private upload and read the <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3857664895">Modding Policy</a> before publishing.</p>
+  <div class="workshop-languages">
+    <a href="guides/UTS_Workshop_Guide_EN.pdf" hreflang="en" lang="en" type="application/pdf">English <span>PDF</span></a>
+    <a href="guides/UTS_Workshop_Guide_BG.pdf" hreflang="bg" lang="bg" type="application/pdf">Български <span>PDF</span></a>
+    <a href="guides/UTS_Workshop_Guide_CS.pdf" hreflang="cs" lang="cs" type="application/pdf">Čeština <span>PDF</span></a>
+    <a href="guides/UTS_Workshop_Guide_DA.pdf" hreflang="da" lang="da" type="application/pdf">Dansk <span>PDF</span></a>
+    <a href="guides/UTS_Workshop_Guide_DE.pdf" hreflang="de" lang="de" type="application/pdf">Deutsch <span>PDF</span></a>
+    <a href="guides/UTS_Workshop_Guide_ES-ES.pdf" hreflang="es-es" lang="es-es" type="application/pdf">Español (España) <span>PDF</span></a>
+    <a href="guides/UTS_Workshop_Guide_FR.pdf" hreflang="fr" lang="fr" type="application/pdf">Français <span>PDF</span></a>
+    <a href="guides/UTS_Workshop_Guide_IT.pdf" hreflang="it" lang="it" type="application/pdf">Italiano <span>PDF</span></a>
+    <a href="guides/UTS_Workshop_Guide_PL.pdf" hreflang="pl" lang="pl" type="application/pdf">Polski <span>PDF</span></a>
+    <a href="guides/UTS_Workshop_Guide_PT-BR.pdf" hreflang="pt-br" lang="pt-br" type="application/pdf">Português (Brasil) <span>PDF</span></a>
+    <a href="guides/UTS_Workshop_Guide_RU.pdf" hreflang="ru" lang="ru" type="application/pdf">Русский <span>PDF</span></a>
+    <a href="guides/UTS_Workshop_Guide_TR.pdf" hreflang="tr" lang="tr" type="application/pdf">Türkçe <span>PDF</span></a>
+    <a href="guides/UTS_Workshop_Guide_UK.pdf" hreflang="uk" lang="uk" type="application/pdf">Українська <span>PDF</span></a>
+  </div>
+</section>
 </main>
 <footer>Unofficial community projects by 21baronth<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3857664895">Modding Policy ↗</a><a href="https://github.com/21baronth/utsmods/issues">View bug reports ↗</a></footer>
 </html>
