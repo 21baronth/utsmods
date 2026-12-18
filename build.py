@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 owner = '21baronth'
 projects = [
- ('uttaf','Under the Tweaks and Fixes','Gameplay','Customize garage features, vehicle handling and roadside repairs. Monitor battery charge, patch tires and tune your controls.', ''),
+ ('uttaf','Under the Tweaks and Fixes','Recommended base','UTTAF is the foundation of Baron’s mod collection. It fixes bugs, improves driving and towing, expands your garage and lets you find supported mod vehicles on the road.', ''),
  ('utskangaroo','Kangaroo','Camper','Tow a compact home with folding stairs, a working bed and 39 cargo mounts. Bring mounted cargo home between trips.', ''),
  ('utssierra','SIERRA ’98 & ’99','Vehicles','Add two full-size pickups with swappable panels. The installer includes the UTTAF compatibility patch.', ''),
  ('utsroadrituals','Road Rituals','Perks','Prep your vehicle, feed the cat and pack supplies to earn buffs. Press B in the garage to check your progress.', ''),

@@ -94,6 +94,7 @@ def browser_installer(downloads):
     <div id="selection" hidden>
       <div class="folder-bar"><strong id="folder-label"></strong><button type="button" id="forget-folder">Disconnect</button></div>
       <fieldset><legend>Choose mods to install or update</legend>
+        <p>We recommend <strong>Under the Tweaks and Fixes (UTTAF)</strong> as a base for game fixes and improvements. The other four mods also work without it.</p>
         <div id="mod-choices"></div>
         <p>Unchecked mods stay installed. Patches include those mods too.</p>
         <div class="all-controls"><button type="button" id="all-mods">Select all</button>
