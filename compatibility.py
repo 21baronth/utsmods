@@ -1,13 +1,25 @@
 """Manual downloads for the supported Windows release set."""
+from hashlib import sha256
+from pathlib import Path
 from html import escape
 import json
 
 MENU = 'UnderTheSand_BaronInstalledMods_40_P.pak'
 
 
+SHORTCUTS = 'UnderTheSand_BaronSpawnShortcuts_41_P.pak'
+
+
+def shortcuts():
+    data = (Path('site/addons') / SHORTCUTS).read_bytes()
+    if bytes.fromhex('e1126f5a') not in data[-2048:]:
+        raise ValueError('Invalid Spawn Shortcuts PAK')
+    return dict(file=SHORTCUTS, title='Spawn Shortcuts', digest=sha256(data).hexdigest())
+
+
 def menu_link():
     return f'''<p><a download href="downloads/{MENU}">Mod list &amp; patch warnings PAK ↓</a> · Included in every installer. If a <strong>PATCH WARNING</strong> appears, choose <strong>Exit &amp; Fix Patches</strong> and reopen the game after repair. Windows installers add an offline repair app. For browser and PAK installs, the button opens <a href="./?repair=1#web-install">Hub repair</a>. Choose your game folder and confirm the changes.</p>
-    <p><a download href="addons/UnderTheSand_BaronSpawnShortcuts_41_P.pak">Spawn Shortcuts PAK ↓</a> · Optional. Press Esc during a trip to see spawn keys for your installed mods. <a href="addons/spawn-shortcuts.png">Preview ↗</a></p>'''
+    <p><a download href="addons/{SHORTCUTS}">Spawn Shortcuts PAK ↓</a> · Optional. Press Esc during a trip to see spawn keys for your installed mods. <a href="addons/spawn-shortcuts.png">Preview ↗</a></p>'''
 
 
 files = {'combined': 'UnderTheSand_BaronCombined_v36.1_35_P.pak',
@@ -88,6 +100,7 @@ def browser_installer(downloads, menu_digest):
     if set(downloads) != set(mods):
         raise ValueError('Incomplete browser installer catalog')
     catalog = {
+        'shortcuts': shortcuts(),
         'menu': dict(file=MENU, digest=menu_digest, title='In-game mod list and patch warnings'),
         'mods': {k: dict(downloads[k], title=name) for k, name in mods.items()},
         'patches': {k: dict(file=name, digest=hashes[name], title=titles[k]) for k, name in files.items()}
@@ -106,8 +119,12 @@ def browser_installer(downloads, menu_digest):
       <fieldset><legend>Choose mods to install or update</legend>
         <p>We recommend <strong>Under the Tweaks and Fixes (UTTAF)</strong> as a base for game fixes and improvements. The other four mods also work without it.</p>
         <div id="mod-choices"></div>
-        <p>Unchecked mods stay installed. Includes the main menu list and matching patches. Browser installs use Hub repair.</p>
-        <div class="all-controls"><button type="button" id="all-mods">Select all</button>
+        <label class="optional-guide"><input type="checkbox" value="shortcuts" id="spawn-shortcuts">
+          <strong>Spawn Shortcuts</strong><span class="optional-label">Optional</span><em id="shortcuts-status"></em>
+          <span class="guide-detail">Press Esc to see spawn keys during a trip. Replaces the pause menu.</span>
+        </label>
+        <p>Unchecked mods stay installed. Gameplay mods include the main menu list and matching patches. Browser installs use Hub repair.</p>
+        <div class="all-controls"><button type="button" id="all-mods">Select all 5</button>
           <button type="button" id="clear-mods">Clear selection</button></div>
       </fieldset>
       <div id="review" aria-live="polite"></div>

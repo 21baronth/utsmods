@@ -34,6 +34,7 @@ export function identify(file) {
   const match = /^UnderTheSand_(.+)_P(?:\s*\(\d+\))?\.pak$/i.exec(file)
   if (!match) return null
   const key = match[1]
+  if (/^BaronSpawnShortcuts_41$/i.test(key)) return {kind:'addon', id:'shortcuts'}
   if (/^BaronInstalledMods_40$/i.test(key)) return {kind:'patch', id:'menu'}
   if (patch.test(key)) return {kind:'patch'}
   for (const [id, pattern] of Object.entries(builds)) {
@@ -46,10 +47,12 @@ export function identify(file) {
 export function plan(catalog, files, selected, repairOnly = false) {
   if (repairOnly && selected.size) throw new Error('Patch repair cannot install mods.')
   const active = new Set(selected)
+  const guide = active.delete('shortcuts')
+  const guideOnly = guide && !active.size
   const kept = [], issues = [], writes = []
-  const previous = files.filter(f => (f.kind === 'patch' && (!repairOnly || f.id !== 'menu')) || selected.has(f.id))
+  const previous = files.filter(f => (!guideOnly && f.kind === 'patch' && (!repairOnly || f.id !== 'menu')) || selected.has(f.id))
   const desired = []
-  for (const [id, mod] of Object.entries(catalog.mods)) {
+  for (const [id, mod] of Object.entries(guideOnly ? {} : catalog.mods)) {
     const found = files.filter(f => f.id === id && f.kind === 'mod')
     if (found.length) active.add(id)
     if (selected.has(id)) {
@@ -60,6 +63,7 @@ export function plan(catalog, files, selected, repairOnly = false) {
       } else kept.push(mod)
     }
   }
+  if (guide) desired.push(catalog.shortcuts)
   if (active.size && !repairOnly) desired.push(catalog.menu)
   const patches = [...requiredPatches(active)].map(key => catalog.patches[key])
   for (const item of [...desired, ...patches]) {

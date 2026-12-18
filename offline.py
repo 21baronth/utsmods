@@ -57,8 +57,8 @@ def prepare():
     if not version:
         raise RuntimeError('The installer is already current. Refresh the plan.')
     STAGE.mkdir(exist_ok=True)
-    for item in [*bundle['mods'].values(), *bundle['patches'].values()]:
-        source = Path('site/downloads') / item['file']
+    for item in [*bundle['mods'].values(), *bundle['patches'].values(), bundle['shortcuts']]:
+        source = Path('site/addons' if item == bundle['shortcuts'] else 'site/downloads') / item['file']
         if sha256(source.read_bytes()).hexdigest() != item['digest']:
             raise ValueError('Invalid payload: '+source.name)
         shutil.copyfile(source, STAGE / source.name)

@@ -27,7 +27,9 @@ For an existing install, close the game and run Repair.cmd from a current ZIP. T
 
 [Download the optional PAK](https://21baronth.github.io/utsmods/addons/UnderTheSand_BaronSpawnShortcuts_41_P.pak) · [See it in game](https://21baronth.github.io/utsmods/addons/spawn-shortcuts.png)
 
-Close the game and place the file in `UnderTheSandREDUX/Content/Paks`. Press **Esc** during a trip to see the available spawn keys, then resume on foot. Remove the file to uninstall. It replaces the pause widget on Update 36. Avoid combining it with another pause menu replacement.
+Both the [web installer](https://21baronth.github.io/utsmods/#web-install) and [offline Windows installer](https://21baronth.github.io/utsmods/#installer) offer **Spawn Shortcuts** below the five gameplay mods. It starts unchecked. **Select all 5** leaves that choice alone. You can check only the guide to install or update it without changing mods, the main menu, the repair app or compatibility patches. Unchecking the guide leaves an installed copy in place.
+
+To install manually, close the game and place the file in `UnderTheSandREDUX/Content/Paks`. Press **Esc** during a trip to see the available spawn keys, then resume on foot. Remove the file to uninstall. It replaces the pause widget on Update 36. Avoid combining it with another pause menu replacement.
 
 The guide uses the mounted markers of current Baron mods and their known default bindings. It covers Kangaroo, both Sierras, Outback, Huntress, the small trailer, tire patching kit and flashlight. It accounts for Sierra’s alternate bindings with Wagon and no UTTAF. Road Rituals has no spawn key. The panel hides when no supported shortcuts are active. Third-party and custom bindings are outside its scope.
 
@@ -47,7 +49,7 @@ Use Python 3.10+ with python -m pip install -r requirements.txt, then python bui
 
 The [Refresh catalog workflow](https://github.com/21baronth/utsmods/actions/workflows/pages.yml) checks the five mod repositories every 15 minutes, on pushes to main and on manual runs. It includes published prereleases. Drafts are ignored. It refreshes the entire site at minute 23 each hour, on pushes, on manual runs and after each new installer.
 
-Publish each complete mod release with its main PAK, matching installer ZIP, parent patches and Steam build in the release notes. When the versions or PAK checksums change, the workflow verifies all five packages, rebuilds on Windows and tests all 32 selections. It checks for newer releases again before publishing a versioned EXE, the shared menu PAK and all five individual ZIPs with matching files. The Hub verifies the download before deployment. A failed build leaves the previous site online. Fix the release and rerun the workflow or let the next check pick it up.
+Publish each complete mod release with its main PAK, matching installer ZIP, parent patches and Steam build in the release notes. When versions or PAK checksums change, including the optional guide in site/addons, the workflow verifies all five packages, rebuilds on Windows and tests all 64 selections. It checks for newer releases again before publishing a versioned EXE, the shared menu PAK and all five individual ZIPs with matching files. The Hub verifies the download before deployment. A failed build leaves the previous site online. Fix the release and rerun the workflow or let the next check pick it up.
 
 Each mod has a direct main PAK, a Windows installer and direct compatibility PAKs. [Select the installed mods](https://21baronth.github.io/utsmods/#patch-finder) before a manual install. Never copy every patch. Installer 1.2.0 installs the current releases in any order. Repair.cmd remains available as a fallback.
 

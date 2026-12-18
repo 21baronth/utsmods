@@ -1,4 +1,6 @@
-Choose any of the five mods in one offline Windows app. The installer detects your Steam game folder, displays existing mods and selects the required compatibility PAKs. It installs or updates only the mods you check and backs up replaced files under `UnderTheSandREDUX/Content/ModHubBackups`.
+Choose any of the five mods and the optional **Spawn Shortcuts** guide in one offline Windows app. The installer detects your Steam game folder, displays existing mods and selects the required compatibility PAKs. It installs or updates only the mods you check and backs up replaced files under `UnderTheSandREDUX/Content/ModHubBackups`.
+
+**Spawn Shortcuts** starts unchecked. Select it by itself or alongside your mods. **Select all 5** leaves this option alone. Press Esc during a trip to see the keys for your installed mods. Installing only the guide leaves gameplay mods and patches untouched. Unchecking it preserves an existing copy. To uninstall, close the game and remove `UnderTheSand_BaronSpawnShortcuts_41_P.pak` from `UnderTheSandREDUX/Content/Paks`. Other pause menu replacements may conflict.
 
 The in-game main menu lists the supported mods it detects, with versions for matching filenames. An amber **PATCH WARNING** names missing or conflicting compatibility patches. The check covers the five supported mods and seven patches, including the Combined and Wagon return variants. It also flags common duplicate downloads. Choose **Exit & Fix Patches** when the warning appears. The Windows installers place a versioned `BaronPatchRepair` app in `UnderTheSandREDUX/Content`. It runs only on request, waits for the game to close, backs up conflicts and restores required patches offline. Reopen the game after confirmation. Play stays available.
 
@@ -19,7 +21,7 @@ Requires Windows with .NET Framework 4.8 and a purchased copy of UNDER the SAND,
 
 @VERSIONS@
 
-The compiled warning logic passed all 4,096 combinations of mods and compatibility patches. All 32 patch repair combinations and all 31 nonempty selections passed file and patch checks in isolated folders. The installer also blocked the empty selection and passed repeat installation and backup checks.
+The compiled warning logic passed all 4,096 combinations of mods and compatibility patches. All 32 patch repair combinations and all 63 nonempty selections passed file and patch checks in isolated folders. The installer also blocked the empty selection and passed repeat installation and backup checks.
 
 ## Credits
 

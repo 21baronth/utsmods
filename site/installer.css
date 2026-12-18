@@ -33,3 +33,11 @@
 .folder-bar{flex-wrap:wrap}
 #web-install,#installer,#patch-finder{scroll-margin-top:12px}
 #web-install summary,.installbox summary,.patchbox summary{min-height:32px;padding-block:4px}
+
+#web-install .optional-guide{display:grid;grid-template-columns:auto 1fr auto;gap:2px 9px;align-items:center;margin-top:8px;padding:10px;background:#263533;border:1px solid #4a665c;border-radius:8px;cursor:pointer}
+#web-install .optional-guide:has(:checked){background:#294d40;border-color:#a0e6c9}
+.optional-guide .optional-label,.optional-guide em{font:600 14px/1.4 system-ui;color:#ffc383}
+.optional-guide .guide-detail,.optional-guide em{grid-column:2/-1;font:14px/1.5 system-ui}
+.optional-guide em:empty{display:none}
+.optional-guide .guide-detail{color:#c4cec7}
+@media(max-width:340px){#web-install .optional-guide{grid-template-columns:auto 1fr}.optional-guide .optional-label{grid-column:2}}

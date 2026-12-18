@@ -4,6 +4,7 @@ import { locate, scan, install } from './game-files.js'
 const el = id => document.getElementById(id)
 const catalog = JSON.parse(el('mod-catalog').textContent)
 const pick = el('choose-folder'), choices = el('mod-choices'), status = el('install-status')
+const guide = el('spawn-shortcuts')
 const confirm = el('closed'), apply = el('install-selected')
 let game, files, pending = false
 const repairMode = new URLSearchParams(location.search).get('repair') === '1'
@@ -33,6 +34,8 @@ function fail(error) {
 }
 function reset() {
   game = files = null
+  guide.checked = false
+  el('shortcuts-status').textContent = ''
   el('selection').hidden = true
   choices.replaceChildren()
   el('review').replaceChildren()
@@ -50,7 +53,9 @@ function lock(value) {
 }
 function selected() {
   if (repairMode) return new Set()
-  return new Set(Array.from(choices.querySelectorAll(':checked'), box => box.value))
+  const set = new Set(Array.from(choices.querySelectorAll(':checked'), box => box.value))
+  if (guide.checked) set.add('shortcuts')
+  return set
 }
 function node(tag, text) {
   const child = document.createElement(tag)
@@ -59,6 +64,7 @@ function node(tag, text) {
 }
 function review() {
   const chosen = selected()
+  if (!repairMode) apply.textContent = chosen.size === 1 && guide.checked ? 'Install shortcuts' : 'Install selected mods'
   const panel = el('review')
   panel.replaceChildren()
   confirm.checked = false
@@ -69,7 +75,8 @@ function review() {
   if (result.issues.length) return display(result.issues.join(' '), 'error')
   const {patches, writes, previous, kept} = result
   panel.append(node('h4', 'Review changes'))
-  panel.append(node('p', patches.length ? 'Required patches · '+patches.map(p=>p.title).join(', ') : 'No patches required.'))
+  if (chosen.size === 1 && chosen.has('shortcuts')) panel.append(node('p', 'Only the pause menu guide is selected. Gameplay mods and patches stay unchanged.'))
+  else panel.append(node('p', patches.length ? 'Required patches · '+patches.map(p=>p.title).join(', ') : 'No patches required.'))
   if (kept.length) panel.append(node('p','Already current · '+kept.map(p=>p.title).join(', ')))
   const list = document.createElement('ul')
   for (const item of writes) {
@@ -101,6 +108,11 @@ function populate() {
     if (found.length) label.append(node('em',current ? 'Installed' : 'Different build'))
     choices.append(label)
   }
+  const installed = files.filter(f => f.kind === 'addon' && f.id === 'shortcuts')
+  guide.checked = false
+  el('shortcuts-status').textContent = !installed.length ? '' :
+    installed.length === 1 && installed[0].digest === catalog.shortcuts.digest &&
+    installed[0].file.toLowerCase() === catalog.shortcuts.file.toLowerCase() ? 'Installed' : 'Different build or duplicate'
   el('folder-label').textContent = game.root.name+' · Original game PAK found'
   el('selection').hidden = false
   pick.lastChild.textContent = 'Change folder'
@@ -111,10 +123,10 @@ if (!supported) {
   pick.hidden = true
   el('pick-hint').textContent = 'For direct installation, open this site in desktop Chrome or Edge on Windows. You can also download the offline installer or individual PAKs.'
 } else {
-  for (const [kind, items] of [['mod',catalog.mods],['patch',{...catalog.patches, menu:catalog.menu}]]) {
+  for (const [kind, items] of [['mod',catalog.mods],['addon',{shortcuts:catalog.shortcuts}],['patch',{...catalog.patches, menu:catalog.menu}]]) {
     for (const [key,item] of Object.entries(items)) {
       const type = identify(item.file)
-      if (type?.kind !== kind || ((kind === 'mod' || key === 'menu') && type.id !== key) || !/^[a-f0-9]{64}$/.test(item.digest)) {
+      if (type?.kind !== kind || ((kind !== 'patch' || key === 'menu') && type.id !== key) || !/^[a-f0-9]{64}$/.test(item.digest)) {
         display('Unsupported catalog. Please use a Windows installer below.', 'error')
         throw new Error('Invalid mod catalog')
       }
@@ -137,9 +149,10 @@ pick.onclick = async () => {
   } finally { lock(false) }
 }
 el('forget-folder').onclick = reset
-choices.onchange = review
+guide.onchange = choices.onchange = review
 for (const [id, on] of [['all-mods',true],['clear-mods',false]]) {
   el(id).onclick = () => {
+    if (!on) guide.checked = false
     for (const box of choices.querySelectorAll('input')) box.checked = on
     review()
   }

@@ -54,7 +54,7 @@ jobs:
           path: .offline-src
           ssh-key: ${{ secrets.OFFLINE_BUILDER_READ_KEY }}
           persist-credentials: false
-      - name: Compile and test all 32 selections in isolated folders
+      - name: Compile and test all 64 selections in isolated folders
         run: python .offline-src/build.py .offline-stage
       - name: Recheck inputs and publish the tested EXE, menu PAK and ZIPs
         run: python offline.py publish

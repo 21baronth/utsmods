@@ -109,6 +109,17 @@ mirror_patches()
 page=page.replace('ROADSCENE',Path('site/road.svg').read_text(encoding='utf-8'))
 catalog=dict(d for d in downloads if d)
 setup_box=installer_box(api, catalog)
+# Mod guides quote their parent READMEs. The Hub installer ZIPs come from the
+# latest offline build, so their embedded menu and repair app can be newer.
+for key,item in catalog.items():
+    name=f"{key}_{item['version'].split()[0]}_Installer.zip"
+    digest=sha256((Path('site/downloads') / name).read_bytes()).hexdigest()
+    detail=Path('site') / (guides[key][0]+'.html')
+    html=detail.read_text(encoding='utf8')
+    label='<code>'+name+'</code> · <code>'
+    updated=re.sub(re.escape(label)+r'[0-9a-f]{64}(?=</code>)', label+digest, html)
+    if updated!=html:
+        detail.write_text(updated,encoding='utf8')
 menu_digest=sha256((Path('site/downloads') / MENU).read_bytes()).hexdigest()
 page=page.replace('BROWSERINSTALLER',browser_installer(catalog, menu_digest))
 Path('site/index.html').write_text(page.replace('INSTALLERBOX',setup_box).replace('PATCHFINDER',finder()).replace('MODCARDS',''.join(cards[:5])).replace('TOOLCARDS',''.join(cards[5:])),encoding='utf-8')

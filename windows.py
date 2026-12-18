@@ -3,10 +3,10 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
-from compatibility import MENU, mods, files, hashes
+from compatibility import MENU, mods, files, hashes, shortcuts
 from packages import fetch, verify, unpack
 
-BUILDER = '89e448c41ae97c12c165ae7c9bbefb3e63fb9a2a'
+BUILDER = 'd33d2a1bf22a27c06d288893e99f750d1e905b94'
 
 
 def snapshot(downloads):
@@ -18,6 +18,7 @@ def snapshot(downloads):
         raise ValueError('All five releases must target the same Steam build')
     return {
         'builder': BUILDER,
+        'shortcuts': shortcuts(),
         'game': list(game.groups()),
         'mods': {k: downloads[k] for k in mods},
         'patches': {k: {'file': n, 'digest': hashes[n]} for k, n in files.items()},
@@ -65,7 +66,10 @@ def check_companions(bundle, folder, read, installer=None, version=None):
     helper = None
     if installer is not None:
         app = f'BaronPatchRepair-{version}.exe'
-        payload = unpack(installer, [app, MENU, *hashes, *(item['file'] for item in bundle['mods'].values())])
+        guide = bundle['shortcuts']
+        payload = unpack(installer, [app, MENU, guide['file'], *hashes, *(item['file'] for item in bundle['mods'].values())])
+        if sha256(payload[guide['file']]).hexdigest() != guide['digest']:
+            raise ValueError('Windows installer and Hub shortcut guides differ')
         if payload[MENU] != menu or any(sha256(payload[n]).hexdigest() != digest for n, digest in hashes.items()):
             raise ValueError('Windows installer and Hub patches differ')
         helper = (app, payload[app])
@@ -104,7 +108,7 @@ def installer_box(api, downloads):
     (folder / exe).write_bytes(data)
     return f"""<div id="installer" class="installbox">
     <div><h3>Offline installer</h3>
-    <p>Choose any of the five mods. The installer finds your game folder and adds the mod list, required patches and offline repair app. Unchecked mods stay installed.</p></div>
+    <p>Choose any of the five mods or add the optional Spawn Shortcuts guide. The installer finds your game folder. Gameplay mods include the mod list, required patches and offline repair app. Unchecked mods stay installed.</p></div>
     <div class="get"><a download href="downloads/{exe}">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download Windows installer</a>
     <span>Offline EXE · v{version} · {len(data)/1000000:.1f} MB · Update {update}</span></div>

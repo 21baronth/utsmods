@@ -63,6 +63,13 @@ class ReleaseTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             offline.catalog(self.read)
 
+    def test_guide_rebuild_is_independent_of_five_gameplay_mods(self):
+        changed = deepcopy(self.before)
+        changed['shortcuts']['digest'] = '1'*64
+        self.assertEqual(offline.next_version(changed, self.read), '1.0.4')
+        self.assertEqual(companions(changed), companions(self.before))
+        self.assertEqual(len(changed['mods']), 5)
+
     def test_menu_stays_separate_from_compatibility_patches(self):
         files = companions(self.before)
         self.assertEqual(files[0], MENU)

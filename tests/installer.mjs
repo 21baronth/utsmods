@@ -1,6 +1,7 @@
 // Run after build.py. Use the actual published bytes in an isolated in-memory folder.
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
+import {createHash} from 'node:crypto'
 import {identify, plan, requiredPatches} from '../site/mod-plan.js'
 import {locate, scan, install} from '../site/game-files.js'
 
@@ -12,6 +13,13 @@ const keys = ['uttaf', 'utssierra', 'utswagon', 'utskangaroo', 'utsroadrituals']
 const displayOrder = ['uttaf', 'utsroadrituals', 'utskangaroo', 'utssierra', 'utswagon']
 assert.deepEqual(Object.keys(catalog.mods), displayOrder)
 assert.equal(catalog.mods.utssierra.title, 'Sierra')
+for (const [i,slug] of ['tweaks-and-fixes','road-rituals','kangaroo','sierra','wagon'].entries()) {
+  const id = displayOrder[i]
+  const name = id+'_'+catalog.mods[id].version.split(' ')[0]+'_Installer.zip'
+  const detail = await readFile(new URL(slug+'.html',site),'utf8')
+  const digest = createHash('sha256').update(await readFile(new URL('downloads/'+name,site))).digest('hex')
+  if (detail.includes('<code>'+name+'</code> · <code>')) assert(detail.includes('<code>'+name+'</code> · <code>'+digest+'</code>'))
+}
 assert.deepEqual([...html.matchAll(/<h3><a href="([^"]+)">/g)].slice(0,5).map(m => m[1]),
   ['tweaks-and-fixes.html', 'road-rituals.html', 'kangaroo.html', 'sierra.html', 'wagon.html'])
 // Windows installer patch sets, indexed by the five selection bits above.
@@ -29,11 +37,15 @@ for (const entry of [...Object.values(catalog.mods), ...Object.values(catalog.pa
   assert(identify(entry.file))
   assets.set(entry.file, await readFile(new URL('downloads/'+entry.file, site)))
 }
+const shortcut = catalog.shortcuts.file
+assert.deepEqual(identify(shortcut), {kind:'addon', id:'shortcuts'})
+assets.set(shortcut, await readFile(new URL('addons/'+shortcut, site)))
 const menuCopy = catalog.menu.file.replace('.pak',' (1).pak')
 assert.deepEqual(identify(menuCopy), {kind:'patch', id:'menu'})
 let brokenDownload
 globalThis.fetch = async url => {
-  const name = decodeURIComponent(url.slice('downloads/'.length))
+  const name = decodeURIComponent(url.split('/').pop())
+  assert.equal(url, (name === shortcut ? 'addons/' : 'downloads/') + name)
   assert(assets.has(name))
   return new Response(name === brokenDownload ? 'corrupt' : assets.get(name))
 }
@@ -190,3 +202,43 @@ for (const [mask, patches] of expected.entries()) {
   assert.equal(await paks.text(wagon),'different build')
 }
 console.log('Patch-only browser repair passed all 32 combinations including orphaned patches')
+
+const guideOnly = new Set(['shortcuts'])
+for (const [mask, patches] of expected.entries()) {
+  const game = await gameFolder()
+  const mods = new Set(keys.filter((_,i) => mask & (1<<i)))
+  const selected = new Set([...mods, 'shortcuts'])
+  const expectedFiles = [stock,custom,shortcut, ...[...mods].map(id => catalog.mods[id].file)]
+  if (mask) expectedFiles.push(catalog.menu.file)
+  for (const key of patches.split('+').filter(Boolean)) expectedFiles.push(catalog.patches[key].file)
+  assert(await apply(game, selected))
+  assert.deepEqual([...game.paks.children.keys()].sort(),expectedFiles.sort())
+  assert.equal(await apply(game,selected),null)
+  assert.equal(await repair(game),null)
+  assert(game.paks.children.has(shortcut))
+}
+{
+  const game = await gameFolder()
+  const {paks, content} = game
+  const duplicateGuide = shortcut.replace('.pak',' (1).pak')
+  paks.add(shortcut,'custom guide')
+  paks.add(duplicateGuide,'second')
+  await apply(game,new Set(keys))
+  assert.equal(await paks.text(shortcut),'custom guide')
+  assert.equal(await repair(game),null)
+  paks.removeEntry(catalog.patches.combined.file)
+  brokenDownload = shortcut
+  await assert.rejects(apply(game,guideOnly), /verification failed/)
+  assert.equal(await paks.text(shortcut),'custom guide')
+  brokenDownload = null
+  const location = await apply(game,guideOnly)
+  const backup = content.getDirectoryHandle('ModHubBackups').getDirectoryHandle(location.split('/').pop())
+  assert.equal(await backup.text(shortcut),'custom guide')
+  assert.equal(await backup.text(duplicateGuide),'second')
+  assert(!paks.children.has(duplicateGuide))
+  assert(!paks.children.has(catalog.patches.combined.file))
+  assert.equal(await apply(game,guideOnly),null)
+  assert(await repair(game))
+  assert.equal(await apply(game,new Set([...keys,'shortcuts'])),null)
+}
+console.log('Optional Spawn Shortcuts passed all 32 combinations, isolation, duplicate and backup checks')

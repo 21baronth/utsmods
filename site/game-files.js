@@ -74,7 +74,8 @@ async function check(dir, name, expected) {
 }
 
 async function download(item) {
-  const response = await fetch('downloads/'+encodeURIComponent(item.file), {cache:'no-store', redirect:'error'})
+  const path = identify(item.file)?.kind === 'addon' ? 'addons/' : 'downloads/'
+  const response = await fetch(path+encodeURIComponent(item.file), {cache:'no-store', redirect:'error'})
   if (!response.ok) throw new Error('Download failed for '+item.title+'. Try again.')
   const bytes = await response.arrayBuffer()
   if (await hash(bytes) !== item.digest) {
