@@ -3,9 +3,9 @@ from pathlib import Path
 
 tools = {
     'utspoicreator': [
-        ('poi-016-review', 'Roadside Diner and Windmill Yard share one PAK. Select a project to review its site plan and assigned slot.'),
-        ('poi-016-checks', 'A player start blocks the export. Click the flagged placement to fix it in the editor, then reopen the lineup.'),
-        ('poi-016-install', 'After verification, select the map you want to test and choose Find POIs in a Save to open its slot.')],
+        ('poi-017-finder', 'The gold route leads from the saved position to Roadside Diner. Select a numbered road to preview a different destination.'),
+        ('poi-017-checkpoint', 'The checkpoint puts Roadside Diner on road #18 and adds two loot items. Launch test and Create playtest ZIP use this same checkpoint.'),
+        ('poi-017-survival', 'In-game survival test on road #18. The player starts on foot facing Roadside Diner, about 99 m away.')],
     'utsvehicleworkshop': [
         ('vehicle-parts', 'A two-tone Sierra project with the body selected in the Parts tab.'),
         ('vehicle-materials', 'Material Manager highlights the hood for a new finish.'),
@@ -53,7 +53,7 @@ def gallery(repo):
     note='<p>Captured in Kangaroo v0.5.0 Public Beta.</p>' if repo=='utskangaroo' else ''
     if repo=='utswagon':
         note='<p>Captured in Wagon v0.3.10 with the Stock return-home file.</p>'
-    heading='Editor screenshots' if repo in tools else 'In-game screenshots'
+    heading='Editor and in-game screenshots' if repo=='utspoicreator' else 'Editor screenshots' if repo in tools else 'In-game screenshots'
     return f"""<section class="gallery" aria-label="{heading}">
     <h2>{heading}</h2>{note}<div class="frames">{''.join(frames)}</div>
     <dialog class="viewer" aria-label="Screenshot viewer"><div class="bar">
