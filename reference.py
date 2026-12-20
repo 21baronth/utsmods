@@ -29,7 +29,13 @@ def reference(repo,api):
     # The page already has the title, description and download buttons.
     raw=raw[raw.index('\n## '):]
     if repo=='utspoicreator':
-        raw='## Illustrated field guide\n\n[Read the 20-page POI Creator guide (PDF)](https://raw.githubusercontent.com/21baronth/utspoicreator/HEAD/docs/POI_Creator_Field_Guide_0.10.0.pdf)\n'+raw
+        docs='https://21baronth.github.io/utspoicreator/docs/'
+        guide=docs+'POI_Creator_Field_Guide_0.12.3.pdf'
+        raw=('## Illustrated field guide\n\n'
+             f'[Read the 24-page POI Creator guide (PDF)]({guide}). '
+             'Select Classic to match the v0.12.3 screenshots. For Architect controls, see '
+             '[Workspaces and editing](#workspaces-and-editing).\n\n'
+             f'[![Roadside Diner on the POI Creator field guide cover]({docs}poi-creator-field-guide-cover.png)]({guide})\n'+raw)
     if repo=='utsvehicleworkshop':
         raw=workshop_covers(raw)
     md=MarkdownIt('commonmark',{'html':False}).enable('table')

@@ -46,6 +46,7 @@ summary{cursor:pointer;color:#ffac66}
 .chapters p{color:inherit;margin:8px 0}
 #manual-and-sierra-guide p:has(a > img){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:12px}
 #manual-and-sierra-guide img{display:block;width:100%;height:auto}
+#illustrated-field-guide img{display:block;width:min(100%,590px);height:auto}
 .chapters strong{color:#fff1d6}
 .chapters pre,.tablebox{overflow:auto;border-radius:8px;background:#232623}
 .chapters pre{padding:16px}

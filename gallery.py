@@ -3,9 +3,9 @@ from pathlib import Path
 
 tools = {
     'utspoicreator': [
-        ('poi-zoom', 'A generated roadside stop in the 3D viewport, with the main building and parked vehicles along the road.'),
-        ('poi-generator', 'The layout generator previews the road and building footprints before placing the scene.'),
-        ('poi-stock-0', 'The stock PLACE_01 scrapyard opened for editing, with vehicles and spawn markers visible.')],
+        ('poi-architect-dark', 'Workshop Dark with the Roadside Diner project open and an item spawner selected.'),
+        ('poi-architect-light', 'Architect Light with the View tools open for textures, cutaway and time of day.'),
+        ('poi-architect-focus', 'Focus mode gives the map the full workspace. Press Shift+Space to restore the panels.')],
     'utsvehicleworkshop': [
         ('vehicle-parts', 'A two-tone Sierra project with the body selected in the Parts tab.'),
         ('vehicle-materials', 'Material Manager highlights the hood for a new finish.'),
