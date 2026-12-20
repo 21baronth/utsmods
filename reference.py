@@ -33,7 +33,8 @@ def reference(repo,api):
         guide=docs+'POI_Creator_Field_Guide_0.12.3.pdf'
         raw=('## Illustrated field guide\n\n'
              f'[Read the 24-page POI Creator guide (PDF)]({guide}). '
-             'Select Classic to match the v0.12.3 screenshots. For Architect controls, see '
+             'Select Classic to match the v0.12.3 screenshots. For Architect, see '
+             '[Asset browser and viewport](#asset-browser-and-viewport) and '
              '[Workspaces and editing](#workspaces-and-editing).\n\n'
              f'[![Roadside Diner on the POI Creator field guide cover]({docs}poi-creator-field-guide-cover.png)]({guide})\n'+raw)
     if repo=='utsvehicleworkshop':

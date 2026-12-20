@@ -3,9 +3,9 @@ from pathlib import Path
 
 tools = {
     'utspoicreator': [
-        ('poi-architect-dark', 'Workshop Dark with the Roadside Diner project open and an item spawner selected.'),
-        ('poi-architect-light', 'Architect Light with the View tools open for textures, cutaway and time of day.'),
-        ('poi-architect-focus', 'Focus mode gives the map the full workspace. Press Shift+Space to restore the panels.')],
+        ('poi-014-library', 'Hover over Diner 01 in a custom collection to preview the model and check its dimensions.'),
+        ('poi-014-blueprint', 'Blueprint shows building footprints and road edges. Press M and click two points to measure the gap.'),
+        ('poi-014-overlaps', 'A second diner crosses the road. The red footprint flags a possible overlap for review.')],
     'utsvehicleworkshop': [
         ('vehicle-parts', 'A two-tone Sierra project with the body selected in the Parts tab.'),
         ('vehicle-materials', 'Material Manager highlights the hood for a new finish.'),
