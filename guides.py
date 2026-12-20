@@ -41,12 +41,14 @@ guides = {
 'utspoicreator': ('poi-creator', [
 'Sculpt desert terrain, edit any of the 22 stock POIs or extract a 45 × 60 m area from a larger flat layout. Add roads, buildings and spawn points.',
 'On Windows, press F6 to inspect your unsaved POI with a flying camera or test it in survival on a temporary copy of your save.',
-'Export several named locations in one PAK. Find a POI in a save, choose its road or create a playtest ZIP that starts you on foot nearby.'], [
+'Export several named locations in one PAK. Find a POI in a save, choose its road or create a playtest ZIP that starts you on foot nearby.',
+'Since v0.12.1, F6 Survival, playtest ZIPs and edited save copies add loot from named Creator PAKs. Always Spawn guarantees an item. More Items increases the share of ordinary spawners used.'], [
 'Choose Open editor and select your stock PAK or Paks folder. For in-game testing, extract the Windows ZIP and open the Roadside Diner example in the examples folder.',
 'In the Windows editor, press F6. Choose Flying camera for the POI alone, or Survival to pick a world saved on foot and a road. Close the test with Alt+F4.',
 'To keep a build, choose Export Playable PAK and run Check export. Select a flagged placement to inspect it. With the game closed, copy the PAK into the game folder below.',
-'Start a new world for random placement, or use Find POIs in a Save to assign a road in a separate save copy. Back up the original before replacing it.'],
-'Requires a purchased copy of UNDER the SAND. F6 tests leave out other mods and discard progress. Keep project names and slot IDs stable when updating a PAK. Automatic loot generation and sculpted terrain export are experimental.'),
+'Start a new world for random placement, or use Find POIs in a Save to assign a road in a separate save copy.',
+'To refresh an empty POI, open the save and matching PAK in Find POIs in a Save. Select the POI, keep its current road and click Assign to selected slot. Save the edited copy. Close the game and back up the original before replacing it.'],
+'Requires a purchased copy of UNDER the SAND. Existing saves keep their loose items when you change a PAK. Refreshing skips matching items within 50 cm but can replenish collected or moved items. F6 tests exclude other mods and discard progress. Keep project names and slot IDs stable. Sculpted terrain export is experimental.'),
 'utscollisionworkshop': ('collision-workshop', [
 'Compare a vehicle’s visible body with the shapes that determine where it hits other objects.',
 'Move, rotate and resize shapes in 3D. Merge boxes to reduce the number of parts, then check that doorways and gaps remain open.',
