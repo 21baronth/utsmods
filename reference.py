@@ -3,6 +3,25 @@ from html import escape
 from markdown_it import MarkdownIt
 from urllib.parse import urljoin
 
+WORKSHOP_SITE='https://21baronth.github.io/utsvehicleworkshop/'
+WORKSHOP_COVER=re.compile(
+    r'<a href="(https://21baronth\.github\.io/utsvehicleworkshop/dist/Vehicle-Workshop-[\w.\-]+\.pdf(?:\?rev=[a-f0-9]+)?)">'
+    r'<img src="(dist/docs/[\w-]+-cover\.png)" width="\d+%" alt="([^"\[\]<>]+)"></a>'
+)
+
+
+def workshop_covers(raw):
+    # Convert the README's two linked covers to Markdown while keeping raw HTML disabled.
+    def replace_block(block):
+        covers=WORKSHOP_COVER.findall(block[1])
+        if len(covers)!=2 or WORKSHOP_COVER.sub('',block[1]).replace('&nbsp;','').strip():
+            return block[0]
+        return ' '.join(f'[![{alt}]({urljoin(WORKSHOP_SITE,src)})]({href})'
+                        for href,src,alt in covers)
+
+    return re.sub(r'<p align="center">(.*?)</p>',replace_block,raw,flags=re.S)
+
+
 def reference(repo,api):
     doc=api(repo,'readme')
     raw=base64.b64decode(doc['content']).decode('utf-8-sig').replace('\r','')
@@ -11,6 +30,8 @@ def reference(repo,api):
     raw=raw[raw.index('\n## '):]
     if repo=='utspoicreator':
         raw='## Illustrated field guide\n\n[Read the 20-page POI Creator guide (PDF)](https://raw.githubusercontent.com/21baronth/utspoicreator/HEAD/docs/POI_Creator_Field_Guide_0.10.0.pdf)\n'+raw
+    if repo=='utsvehicleworkshop':
+        raw=workshop_covers(raw)
     md=MarkdownIt('commonmark',{'html':False}).enable('table')
     tokens=md.parse(raw)
     blocks=[]
