@@ -4,7 +4,7 @@ from packages import api, package, mirror_patches
 from hashlib import sha256
 from compatibility import MENU, panel, finder, browser_installer
 from windows import installer_box
-from reference import reference
+from reference import reference, POI_FIELD, POI_QUICK
 from guides import guides
 import re
 from html import escape
@@ -49,6 +49,9 @@ def card(pair):
                     link('Windows ZIP · '+release['tag_name'],asset['browser_download_url'])
             if len(buttons)>1:
                 break
+        if repo=='utspoicreator':
+            link('Field guide PDF',POI_FIELD)
+            link('Quick reference PDF',POI_QUICK)
         if repo=='utscollisionworkshop' and len(buttons)==1:
             link('Windows source ZIP',base+'/archive/refs/heads/main.zip')
     else:

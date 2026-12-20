@@ -52,7 +52,7 @@ guides = {
 'Open Inspect to see map bounds, alignment guides, estimated overlaps and spawner icons. Check actual collisions in game.',
 'Architect is the default workspace. Choose Workshop Dark or Architect Light, resize panels or collapse either side for more room.',
 'Press Ctrl+K to find a command. Shift+Space focuses the viewport. Press it again or use Esc to restore the panels.',
-'Classic, Studio, Canvas and Survey are still available. Upgrading from Classic opens Architect once. Select Classic again to keep it or follow the illustrated guide.',
+'Follow the v0.18.0 field guide in Architect. Classic, Studio, Canvas and Survey remain available. The archived v0.12.3 guide shows the Classic toolbars.',
 'Sculpt desert terrain, edit any of the 22 stock POIs or extract a 45 × 60 m area from a larger flat layout. Add roads, buildings and spawn points.',
 'On Windows, press F6 to inspect your unsaved POI with a flying camera or test it in survival on a temporary copy of your save.',
 'F6 Survival, playtest ZIPs and edited save copies add loot from named Creator PAKs. They also populate clear buried secret markers on the flat base and all 22 stock templates while preserving partial digging progress.',

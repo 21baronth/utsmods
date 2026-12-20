@@ -3,6 +3,11 @@ from html import escape
 from markdown_it import MarkdownIt
 from urllib.parse import urljoin
 
+POI_DOCS='https://21baronth.github.io/utspoicreator/docs/'
+POI_EDITION='0.18.0'
+POI_FIELD=f'{POI_DOCS}POI_Creator_Field_Guide_{POI_EDITION}.pdf'
+POI_QUICK=f'{POI_DOCS}POI_Creator_Quick_Reference_{POI_EDITION}.pdf'
+
 WORKSHOP_SITE='https://21baronth.github.io/utsvehicleworkshop/'
 WORKSHOP_COVER=re.compile(
     r'<a href="(https://21baronth\.github\.io/utsvehicleworkshop/dist/Vehicle-Workshop-[\w.\-]+\.pdf(?:\?rev=[a-f0-9]+)?)">'
@@ -29,11 +34,15 @@ def reference(repo,api):
     # The page already has the title, description and download buttons.
     raw=raw[raw.index('\n## '):]
     if repo=='utspoicreator':
-        docs='https://21baronth.github.io/utspoicreator/docs/'
-        guide=docs+'POI_Creator_Field_Guide_0.12.3.pdf'
         raw=('## Illustrated field guide\n\n'
-             f'[Read the 24-page POI Creator guide (PDF)]({guide}). '
-             'Select Classic to match the v0.12.3 screenshots. For newer tools, see '
+             f'[Read the 32-page Architect field guide (PDF, v{POI_EDITION})]({POI_FIELD}). '
+             'Follow Roadside Diner from the site plan to a survival test. Lower Hillside Bend on page 12, '
+             'check spawns on pages 15-18 and find your export on page 24.\n\n'
+             f'[Print the two-page quick reference (PDF)]({POI_QUICK}) for controls, marker spacing, '
+             'test modes and installation paths. Print double-sided in landscape.\n\n'
+             f'[![Roadside Diner on the POI Creator field guide cover]({POI_DOCS}poi-creator-field-guide-{POI_EDITION}.png)]({POI_FIELD})\n\n'
+             f'Using the original toolbars? [Classic field guide (PDF, v0.12.3)]({POI_DOCS}POI_Creator_Field_Guide_0.12.3.pdf).\n\n'
+             'Jump to '
              '[Road grading](#draw-and-grade-roads) with the '
              '[Hillside Bend example](https://21baronth.github.io/utspoicreator/examples/Hillside%20Bend.uts-poi.json), '
              '[Terrain brushes](#sculpt-a-hill), '
@@ -42,8 +51,7 @@ def reference(repo,api):
              '[Export lineups](#reviewing-and-reusing-a-lineup), '
              '[Spawner inspector](#spawner-inspector), '
              '[Asset browser and viewport](#asset-browser-and-viewport) and '
-             '[Workspaces and editing](#workspaces-and-editing).\n\n'
-             f'[![Roadside Diner on the POI Creator field guide cover]({docs}poi-creator-field-guide-cover.png)]({guide})\n'+raw)
+             '[Workspaces and editing](#workspaces-and-editing).\n\n'+raw)
     if repo=='utsvehicleworkshop':
         raw=workshop_covers(raw)
     md=MarkdownIt('commonmark',{'html':False}).enable('table')
