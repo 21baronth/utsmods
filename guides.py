@@ -39,12 +39,14 @@ guides = {
 'Close the game and copy the exported PAK into the Paks folder. On a test save, stand in an open area and press Ctrl+F7 or your chosen shortcut.'],
 'The web editor saves .vwproject files and the Windows version uses .utsvehicle files. Keep your original model and textures alongside the Windows project.'),
 'utspoicreator': ('poi-creator', [
-'Build roadside stops with stock buildings and props, sculpt desert terrain and save editable layouts.',
-'Combine multiple locations in one playable PAK. Custom slots start at PLACE_23, keeping the stock locations in the generator.'], [
-'Open the browser editor and select the stock PAK. Select the entire Paks folder if you want the editor to check for other controller overrides.',
-'Start a 45 × 60 metre plane. Arrange stock meshes, save your project and choose Export Playable PAK.',
-'Close the game, place the exported PAK beside the stock PAK and start a new world to roll a fresh location list.'],
-'Keep the project order consistent when re-exporting for an existing save. Save layouts with moved interactive actors or larger planes as editable projects.'),
+'Sculpt desert terrain, edit any of the 22 stock POIs or extract a 45 × 60 m area from a larger flat layout. Add roads, buildings and spawn points.',
+'On Windows, press F6 to inspect your unsaved POI with a flying camera or test it in survival on a temporary copy of your save.',
+'Export several named locations in one PAK. Find a POI in a save, choose its road or create a playtest ZIP that starts you on foot nearby.'], [
+'Choose Open editor and select your stock PAK or Paks folder. For in-game testing, extract the Windows ZIP and open the Roadside Diner example in the examples folder.',
+'In the Windows editor, press F6. Choose Flying camera for the POI alone, or Survival to pick a world saved on foot and a road. Close the test with Alt+F4.',
+'To keep a build, choose Export Playable PAK and run Check export. Select a flagged placement to inspect it. With the game closed, copy the PAK into the game folder below.',
+'Start a new world for random placement, or use Find POIs in a Save to assign a road in a separate save copy. Back up the original before replacing it.'],
+'Requires a purchased copy of UNDER the SAND. F6 tests leave out other mods and discard progress. Keep project names and slot IDs stable when updating a PAK. Automatic loot generation and sculpted terrain export are experimental.'),
 'utscollisionworkshop': ('collision-workshop', [
 'Compare a vehicle’s visible body with the shapes that determine where it hits other objects.',
 'Move, rotate and resize shapes in 3D. Merge boxes to reduce the number of parts, then check that doorways and gaps remain open.',
