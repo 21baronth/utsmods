@@ -20,8 +20,10 @@ guides = {
 'utsroadrituals': ('road-rituals', [
 'Earn 22 temporary buffs by preparing for a trip. Try feeding your cat, checking tire pressure and packing a spare wheel.',
 'Complete groups of tasks to unlock mastery bonuses. The handbook lists each requirement, effect and duration.',
+'Save in the garage to keep every READY buff. Save on the road to resume with the same active buffs and tunnels remaining. Reloading costs no tunnels.',
+'Returning home or dying clears trip buffs. Loading a save restores the state you saved, including which buffs had already expired.',
 'Collect unique anniversary cakes for seven permanent perks. Your existing discoveries count, and duplicates give no extra credit.'], [],
-'No loader or other mod is required. Version 0.9.2 preserves the gameplay of 0.9.1 on Steam build 27473603.'),
+'Road Rituals works on its own. Upgrading to v0.9.3 keeps your cake collection. Older saves lack temporary buff data, so earn those buffs again and save. Keep a backup before removing the mod.'),
 'utswagon': ('wagon', [
     'Huntress and Outback are separate vehicles. Both use the steering wheel you are holding to show where it fits.',
     'The Huntress rear cargo basket and roof rails have fitted collision shapes. The tailgate has a dedicated shovel mount.',
