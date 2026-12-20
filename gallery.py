@@ -3,9 +3,9 @@ from pathlib import Path
 
 tools = {
     'utspoicreator': [
-        ('poi-017-finder', 'The gold route leads from the saved position to Roadside Diner. Select a numbered road to preview a different destination.'),
-        ('poi-017-checkpoint', 'The checkpoint puts Roadside Diner on road #18 and adds two loot items. Launch test and Create playtest ZIP use this same checkpoint.'),
-        ('poi-017-survival', 'In-game survival test on road #18. The player starts on foot facing Roadside Diner, about 99 m away.')],
+        ('poi-018-grading', 'This 25 m road rises 2.40 m for a 9.6% grade. Review the estimated cut and fill before reshaping the sand.'),
+        ('poi-018-slopes', 'The slope map shows where the ramp meets the level pad. Orange marks slopes of at least 15% and red starts at 30%.'),
+        ('poi-018-bend', 'Hillside Bend in UNDER the SAND. The F6 flying camera shows how the sloped approaches meet the level curve.')],
     'utsvehicleworkshop': [
         ('vehicle-parts', 'A two-tone Sierra project with the body selected in the Parts tab.'),
         ('vehicle-materials', 'Material Manager highlights the hood for a new finish.'),

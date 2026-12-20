@@ -39,7 +39,9 @@ guides = {
 'Close the game and copy the exported PAK into the Paks folder. On a test save, stand in an open area and press Ctrl+F7 or your chosen shortcut.'],
 'The web editor saves .vwproject files and the Windows version uses .utsvehicle files. Keep your original model and textures alongside the Windows project.'),
 'utspoicreator': ('poi-creator', [
-'New in v0.17.0 · Find a POI on an interactive road map. Search by name or slot, filter for on-foot starts and save driving directions.',
+'New in v0.18.0 · Round a right-angle corner and grade both approaches to meet the bend. Preview how much sand you need to remove or add before applying the grade.',
+'Level a foundation, carve terraces or flatten a rectangle. The slope map highlights steep terrain. Validate checks road grades and clearance.',
+'Find a POI on an interactive road map. Search by name or slot, filter for on-foot starts and save driving directions.',
 'Prepare a checkpoint to see both sides of road swaps and review new spawns. Download a ZIP or launch the latest verified export on Windows. Repeat a test from the same review to keep the same starting placements.',
 'Save a lineup of up to 77 POIs, review each site plan and check the finished PAK before writing it. Rename entries for export without changing the original projects.',
 'Check export shows assigned slots, omitted objects, file size and SHA-256. Save report keeps a record of the checks. If the build changes, the editor asks you to check it again.',
@@ -56,7 +58,10 @@ guides = {
 'F6 Survival, playtest ZIPs and edited save copies add loot from named Creator PAKs. They also populate clear buried secret markers on the flat base and all 22 stock templates while preserving partial digging progress.',
 'Edited saves and playtest ZIPs can add one undiscovered car and one trailer across the world. Trailers unlock at world loop 3. Existing vehicles stay in place.',
 'Each clear vending marker gets a machine with three units in the copied save. Existing machines keep their stock. The editor reports what it added and why it skipped vehicle placements.'], [
-'Choose Open editor and select your stock PAK or Paks folder. For in-game testing, extract the Windows ZIP and choose Project → Open project to load Roadside Diner from the examples folder.',
+'Choose Open editor and select your stock PAK or Paks folder. For in-game testing, extract the Windows ZIP and choose Project → Open project to load Hillside Bend from the examples folder.',
+'Select the curve in Hillside Bend and choose Grade road. Lower it from 2.40 m to 1.40 m and enable Match adjoining straight roads. Review the cut and fill, then choose Apply grade. Ctrl+Z restores the bend, both approaches and the terrain together.',
+'For a new layout, start with a 45 × 60 m desert plane without openings. In Roads, enable Snap ends and Chain to draw connected segments. On uneven ground, use Grade road before export. Follow terrain only previews the shape.',
+'In Sculpt, turn on Slope map. Yellow starts at 8%, orange at 15% and red at 30%. Use Level rectangle for a parking area or select a building and choose Level foundation.',
 'Drag a card into Perspective, Top or Blueprint to place one copy. Click a card for repeated placement. Use the star for favorites or + to start a collection.',
 'Open Scene → Spawn report and choose Needs review. Click a row to focus the marker. In Architect, turn on Inspect → Spawners to select markers directly on the map.',
 'Filter the report to Loot and choose Select editable to change several items or their Always Spawn settings together. Ctrl+Z undoes the batch.',
