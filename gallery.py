@@ -3,9 +3,9 @@ from pathlib import Path
 
 tools = {
     'utspoicreator': [
-        ('poi-014-library', 'Hover over Diner 01 in a custom collection to preview the model and check its dimensions.'),
-        ('poi-014-blueprint', 'Blueprint shows building footprints and road edges. Press M and click two points to measure the gap.'),
-        ('poi-014-overlaps', 'A second diner crosses the road. The red footprint flags a possible overlap for review.')],
+        ('poi-015-report', 'The Spawn report flags three markers in a modified Roadside Diner example. Click a row to focus that marker.'),
+        ('poi-015-inspector', 'The car and trailer are 3.61 m apart. The inspector links to the trailer so you can move it at least 4.50 m from the car.'),
+        ('poi-015-clearance', 'In Blueprint, the red ring shows the conflict with the car. The green ring shows enough space for the vending machine and buried secret.')],
     'utsvehicleworkshop': [
         ('vehicle-parts', 'A two-tone Sierra project with the body selected in the Parts tab.'),
         ('vehicle-materials', 'Material Manager highlights the hood for a new finish.'),

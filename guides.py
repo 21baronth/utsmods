@@ -39,7 +39,9 @@ guides = {
 'Close the game and copy the exported PAK into the Paks folder. On a test save, stand in an open area and press Ctrl+F7 or your chosen shortcut.'],
 'The web editor saves .vwproject files and the Windows version uses .utsvehicle files. Keep your original model and textures alongside the Windows project.'),
 'utspoicreator': ('poi-creator', [
-'New in v0.14.0 · Organize favorite assets into collections, revisit recent placements and filter by group, size or export type. Hover over a model to preview its dimensions.',
+'New in v0.15.0 · The spawner inspector checks loot, cars, trailers, vending machines and buried secrets. Find nearby conflicts with clearance rings and locate secrets above or below the sand.',
+'Compare rules for a new world, a save copy or F6 Survival. Change World loop to see vehicle unlocks or More Items to compare estimated loot rolls. The preview leaves your project and saves untouched.',
+'Organize assets into collections, revisit recent placements and filter by group, size or export type. Hover over a model to preview its dimensions.',
 'Switch to Blueprint for a plan of the lot. Use the orientation cube or view menu to check heights from the front, back or either side.',
 'Open Inspect to see map bounds, alignment guides, estimated overlaps and spawner icons. Check actual collisions in game.',
 'Architect is the default workspace. Choose Workshop Dark or Architect Light, resize panels or collapse either side for more room.',
@@ -53,6 +55,8 @@ guides = {
 'Each clear vending marker gets a machine with three units in the copied save. Existing machines keep their stock. The editor reports what it added and why it skipped vehicle placements.'], [
 'Choose Open editor and select your stock PAK or Paks folder. For in-game testing, extract the Windows ZIP and choose Project → Open project to load Roadside Diner from the examples folder.',
 'Drag a card into Perspective, Top or Blueprint to place one copy. Click a card for repeated placement. Use the star for favorites or + to start a collection.',
+'Open Scene → Spawn report and choose Needs review. Click a row to focus the marker. In Architect, turn on Inspect → Spawners to select markers directly on the map.',
+'Filter the report to Loot and choose Select editable to change several items or their Always Spawn settings together. Ctrl+Z undoes the batch.',
 'Press M and click two points to measure distance and height change. Esc clears the ruler. In an elevation view, drag the center handle to change height while keeping depth fixed.',
 'Choose Build, Roads, Terrain, View or Inspect above the map. Open Project to generate a layout, recover edits or find POIs in a save. Validate is beside the status line.',
 'In the Windows editor, press F6. Choose Flying camera to inspect the scene or Survival to pick a world saved on foot and a road. Survival can preview vehicles before they unlock. Choose a world without a trailer to test a trailer marker. Close the test with Alt+F4.',
