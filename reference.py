@@ -34,6 +34,7 @@ def reference(repo,api):
         raw=('## Illustrated field guide\n\n'
              f'[Read the 24-page POI Creator guide (PDF)]({guide}). '
              'Select Classic to match the v0.12.3 screenshots. For newer tools, see '
+             '[Export lineups](#reviewing-and-reusing-a-lineup), '
              '[Spawner inspector](#spawner-inspector), '
              '[Asset browser and viewport](#asset-browser-and-viewport) and '
              '[Workspaces and editing](#workspaces-and-editing).\n\n'

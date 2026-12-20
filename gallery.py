@@ -3,9 +3,9 @@ from pathlib import Path
 
 tools = {
     'utspoicreator': [
-        ('poi-015-report', 'The Spawn report flags three markers in a modified Roadside Diner example. Click a row to focus that marker.'),
-        ('poi-015-inspector', 'The car and trailer are 3.61 m apart. The inspector links to the trailer so you can move it at least 4.50 m from the car.'),
-        ('poi-015-clearance', 'In Blueprint, the red ring shows the conflict with the car. The green ring shows enough space for the vending machine and buried secret.')],
+        ('poi-016-review', 'Roadside Diner and Windmill Yard share one PAK. Select a project to review its site plan and assigned slot.'),
+        ('poi-016-checks', 'A player start blocks the export. Click the flagged placement to fix it in the editor, then reopen the lineup.'),
+        ('poi-016-install', 'After verification, select the map you want to test and choose Find POIs in a Save to open its slot.')],
     'utsvehicleworkshop': [
         ('vehicle-parts', 'A two-tone Sierra project with the body selected in the Parts tab.'),
         ('vehicle-materials', 'Material Manager highlights the hood for a new finish.'),

@@ -19,7 +19,7 @@ projects = [
  ('utssierra','Sierra','Vehicles','Drive the ’98 and ’99 pickups with swappable panels. The installer includes the UTTAF compatibility patch.', ''),
  ('utswagon','Wagon','Vehicles','Drive the Huntress and Outback. Pack the Huntress cargo basket, mount a shovel on the tailgate and try different steering wheels.', ''),
  ('utsvehicleworkshop','Vehicle Workshop','Vehicles','Fit panels and components to a 3D model and export a vehicle PAK. The Windows edition needs Python and Tk.', 'dist/'),
- ('utspoicreator','POI Creator','World building','Build a roadside stop, check spawner spacing and preview loot rolls and vehicle unlocks. Press F6 on Windows to test your POI in survival.', '/'),
+ ('utspoicreator','POI Creator','World building','Build roadside stops, check placements and export up to 77 POIs in one PAK. Find a map in your save or press F6 on Windows to test it in survival.', '/'),
  ('utscollisionworkshop','Collision Workshop','Physics','Adjust vehicle collision shapes in 3D and export a patch. The Windows source includes the native convex cooking tools.', '/')]
 icons = [
  'M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11M8 4h4v4H8zM14 10h4v4h-4zM6 16h4v4H6z',

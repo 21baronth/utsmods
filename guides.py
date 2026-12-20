@@ -39,7 +39,9 @@ guides = {
 'Close the game and copy the exported PAK into the Paks folder. On a test save, stand in an open area and press Ctrl+F7 or your chosen shortcut.'],
 'The web editor saves .vwproject files and the Windows version uses .utsvehicle files. Keep your original model and textures alongside the Windows project.'),
 'utspoicreator': ('poi-creator', [
-'New in v0.15.0 · The spawner inspector checks loot, cars, trailers, vending machines and buried secrets. Find nearby conflicts with clearance rings and locate secrets above or below the sand.',
+'New in v0.16.0 · Save a lineup of up to 77 POIs, review each site plan and check the finished PAK before writing it. Rename entries for export without changing the original projects.',
+'Check export shows assigned slots, omitted objects, file size and SHA-256. Save report keeps a record of the checks. If the build changes, the editor asks you to check it again.',
+'The spawner inspector checks loot, cars, trailers, vending machines and buried secrets. Find nearby conflicts with clearance rings and locate secrets above or below the sand.',
 'Compare rules for a new world, a save copy or F6 Survival. Change World loop to see vehicle unlocks or More Items to compare estimated loot rolls. The preview leaves your project and saves untouched.',
 'Organize assets into collections, revisit recent placements and filter by group, size or export type. Hover over a model to preview its dimensions.',
 'Switch to Blueprint for a plan of the lot. Use the orientation cube or view menu to check heights from the front, back or either side.',
@@ -49,7 +51,7 @@ guides = {
 'Classic, Studio, Canvas and Survey are still available. Upgrading from Classic opens Architect once. Select Classic again to keep it or follow the illustrated guide.',
 'Sculpt desert terrain, edit any of the 22 stock POIs or extract a 45 × 60 m area from a larger flat layout. Add roads, buildings and spawn points.',
 'On Windows, press F6 to inspect your unsaved POI with a flying camera or test it in survival on a temporary copy of your save.',
-'Export several named locations in one PAK. Find a POI in a save, choose its road or create a playtest ZIP that starts you on foot nearby.',
+'Select a map after export to find its slot in a save, choose its road or create a playtest ZIP that starts you on foot nearby.',
 'F6 Survival, playtest ZIPs and edited save copies add loot from named Creator PAKs. They also populate clear buried secret markers on the flat base and all 22 stock templates while preserving partial digging progress.',
 'Edited saves and playtest ZIPs can add one undiscovered car and one trailer across the world. Trailers unlock at world loop 3. Existing vehicles stay in place.',
 'Each clear vending marker gets a machine with three units in the copied save. Existing machines keep their stock. The editor reports what it added and why it skipped vehicle placements.'], [
@@ -61,8 +63,11 @@ guides = {
 'Choose Build, Roads, Terrain, View or Inspect above the map. Open Project to generate a layout, recover edits or find POIs in a save. Validate is beside the status line.',
 'In the Windows editor, press F6. Choose Flying camera to inspect the scene or Survival to pick a world saved on foot and a road. Survival can preview vehicles before they unlock. Choose a world without a trailer to test a trailer marker. Close the test with Alt+F4.',
 'Place a Buried secret spawner at the sand surface, away from vehicles, vending machines and other secrets. Leave room to dig.',
-'Choose Export Playable PAK and run Check export. If a previous export skipped buried secret markers, export the PAK again with v0.12.3 or later. With the game closed, copy the PAK into the game folder below.',
-'Start a new world for random placement, or use Find POIs in a Save to assign a road in a separate save copy. In a new world, the game chooses vehicle markers across the map and rolls vending machines and buried secrets by chance.',
+'Choose Export Playable PAK and add saved projects. To keep existing road assignments, include all installed projects under their original names and leave Keep installed slot IDs on. In the browser, select the full Paks folder so the editor can check installed mods.',
+'Run Check export. Click a blocked placement in the current POI to fix it, then reopen export and check again. If you choose Export supported objects only, review every omission before continuing.',
+'Choose Save lineup after checking to keep copies of the projects in assigned slot order. Use Load lineup to reopen them later.',
+'Choose Export PAK and save outside the game folder. Close the game, back up the old Creator PAK outside Paks and copy UnderTheSand_POICreator_100_P.pak into the folder below. Keep the exact filename.',
+'Select a map in the finished lineup and choose Find POIs in a Save to assign a road in a separate save copy. For random placement, start a new world. The game chooses vehicle markers across the map and rolls vending machines and buried secrets by chance.',
 'To refresh an empty POI, open the save and matching PAK in Find POIs in a Save. Select the POI, keep its current road and click Assign to selected slot. Save the edited copy. Close the game and back up the original before replacing it.'],
 'Requires a purchased copy of UNDER the SAND. Refreshing a POI can restore fully excavated secrets and collected or moved loot. Keep your original save. F6 tests exclude other mods and discard progress. Keep project names and slot IDs stable. Sculpted terrain export is experimental.'),
 'utscollisionworkshop': ('collision-workshop', [
