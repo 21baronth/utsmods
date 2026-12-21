@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 owner = '21baronth'
 projects = [
  ('uttaf','Under the Tweaks and Fixes','Recommended base','UTTAF is the foundation of Baron’s mod collection. It fixes bugs, improves driving and towing, expands your garage and lets you find supported mod vehicles on the road.', ''),
- ('utsroadrituals','Road Rituals','Perks','Feed the cat, check your vehicle and pack supplies to earn buffs. Track each bonus and its remaining tunnels in the trip HUD.', ''),
+ ('utsroadrituals','Road Rituals','Perks','Feed the cat, check your vehicle and pack supplies to earn buffs. The compact trip HUD shows each bonus and its remaining tunnels.', ''),
  ('utskangaroo','Kangaroo','Camper','Tow a compact home with folding stairs, a working bed and 39 cargo mounts. Bring mounted cargo home between trips.', ''),
  ('utssierra','Sierra','Vehicles','Drive the ’98 and ’99 pickups with swappable panels. The installer includes the UTTAF compatibility patch.', ''),
  ('utswagon','Wagon','Vehicles','Drive the Huntress and Outback. Pack the Huntress cargo basket, mount a shovel on the tailgate and try different steering wheels.', ''),

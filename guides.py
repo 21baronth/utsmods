@@ -29,7 +29,7 @@ guides = {
 'utsroadrituals': ('road-rituals', [
 'Earn 22 temporary buffs by preparing for a trip. Try feeding your cat, checking wheel durability and packing a spare wheel.',
 'Complete groups of tasks to unlock mastery bonuses. Press B for a checklist with progress counts and a NEXT hint. Use Left and Right to switch tabs and Up and Down to browse entries.',
-'On the road, read across each row for the buff, its effect and the number of tunnels left. A red LAST row expires at the next crossing. The summary counts active, expiring and expired buffs.',
+'Read each row from left to right for the stat, individual bonus and tunnels remaining. A red 1 marks the last tunnel. Buffs affecting the same stat have separate timers. Press B to see their full names.',
 'Press Shift+B to hide or restore the tracker. Your preference survives a restart. You can still open the handbook while the tracker is hidden.',
 'Save in the garage to keep every READY buff. Save on the road to resume with the same active buffs and tunnels remaining. Reloading costs no tunnels.',
 'Returning home or dying clears trip buffs. Loading a save restores the state you saved, including which buffs had already expired.',

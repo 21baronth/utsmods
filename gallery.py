@@ -45,7 +45,8 @@ photos = {
         ('kangaroo-050-cabin', 'The sleeping area, bedside lamp and dining table viewed from the front of the cabin.'),
         ('kangaroo-050-kitchen', 'The kitchenette with its microwave and window blinds.')],
     'utsroadrituals': [
-        ('ritual-table', 'All 22 buffs active. Eight marked LAST will expire at the next tunnel.'),
+        ('ritual-compact', 'Compact HUD with four buffs. The red 1 marks the final tunnel for Thirst.'),
+        ('ritual-full', 'All 22 effects at 1080p. Eight expire on the next crossing.'),
         ('ritual-next', 'The Mastery checklist shows the next step for Ready for the Road.'),
         ('buffs', 'The Vehicle tab shows the oil level needed for Well Lubricated.'),
         ('perks', 'Sweet Rewards with all 21 anniversary cakes collected.')],
