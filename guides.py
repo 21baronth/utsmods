@@ -27,12 +27,14 @@ guides = {
 'Both trucks use the VRUM550M engine and accept the stock trailer coupling. Each cab has a working radio and six cassette slots.'], [],
 'UTTAF controls roadside discovery and home parking when those features are enabled.'),
 'utsroadrituals': ('road-rituals', [
-'Earn 22 temporary buffs by preparing for a trip. Try feeding your cat, checking tire pressure and packing a spare wheel.',
-'Complete groups of tasks to unlock mastery bonuses. The handbook lists each requirement, effect and duration.',
+'Earn 22 temporary buffs by preparing for a trip. Try feeding your cat, checking wheel durability and packing a spare wheel.',
+'Complete groups of tasks to unlock mastery bonuses. Press B for a checklist with progress counts and a NEXT hint. Use Left and Right to switch tabs and Up and Down to browse entries.',
+'On the road, read across each row for the buff, its effect and the number of tunnels left. A red LAST row expires at the next crossing. The summary counts active, expiring and expired buffs.',
+'Press Shift+B to hide or restore the tracker. Your preference survives a restart. You can still open the handbook while the tracker is hidden.',
 'Save in the garage to keep every READY buff. Save on the road to resume with the same active buffs and tunnels remaining. Reloading costs no tunnels.',
 'Returning home or dying clears trip buffs. Loading a save restores the state you saved, including which buffs had already expired.',
 'Collect unique anniversary cakes for seven permanent perks. Your existing discoveries count, and duplicates give no extra credit.'], [],
-'Road Rituals works on its own. Upgrading to v0.9.3 keeps your cake collection. Older saves lack temporary buff data, so earn those buffs again and save. Keep a backup before removing the mod.'),
+'Road Rituals works on its own. Version 1.0 keeps your v0.9.3 buffs and cake collection. On earlier saves, earn temporary buffs again. Keep a backup before removing the mod.'),
 'utswagon': ('wagon', [
     'Huntress and Outback are separate vehicles. Both use the steering wheel you are holding to show where it fits.',
     'The Huntress rear cargo basket and roof rails have fitted collision shapes. The tailgate has a dedicated shovel mount.',

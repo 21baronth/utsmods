@@ -45,8 +45,9 @@ photos = {
         ('kangaroo-050-cabin', 'The sleeping area, bedside lamp and dining table viewed from the front of the cabin.'),
         ('kangaroo-050-kitchen', 'The kitchenette with its microwave and window blinds.')],
     'utsroadrituals': [
+        ('ritual-table', 'All 22 buffs active. Eight marked LAST will expire at the next tunnel.'),
+        ('ritual-next', 'The Mastery checklist shows the next step for Ready for the Road.'),
         ('buffs', 'The Vehicle tab shows the oil level needed for Well Lubricated.'),
-        ('mastery', 'The Mastery tab tracks groups of preparation tasks.'),
         ('perks', 'Sweet Rewards with all 21 anniversary cakes collected.')],
     'utssierra': [
         ('twins', 'The extended-cab ’99 and the ’98 parked together outside the garage.'),
