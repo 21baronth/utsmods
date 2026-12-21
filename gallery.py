@@ -35,7 +35,9 @@ photos = {
     'utswagon': [
         ('wagon-huntress', 'The Huntress outside the garage, with its square headlights and long roofline.'),
         ('wagon-badge', 'The Huntress dashboard with raised ivory lettering above the glove compartment.'),
-        ('wagon-outback', 'The Outback with its doors removed, parked beside the Huntress in the garage yard.')],
+        ('wagon-outback', 'The Outback with its doors removed, parked beside the Huntress in the garage yard.'),
+        ('outback-liftgate', 'Outback 1.0 with its rear liftgate raised.'),
+        ('huntress-tailgate', 'Huntress 1.0 with the side-hinged tailgate open and Outback on the left.')],
     'uttaf': [
         ('garage', 'The home garage with the steering wheel display on the back wall.'),
         ('storage', 'Shelves for spare parts and the tire racks beside the display.'),
@@ -68,7 +70,7 @@ def gallery(repo):
         frames.append(f'<figure><a href="{url}" aria-label="Enlarge image. {caption}"><img src="{url}" alt="{caption}" decoding="async"></a><figcaption>{caption}</figcaption></figure>')
     note='<p>Captured in Kangaroo v0.5.0 Public Beta.</p>' if repo=='utskangaroo' else ''
     if repo=='utswagon':
-        note='<p>Captured in Wagon v0.3.10 with the Stock return-home file.</p>'
+        note='<p>The first three photos show v0.3.10. The last two show the rear doors in v1.0.0.</p>'
     heading='Editor and in-game screenshots' if repo=='utspoicreator' else 'Editor screenshots' if repo in tools else 'In-game screenshots'
     return f"""<section class="gallery" aria-label="{heading}">
     <h2>{heading}</h2>{note}<div class="frames">{''.join(frames)}</div>

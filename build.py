@@ -17,7 +17,7 @@ projects = [
  ('utsroadrituals','Road Rituals','Perks','Feed the cat, check your vehicle and pack supplies to earn buffs. The compact trip HUD shows each bonus and its remaining tunnels.', ''),
  ('utskangaroo','Kangaroo','Camper','Tow a compact home with folding stairs, a working bed and 39 cargo mounts. Bring mounted cargo home between trips.', ''),
  ('utssierra','Sierra','Vehicles','Drive the ’98 and ’99 pickups with swappable panels. The installer includes the UTTAF compatibility patch.', ''),
- ('utswagon','Wagon','Vehicles','Drive the Huntress and Outback. Pack the Huntress cargo basket, mount a shovel on the tailgate and try different steering wheels.', ''),
+ ('utswagon','Wagon','Vehicles','Drive the Huntress and Outback. Store six cassettes beside the player and match replacement panels by model and position.', ''),
  ('utsvehicleworkshop','Vehicle Workshop','Vehicles','Fit panels and components to a 3D model and export a vehicle PAK. The Windows edition needs Python and Tk.', 'dist/'),
  ('utspoicreator','POI Creator','World building','Browse buildings, props and spawn points by category. Design rooms, link prefabs and test the furnished Sundown Motor Lodge in game.', '/'),
  ('utscollisionworkshop','Collision Workshop','Physics','Adjust vehicle collision shapes in 3D and export a patch. The Windows source includes the native convex cooking tools.', '/')]
@@ -73,7 +73,7 @@ def card(pair):
             'Manual · Move old versions outside Paks. Copy the main PAK and only the matching patches into UnderTheSandREDUX/Content/Paks. Keep their original names.',
             'If the main menu warns about patches, choose Exit & Fix Patches. Wait for confirmation before reopening the game. Previous files are backed up under Content/ModHubBackups.']
         if repo=='utswagon':
-            steps.append('On foot, face open ground and press Ctrl+1 for the Outback or Ctrl+4 for the Huntress.')
+            steps.append('On foot, leave at least 10 metres of open ground ahead. Press Ctrl+1 for the Outback or Ctrl+4 for the Huntress.')
         elif repo=='utskangaroo':
             steps.append('On foot, press Ctrl+Y on level ground with 10 metres clear ahead.')
         elif repo=='utsroadrituals':

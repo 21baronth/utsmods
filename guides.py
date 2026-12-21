@@ -37,6 +37,8 @@ guides = {
 'Road Rituals works on its own. Version 1.0 keeps your v0.9.3 buffs and cake collection. On earlier saves, earn temporary buffs again. Keep a backup before removing the mod.'),
 'utswagon': ('wagon', [
     'Huntress and Outback are separate vehicles. Both use the steering wheel you are holding to show where it fits.',
+    'Both models have a six-slot cassette holder and a separate player. The holder now saves each tape in its own slot across tunnel crossings and return trips.',
+    'Check the model and hinge position on each loose door before installing it. Hoods and rear doors also identify the matching car. Outback uses a liftgate and Huntress has a side-hinged tailgate.',
     'The Huntress rear cargo basket and roof rails have fitted collision shapes. The tailgate has a dedicated shovel mount.',
     'Look for raised ivory lettering with a dark border on the Huntress dashboard. The wider tailgate badge reverses those colors.',
     'Three return-home patches cover different game setups. Choose one so the game can select the vehicle for the trip home.'], [],

@@ -101,7 +101,7 @@ def describe(repo, api):
     pattern = rf'UnderTheSand_{names[repo]}_{re.escape(tag)}_{suffix}'
     name, = [n for n in assets if re.fullmatch(pattern, n)]
     setup = f'{repo}_{tag}_Installer.zip'
-    version = tag + {'utskangaroo': ' Public Beta', 'utswagon': ' Test'}.get(repo, '')
+    version = tag + {'utskangaroo': ' Public Beta', 'utswagon': ' Test' if tag.startswith('v0.') else ''}.get(repo, '')
     build = re.search(r'Update (\d+) \(Windows build (\d+)\)', release['body'] or '')
     compatibility = f'Update {build[1]} · Steam build {build[2]}' if build else ''
     if setup not in assets:
