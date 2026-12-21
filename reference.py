@@ -5,6 +5,7 @@ from urllib.parse import urljoin
 
 POI_DOCS='https://21baronth.github.io/utspoicreator/docs/'
 POI_EDITION='0.18.0'
+POI_PREFABS=f'{POI_DOCS}Prefab-Workshop-0.20.0.html'
 POI_FIELD=f'{POI_DOCS}POI_Creator_Field_Guide_{POI_EDITION}.pdf'
 POI_QUICK=f'{POI_DOCS}POI_Creator_Quick_Reference_{POI_EDITION}.pdf'
 
@@ -35,6 +36,8 @@ def reference(repo,api):
     raw=raw[raw.index('\n## '):]
     if repo=='utspoicreator':
         raw=('## Illustrated field guide\n\n'
+             f'[Open the illustrated Prefab Workshop guide (v0.20.0)]({POI_PREFABS}). '
+             'Download Courtyard Sets and the complete Courtyard Stop project to try all 94 placements.\n\n'
              f'[Read the 32-page Architect field guide (PDF, v{POI_EDITION})]({POI_FIELD}). '
              'Follow Roadside Diner from the site plan to a survival test. Lower Hillside Bend on page 12, '
              'check spawns on pages 15-18 and find your export on page 24.\n\n'
@@ -43,6 +46,8 @@ def reference(repo,api):
              f'[![Roadside Diner on the POI Creator field guide cover]({POI_DOCS}poi-creator-field-guide-{POI_EDITION}.png)]({POI_FIELD})\n\n'
              f'Using the original toolbars? [Classic field guide (PDF, v0.12.3)]({POI_DOCS}POI_Creator_Field_Guide_0.12.3.pdf).\n\n'
              'Jump to '
+             '[Prefab workshop](#prefab-workshop), '
+             '[Drive and access](#drive-and-access), '
              '[Road grading](#draw-and-grade-roads) with the '
              '[Hillside Bend example](https://21baronth.github.io/utspoicreator/examples/Hillside%20Bend.uts-poi.json), '
              '[Terrain brushes](#sculpt-a-hill), '

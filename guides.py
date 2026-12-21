@@ -39,7 +39,10 @@ guides = {
 'Close the game and copy the exported PAK into the Paks folder. On a test save, stand in an open area and press Ctrl+F7 or your chosen shortcut.'],
 'The web editor saves .vwproject files and the Windows version uses .utsvehicle files. Keep your original model and textures alongside the Windows project.'),
 'utspoicreator': ('poi-creator', [
-'New in v0.18.0 · Round a right-angle corner and grade both approaches to meet the bend. Preview how much sand you need to remove or add before applying the grade.',
+'New in v0.20.0 · Save a selection as a prefab or choose one of five starter sets. Preview it in 3D, lay out rows and grids, and share a library between projects.',
+'Check tight turns with 16 vehicle and trailer setups. Plan a walking route between stops, review parking bays and save a map or an illustrated report.',
+'Keep up to 24 named test starts in a project. On Windows, use F6 to try a drive or a walk and repeat it after editing the site.',
+'Round a right-angle corner and grade both approaches to meet the bend. Preview how much sand you need to remove or add before applying the grade.',
 'Level a foundation, carve terraces or flatten a rectangle. The slope map highlights steep terrain. Validate checks road grades and clearance.',
 'Find a POI on an interactive road map. Search by name or slot, filter for on-foot starts and save driving directions.',
 'Prepare a checkpoint to see both sides of road swaps and review new spawns. Download a ZIP or launch the latest verified export on Windows. Repeat a test from the same review to keep the same starting placements.',
@@ -58,7 +61,10 @@ guides = {
 'F6 Survival, playtest ZIPs and edited save copies add loot from named Creator PAKs. They also populate clear buried secret markers on the flat base and all 22 stock templates while preserving partial digging progress.',
 'Edited saves and playtest ZIPs can add one undiscovered car and one trailer across the world. Trailers unlock at world loop 3. Existing vehicles stay in place.',
 'Each clear vending marker gets a machine with three units in the copied save. Existing machines keep their stock. The editor reports what it added and why it skipped vehicle placements.'], [
-'Choose Open editor and select your stock PAK or Paks folder. For in-game testing, extract the Windows ZIP and choose Project → Open project to load Hillside Bend from the examples folder.',
+'Choose Open editor and select your stock PAK or Paks folder. For in-game testing, extract the Windows ZIP. The Prefab guide includes both example downloads.',
+'On an empty site, choose Build → Prefabs → Import JSON and open Courtyard Sets. Select Motor court, choose Center layout on site and click Place at X, Y.',
+'To check a route, open Diner Drive Test from the Windows examples folder. Choose Project → Drive & access → Drive and press Play. Switch on Tow trailer to compare the tracks.',
+'For terrain practice, choose Project → Open project and load Hillside Bend from the examples folder.',
 'Select the curve in Hillside Bend and choose Grade road. Lower it from 2.40 m to 1.40 m and enable Match adjoining straight roads. Review the cut and fill, then choose Apply grade. Ctrl+Z restores the bend, both approaches and the terrain together.',
 'For a new layout, start with a 45 × 60 m desert plane without openings. In Roads, enable Snap ends and Chain to draw connected segments. On uneven ground, use Grade road before export. Follow terrain only previews the shape.',
 'In Sculpt, turn on Slope map. Yellow starts at 8%, orange at 15% and red at 30%. Use Level rectangle for a parking area or select a building and choose Level foundation.',

@@ -3,6 +3,9 @@ from pathlib import Path
 
 tools = {
     'utspoicreator': [
+        ('poi-020-motor', 'Motor court groups a furnished garage and two service bays. Rotate the preview to inspect all 18 objects.'),
+        ('poi-020-site', 'Use the site plan to position a set before placing it. The gold pivot marks its starting point.'),
+        ('poi-020-test', 'Courtyard Stop in UNDER the SAND during an F6 test. The finished project combines the garage, café and loading yard.'),
         ('poi-018-grading', 'This 25 m road rises 2.40 m for a 9.6% grade. Review the estimated cut and fill before reshaping the sand.'),
         ('poi-018-slopes', 'The slope map shows where the ramp meets the level pad. Orange marks slopes of at least 15% and red starts at 30%.'),
         ('poi-018-bend', 'Hillside Bend in UNDER the SAND. The F6 flying camera shows how the sloped approaches meet the level curve.')],
