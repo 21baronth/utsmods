@@ -22,7 +22,8 @@ def menu_link():
     <p><a download href="addons/{SHORTCUTS}">Spawn Shortcuts PAK ↓</a> · Optional. Press Esc during a trip to see spawn keys for your installed mods. <a href="addons/spawn-shortcuts.png">Preview ↗</a></p>'''
 
 
-files = {'combined': 'UnderTheSand_BaronCombined_v36.1_35_P.pak',
+files = {'spare': 'UnderTheSand_Kangaroo_UTTAF17_Spare_42_P.pak',
+ 'combined': 'UnderTheSand_BaronCombined_v36.1_35_P.pak',
  'trucks': 'UnderTheSand_Sierra_v1.1.1_UTTAFbeta15_34_P.pak',
  'stock': 'UnderTheSand_Wagon_Return_Stock_27_P.pak',
  'tweaks': 'UnderTheSand_Wagon_Return_UTTAFBeta14or15_27_P.pak',
@@ -30,10 +31,10 @@ files = {'combined': 'UnderTheSand_BaronCombined_v36.1_35_P.pak',
  'camper': 'UnderTheSand_Wagon_Kangaroo_v36.1_35_P.pak',
  'cat': 'UnderTheSand_RoadRituals_Kangaroo_v36.1_36_P.pak'}
 
-parents = {'uttaf': ['trucks', 'tweaks', 'combined'],
+parents = {'uttaf': ['spare', 'trucks', 'tweaks', 'combined'],
  'utssierra': ['trucks', 'sierra', 'combined'],
  'utswagon': ['stock', 'sierra', 'tweaks', 'camper', 'combined'],
- 'utskangaroo': ['camper', 'cat', 'combined'],
+ 'utskangaroo': ['spare', 'camper', 'cat', 'combined'],
  'utsroadrituals': ['cat', 'combined']}
 
 mods = {'uttaf': 'UTTAF',
@@ -42,7 +43,8 @@ mods = {'uttaf': 'UTTAF',
  'utssierra': 'Sierra',
  'utswagon': 'Wagon'}
 
-titles = {'trucks': 'Sierra + UTTAF',
+titles = {'spare': 'Kangaroo + UTTAF spare wheel',
+ 'trucks': 'Sierra + UTTAF',
  'stock': 'Wagon return · Stock',
  'sierra': 'Wagon return · Sierra',
  'tweaks': 'Wagon return · UTTAF',
@@ -50,25 +52,27 @@ titles = {'trucks': 'Sierra + UTTAF',
  'cat': 'Kangaroo + Road Rituals',
  'combined': 'All five · Combined'}
 
-descriptions = {'trucks': 'Use with Sierra and UTTAF to keep both pickups compatible with vehicle changes.',
+descriptions = {'spare': 'Use whenever Kangaroo and UTTAF Beta 17 are installed together, including all five mods.',
+ 'trucks': 'Use with Sierra and UTTAF to keep both pickups compatible with vehicle changes.',
  'stock': 'Use with Wagon when neither Sierra nor UTTAF is installed.',
  'sierra': 'Use with Wagon and Sierra without UTTAF. The Sierra104 file also fits Sierra 1.1.1.',
  'tweaks': 'Use with Wagon and UTTAF, even with Sierra installed.',
  'camper': 'Keeps the correct car and camper together on return. Skip this file if using all five mods.',
  'cat': 'Preserves cat interactions and preparation buffs. Skip this file if using all five mods.',
- 'combined': 'Only for all five current mods. Keep Sierra + UTTAF and Wagon return · UTTAF. Remove both '
-             'separate Kangaroo patches.'}
+ 'combined': 'Only for all five current mods. Keep Sierra + UTTAF and Wagon return · UTTAF. Keep the spare wheel patch. Remove both '
+             'separate Wagon + Kangaroo and Road Rituals + Kangaroo patches.'}
 
-warnings = {'uttaf': 'With Sierra or Wagon, add the matching patch for each. With all five, also add Combined.',
+warnings = {'uttaf': 'With Kangaroo, Sierra or Wagon, add the matching patch for each. With all five, also add Combined.',
  'utssierra': 'With UTTAF, add the pickup patch. With Wagon, choose exactly one return file on its page.',
  'utswagon': 'Wagon requires exactly one return PAK. Use the one that matches your setup. Add the camper '
              'or combined patch when needed.',
- 'utskangaroo': 'With Wagon or Road Rituals, add the matching patch for each. With all five, use Combined '
+ 'utskangaroo': 'With UTTAF, add the spare wheel patch. With Wagon or Road Rituals, add the matching patch for each. With all five, use Combined '
                 'in place of both camper patches.',
  'utsroadrituals': 'With Kangaroo, patch the cat interactions. With all five, use Combined in place of '
                    'both camper patches.'}
 
-hashes = {'UnderTheSand_BaronCombined_v36.1_35_P.pak': '54f835fab410074c3ef94a1732c20602977e775be56d788b42dd425c7da35ee8',
+hashes = {'UnderTheSand_Kangaroo_UTTAF17_Spare_42_P.pak': '8cb034debd82a03b8084cfdf8fc7e244345f4301973083c03dfe38f0df1a513a',
+ 'UnderTheSand_BaronCombined_v36.1_35_P.pak': '54f835fab410074c3ef94a1732c20602977e775be56d788b42dd425c7da35ee8',
  'UnderTheSand_Sierra_v1.1.1_UTTAFbeta15_34_P.pak': 'b059f56fe335be61362e02a0c375a6058f286cdcbd3efbdb982f9317ea7f3b86',
  'UnderTheSand_Wagon_Return_Stock_27_P.pak': '1b4af2d5638130e193be72d118873b0a225aebe9403dc4256d2345bbda443a9d',
  'UnderTheSand_Wagon_Return_UTTAFBeta14or15_27_P.pak': '5d41ca2a6db97ecd1a2303db22609c2c9bbb6adc9826fc5907901d87c69854ec',
@@ -89,7 +93,7 @@ def panel(repo):
     return f'''<div id="patches" class="patchbox">
     <h2>Compatibility patches</h2>
     <p><b>Manual installation warning</b> · {escape(warnings[repo])}</p>
-    <p>Installer 1.2.0 handles these files in any order. <a href="./#patch-finder">Find patches for your setup →</a></p>
+    <p>Installer 1.0.11 handles these files in any order. <a href="./#patch-finder">Find patches for your setup →</a></p>
     {menu_link()}
     {links(parents[repo])}
     </div>'''

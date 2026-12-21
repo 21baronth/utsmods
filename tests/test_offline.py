@@ -75,7 +75,7 @@ class ReleaseTest(unittest.TestCase):
         self.assertEqual(files[0], MENU)
         self.assertEqual(len(set(files)), 6)
         self.assertIn('utswagon_v1.0.0_Installer.zip', files)
-        self.assertEqual(len(self.before['patches']), 7)
+        self.assertEqual(len(self.before['patches']), 8)
 
     def test_generated_installers_require_the_same_menu(self):
         footer = bytes.fromhex('e1126f5a')

@@ -48,23 +48,30 @@ def verify(repo, name, manual, installer, assets, menu=None):
         if len(helpers) > 1:
             raise ValueError('Multiple repair apps in ' + repo)
         contents.extend(helpers)
-    installed = unpack(installer, contents + ['Patches/' + n for n in hashes])
+    # Parent releases predating Beta 17 have seven patches. Current Hub bundles always require all eight.
+    available = hashes.copy()
+    if assets is not None and repo != 'uttaf' and 'spare' in files:
+        with ZipFile(BytesIO(installer)) as z:
+            if 'Patches/' + files['spare'] not in z.namelist():
+                available.pop(files['spare'])
+    installed = unpack(installer, contents + ['Patches/' + n for n in available])
     if menu is not None and installed.get(MENU) != menu:
         raise ValueError(f'Missing or mismatched menu in {repo}')
     if helpers:
         helper = installed[helpers[0]]
         if not helper.startswith(b'MZ') or sha256(helper).hexdigest().encode() not in installed['Install.ps1']:
             raise ValueError('Unverified repair app in ' + repo)
-        embedded = unpack(helper, list(hashes))
-        if any(embedded[n] != installed[n] for n in hashes):
+        embedded = unpack(helper, list(available))
+        if any(embedded[n] != installed[n] for n in available):
             raise ValueError('Repair patches differ in ' + repo)
     if installed[name] != manual:
         raise ValueError(f'{repo} manual and installer PAKs differ')
-    for n, digest in hashes.items():
+    for n, digest in available.items():
         if sha256(installed[n]).hexdigest() != digest:
             raise ValueError(f'Unexpected patch in {repo} installer: {n}')
     for key in parents[repo]:
         n = files[key]
+        if key == 'spare' and repo == 'utskangaroo': continue
         if assets is not None and assets[n]['digest'] != 'sha256:' + hashes[n]:
             raise ValueError(f'Patch differs in parent release: {repo}/{n}')
     for n, data in installed.items():

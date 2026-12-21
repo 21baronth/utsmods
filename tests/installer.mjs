@@ -25,10 +25,10 @@ assert.deepEqual([...html.matchAll(/<h3><a href="([^"]+)">/g)].slice(0,5).map(m 
 // Windows installer patch sets, indexed by the five selection bits above.
 const expected = [
   '', '', '', 'trucks', 'stock', 'tweaks', 'sierra', 'trucks+tweaks',
-  '', '', '', 'trucks', 'camper+stock', 'camper+tweaks', 'camper+sierra', 'camper+trucks+tweaks',
+  '', 'spare', '', 'spare+trucks', 'camper+stock', 'camper+spare+tweaks', 'camper+sierra', 'camper+spare+trucks+tweaks',
   '', '', '', 'trucks', 'stock', 'tweaks', 'sierra', 'trucks+tweaks',
-  'cat', 'cat', 'cat', 'cat+trucks', 'camper+cat+stock', 'camper+cat+tweaks',
-  'camper+cat+sierra', 'combined+trucks+tweaks'
+  'cat', 'cat+spare', 'cat', 'cat+spare+trucks', 'camper+cat+stock', 'camper+cat+spare+tweaks',
+  'camper+cat+sierra', 'combined+spare+trucks+tweaks'
 ]
 const stock = 'UnderTheSandREDUX-WindowsNoEditor.pak'
 const custom = 'UnderTheSand_MyCar_42_P.pak'

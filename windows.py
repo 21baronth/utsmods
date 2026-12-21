@@ -6,7 +6,7 @@ import re
 from compatibility import MENU, mods, files, hashes, shortcuts
 from packages import fetch, verify, unpack
 
-BUILDER = 'd33d2a1bf22a27c06d288893e99f750d1e905b94'
+BUILDER = '7491a25580de1ef533a25dfa39a35feb40930cd6'
 
 
 def snapshot(downloads):
