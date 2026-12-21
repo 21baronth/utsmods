@@ -39,7 +39,10 @@ guides = {
 'Close the game and copy the exported PAK into the Paks folder. On a test save, stand in an open area and press Ctrl+F7 or your chosen shortcut.'],
 'The web editor saves .vwproject files and the Windows version uses .utsvehicle files. Keep your original model and textures alongside the Windows project.'),
 'utspoicreator': ('poi-creator', [
-'New in v0.20.0 · Save a selection as a prefab or choose one of five starter sets. Preview it in 3D, lay out rows and grids, and share a library between projects.',
+'New in v0.22.0 · Draw fences and walls, trace the lot or enclose a building. Set a gate opening and preview the whole run in 3D.',
+'Snap a model to an edge or corner, align groups, space them evenly or rotate around a custom pivot. Use Surfaces to place props on shelves and tables.',
+'Open a save in World Architect to follow roads, check tunnel destinations and see which POIs are excluded from the next map. The game chooses the layout when you cross.',
+'Save a selection as a prefab or choose one of five starter sets. Preview it in 3D, lay out rows and grids, and share a library between projects.',
 'Check tight turns with 16 vehicle and trailer setups. Plan a walking route between stops, review parking bays and save a map or an illustrated report.',
 'Keep up to 24 named test starts in a project. On Windows, use F6 to try a drive or a walk and repeat it after editing the site.',
 'Round a right-angle corner and grade both approaches to meet the bend. Preview how much sand you need to remove or add before applying the grade.',
@@ -62,6 +65,8 @@ guides = {
 'Edited saves and playtest ZIPs can add one undiscovered car and one trailer across the world. Trailers unlock at world loop 3. Existing vehicles stay in place.',
 'Each clear vending marker gets a machine with three units in the copied save. Existing machines keep their stock. The editor reports what it added and why it skipped vehicle placements.'], [
 'Choose Open editor and select your stock PAK or Paks folder. For in-game testing, extract the Windows ZIP. The Prefab guide includes both example downloads.',
+'Open Dusthaven Service Station from the examples folder. On Windows, press F6 and select Workshop gate for a walking test.',
+'On a new site, open Build → Construct → Fences & walls. Choose Trace lot, select a side under Opening and set the gap to 6 m. Inspect the 3D preview before choosing Build panels.',
 'On an empty site, choose Build → Prefabs → Import JSON and open Courtyard Sets. Select Motor court, choose Center layout on site and click Place at X, Y.',
 'To check a route, open Diner Drive Test from the Windows examples folder. Choose Project → Drive & access → Drive and press Play. Switch on Tow trailer to compare the tracks.',
 'For terrain practice, choose Project → Open project and load Hillside Bend from the examples folder.',

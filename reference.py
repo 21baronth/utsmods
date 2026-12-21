@@ -36,6 +36,9 @@ def reference(repo,api):
     raw=raw[raw.index('\n## '):]
     if repo=='utspoicreator':
         raw=('## Illustrated field guide\n\n'
+             '[Try modular construction](#modular-construction) with the '
+             '[Dusthaven Service Station project](https://21baronth.github.io/utspoicreator/examples/Dusthaven%20Service%20Station.uts-poi.json). '
+             'The Windows ZIP includes the same example. To explore an existing save, open [World Architect](#world-architect).\n\n'
              f'[Open the illustrated Prefab Workshop guide (v0.20.0)]({POI_PREFABS}). '
              'Download Courtyard Sets and the complete Courtyard Stop project to try all 94 placements.\n\n'
              f'[Read the 32-page Architect field guide (PDF, v{POI_EDITION})]({POI_FIELD}). '

@@ -3,6 +3,10 @@ from pathlib import Path
 
 tools = {
     'utspoicreator': [
+        ('poi-022-dust', 'Dusthaven Service Station has 67 placements. The workshop faces the rest stop across the road.'),
+        ('poi-022-perimeter', 'Trace the lot and leave a 6 m opening for a driveway. The preview fits 74 fence panels around the site.'),
+        ('poi-022-support', 'Choose the tabletop from four surface heights and check the crate in 3D before placing it.'),
+        ('poi-022-walk', 'The Workshop gate walking start in UNDER the SAND. Press F6 on Windows to check the approach to the garage.'),
         ('poi-020-motor', 'Motor court groups a furnished garage and two service bays. Rotate the preview to inspect all 18 objects.'),
         ('poi-020-site', 'Use the site plan to position a set before placing it. The gold pivot marks its starting point.'),
         ('poi-020-test', 'Courtyard Stop in UNDER the SAND during an F6 test. The finished project combines the garage, café and loading yard.'),
