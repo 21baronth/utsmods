@@ -4,8 +4,8 @@ from markdown_it import MarkdownIt
 from urllib.parse import urljoin
 
 POI_DOCS='https://21baronth.github.io/utspoicreator/docs/'
-POI_EDITION='0.18.0'
-POI_PREFABS=f'{POI_DOCS}Prefab-Workshop-0.20.0.html'
+POI_EDITION='0.24.0'
+POI_PREFABS=f'{POI_DOCS}Prefab-Workshop-{POI_EDITION}.html'
 POI_FIELD=f'{POI_DOCS}POI_Creator_Field_Guide_{POI_EDITION}.pdf'
 POI_QUICK=f'{POI_DOCS}POI_Creator_Quick_Reference_{POI_EDITION}.pdf'
 
@@ -36,15 +36,16 @@ def reference(repo,api):
     raw=raw[raw.index('\n## '):]
     if repo=='utspoicreator':
         raw=('## Illustrated field guide\n\n'
+             '[Try Interior Designer](#interior-designer) with [Sundown Motor Lodge](https://21baronth.github.io/utspoicreator/examples/Sundown%20Motor%20Lodge.uts-poi.json). Select Motel 01 and choose Build → Interior to explore all eight rooms.\n\n'
              '[Try modular construction](#modular-construction) with the '
              '[Dusthaven Service Station project](https://21baronth.github.io/utspoicreator/examples/Dusthaven%20Service%20Station.uts-poi.json). '
              'The Windows ZIP includes the same example. To explore an existing save, open [World Architect](#world-architect).\n\n'
-             f'[Open the illustrated Prefab Workshop guide (v0.20.0)]({POI_PREFABS}). '
-             'Download Courtyard Sets and the complete Courtyard Stop project to try all 94 placements.\n\n'
-             f'[Read the 32-page Architect field guide (PDF, v{POI_EDITION})]({POI_FIELD}). '
+             f'[Open the illustrated Prefab Workshop guide (v{POI_EDITION})]({POI_PREFABS}). '
+             'Follow nine lessons and download Courtyard Sets, Courtyard Stop and Sundown Motor Lodge.\n\n'
+             f'[Read the 44-page Architect field guide (PDF, v{POI_EDITION})]({POI_FIELD}). '
              'Follow Roadside Diner from the site plan to a survival test. Lower Hillside Bend on page 12, '
-             'check spawns on pages 15-18 and find your export on page 24.\n\n'
-             f'[Print the two-page quick reference (PDF)]({POI_QUICK}) for controls, marker spacing, '
+             'find your export on page 24 and try the new tools on pages 32–43.\n\n'
+             f'[Print the four-page quick reference (PDF)]({POI_QUICK}) for controls, room planning, marker spacing, '
              'test modes and installation paths. Print double-sided in landscape.\n\n'
              f'[![Roadside Diner on the POI Creator field guide cover]({POI_DOCS}poi-creator-field-guide-{POI_EDITION}.png)]({POI_FIELD})\n\n'
              f'Using the original toolbars? [Classic field guide (PDF, v0.12.3)]({POI_DOCS}POI_Creator_Field_Guide_0.12.3.pdf).\n\n'

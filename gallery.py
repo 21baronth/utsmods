@@ -3,6 +3,12 @@ from pathlib import Path
 
 tools = {
     'utspoicreator': [
+        ('poi-024-design', 'Preview five workshop props in Garage 01. Orange marks the estimated doorway clearance.'),
+        ('poi-024-motel', 'Compare the rooms and balcony on the upper floor of Sundown Motor Lodge.'),
+        ('poi-024-upstairs', 'Edit the upstairs furniture in 3D with the wall cut set to 1.15 m.'),
+        ('poi-024-room2', 'The upstairs motel room in UNDER the SAND after exporting the project.'),
+        ('poi-024-shelf', 'Place a box on a shelf by choosing a supported height.'),
+        ('poi-024-sync', 'Review the linked café copies before applying a change to the entire row.'),
         ('poi-022-dust', 'Dusthaven Service Station has 67 placements. The workshop faces the rest stop across the road.'),
         ('poi-022-perimeter', 'Trace the lot and leave a 6 m opening for a driveway. The preview fits 74 fence panels around the site.'),
         ('poi-022-support', 'Choose the tabletop from four surface heights and check the crate in 3D before placing it.'),
