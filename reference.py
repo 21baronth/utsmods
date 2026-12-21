@@ -36,6 +36,7 @@ def reference(repo,api):
     raw=raw[raw.index('\n## '):]
     if repo=='utspoicreator':
         raw=('## Illustrated field guide\n\n'
+             'In v0.24.1, open [asset categories](#asset-browser-and-viewport) to browse by folder. Choose Grid to match the library screenshots in the v0.24.0 guides.\n\n'
              '[Try Interior Designer](#interior-designer) with [Sundown Motor Lodge](https://21baronth.github.io/utspoicreator/examples/Sundown%20Motor%20Lodge.uts-poi.json). Select Motel 01 and choose Build → Interior to explore all eight rooms.\n\n'
              '[Try modular construction](#modular-construction) with the '
              '[Dusthaven Service Station project](https://21baronth.github.io/utspoicreator/examples/Dusthaven%20Service%20Station.uts-poi.json). '

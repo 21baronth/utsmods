@@ -45,7 +45,9 @@ guides = {
 'Close the game and copy the exported PAK into the Paks folder. On a test save, stand in an open area and press Ctrl+F7 or your chosen shortcut.'],
 'The web editor saves .vwproject files and the Windows version uses .utsvehicle files. Keep your original model and textures alongside the Windows project.'),
 'utspoicreator': ('poi-creator', [
-'New in v0.24.0 · Interior Designer finds rooms and estimates usable floor area. Isolate a floor, adjust the wall cut and check doorway clearance.',
+'New in v0.24.1 · Architect opens Buildings, Props and Spawn points in expandable categories. Choose Grid for a flat list. The editor remembers your view and open folders.',
+'Search opens matching folders temporarily. Clear the search to return to your previous position. Use Collapse all to close the folders on this tab.',
+'Interior Designer finds rooms and estimates usable floor area. Isolate a floor, adjust the wall cut and check doorway clearance.',
 'Preview ten furnishing presets, fit a prop against a wall or choose a shelf height. Hidden props still count when checking doors.',
 'Link prefab copies, preview a model replacement and update a whole row. Detach a copy to keep its own edits. Join sets at named connection points.',
 'On Windows, the save picker opens the game’s SaveGames folder when available.',
@@ -75,6 +77,7 @@ guides = {
 'Edited saves and playtest ZIPs can add one undiscovered car and one trailer across the world. Trailers unlock at world loop 3. Existing vehicles stay in place.',
 'Each clear vending marker gets a machine with three units in the copied save. Existing machines keep their stock. The editor reports what it added and why it skipped vehicle placements.'], [
 'Choose Open editor and select your stock PAK or Paks folder. For in-game testing, extract the Windows ZIP. The Prefab guide includes three example downloads.',
+'Try Props → Furniture & interiors → Shelves, cabinets & lockers. Drag an asset onto the map. Choose All to search across every category.',
 'Open Sundown Motor Lodge. Select Motel 01 and choose Build → Interior. Switch to Floor 2 and click a room. Use Edit in viewport to adjust the wall cut.',
 'To try the Workshop preset, select Garage 01 in Dusthaven Service Station and open Interior. Check the gold preview before adding the furniture.',
 'Open Dusthaven Service Station from the examples folder. On Windows, press F6 and select Workshop gate for a walking test.',

@@ -3,6 +3,7 @@ from pathlib import Path
 
 tools = {
     'utspoicreator': [
+        ('poi-0241-categories', 'In Props, open Furniture & interiors, then Shelves, cabinets & lockers. Each folder shows how many assets match the current filters.'),
         ('poi-024-design', 'Preview five workshop props in Garage 01. Orange marks the estimated doorway clearance.'),
         ('poi-024-motel', 'Compare the rooms and balcony on the upper floor of Sundown Motor Lodge.'),
         ('poi-024-upstairs', 'Edit the upstairs furniture in 3D with the wall cut set to 1.15 m.'),
