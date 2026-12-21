@@ -1,12 +1,16 @@
 # Slug, feature highlights, setup steps and compatibility notes.
 guides = {
 'uttaf': ('tweaks-and-fixes', [
+'Ctrl+K stops the running engine from the driver’s seat. Ctrl+U resets added rotation while grabbing an object on foot.',
+'Face a stationary, unhitched, overturned trailer within seven metres and press Ctrl+J on foot. Clear the area and unload loose cargo first.',
+'Spray cans show the remaining paint and the color and metallic finish match of a targeted part. The match percentage does not measure coverage.',
+'Returning home opens a cargo reminder. Choose No to secure your items before leaving.',
 'Dragged items collide with vehicles. Release stuck items with the Drop key. Returning home resets your trip’s tunnel count and preserves your best record.',
 'Remap keys under Settings → Keyboard. Choose an engine for fuel economy or hauling, fit tires for the terrain and tow with more stable trailer suspension.',
 'Check battery charge on a 0–14 scale and patch worn tires on the road. On supported dashboards, warning lights blink below 20% and stay on at zero or when a part is missing.',
 'Store up to 45 tires and 14 steering wheels in your garage. When space allows, the vehicle you drive home gets the indoor bay.',
 'Find Sierra pickups and Wagon vehicles at roadside spawn points when their mods are installed. UTTAF skips occupied spots and vehicles you have already discovered.'], [],
-'UTTAF works on its own and is the recommended base for this collection. The other four mods can also run without it. Use Beta 15.2 for Update 36. When upgrading manually, remove the beta 15.1 main PAK and any standalone beta 15.1 GrabFix PAK. Keep standalone Trailer Carryover separate.'),
+'UTTAF works on its own and is the recommended base for this collection. The other four mods can also run without it. Use Beta 16 for Update 36. When upgrading manually, remove the previous UTTAF main PAK and any standalone beta 15.1 GrabFix PAK. Keep standalone Trailer Carryover separate.'),
 'utskangaroo': ('kangaroo', [
 'Open the door, blinds and curtains with the interact key. Rest in the bed while parked.',
 'Hold cargo near a compatible mount to see a green preview. Assemble spare tires on their rims before hanging them.',
