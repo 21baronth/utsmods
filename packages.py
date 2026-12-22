@@ -92,7 +92,9 @@ def mirror_patches():
 def describe(repo, api):
     # Prereleases include the public camper beta and Wagon test builds.
     releases = sorted(api(repo, 'releases'), key=lambda r: r['published_at'] or '', reverse=True)
-    release = next(r for r in releases if not r['draft'] and r['published_at'])
+    # A Vehicle Book add-on release does not replace the UTTAF base PAK.
+    release = next(r for r in releases if not r['draft'] and r['published_at']
+                   and not (repo == 'uttaf' and r['tag_name'].startswith('vehicle-book-v')))
     tag = release['tag_name']
     if not re.fullmatch(r'v\d+\.\d+\.\d+(?:-beta\d+(?:\.\d+)?)?', tag):
         raise ValueError(f'Unexpected version for {repo}')

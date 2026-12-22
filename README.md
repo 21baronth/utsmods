@@ -6,7 +6,7 @@
 
 ## Vehicle Book creator resources
 
-The Workshop tools section and the UTTAF and Vehicle Workshop pages share the instructions in `vehicle-book.html`. The example comes from `site/addons/example.dustfox.json`. Keep it identical to the creator kit sample. The ZIP contains the v1 registration helpers, two templates, documentation and checksums. It contains no vehicle or game assets. The Vehicle Book 0.4 module and the portable Workshop target are previews separate from the published installer.
+The Workshop tools section and the UTTAF and Vehicle Workshop pages share the instructions in `vehicle-book.html`. The example comes from `site/addons/example.dustfox.json`. Keep it identical to the creator kit sample. The ZIP contains the v1 registration helpers, two templates, documentation and checksums. It contains no vehicle or game assets. [Vehicle Book 0.4.0](https://github.com/21baronth/uttaf/releases/tag/vehicle-book-v0.4.0) is a separate download for UTTAF 2.17.1. Use [Vehicle Workshop 0.30.1](https://21baronth.github.io/utsvehicleworkshop/dist/) for portable exports.
 
 ## Install from the browser
 

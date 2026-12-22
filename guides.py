@@ -45,12 +45,12 @@ guides = {
     'Three return-home patches cover different game setups. Choose one so the game can select the vehicle for the trip home.'], [],
     'Use exactly one Wagon return file. Other mods that replace CONT_Level can interfere with returning home.'),
 'utsvehicleworkshop': ('vehicle-workshop', [
-'Turn a model into a driveable vehicle with working panels, its own ID and a spawn shortcut.',
+'Turn a model into a driveable vehicle with working panels, its own ID and a Vehicle Book listing.',
 'Use Material Manager to assign a finish to a whole object or to individual faces. Face assignments take priority.',
 'Inspect the engine bay and check for clipping before exporting a standalone PAK.'], [
 'Open the web editor or extract the Windows ZIP and run Launch.cmd with Python and Tk installed. Select the stock game PAK.',
 'Import the model and textures together. Fit the panels and components, save the project and export the vehicle.',
-'Close the game and copy the exported PAK into the Paks folder. On a test save, stand in an open area and press Ctrl+F7 or your chosen shortcut.'],
+'Close the game and copy the exported PAK into the Paks folder. On a test save, stand in an open area. For UTTAF + Vehicle Book exports, press N and select Spawn. For classic exports, use Ctrl+F7 or your chosen shortcut.'],
 'The web editor saves .vwproject files and the Windows version uses .utsvehicle files. Keep your original model and textures alongside the Windows project.'),
 'utspoicreator': ('poi-creator', [
 'New in v0.24.1 · Architect opens Buildings, Props and Spawn points in expandable categories. Choose Grid for a flat list. The editor remembers your view and open folders.',

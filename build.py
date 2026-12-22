@@ -49,7 +49,8 @@ def card(pair):
                 continue
             for asset in release['assets']:
                 if asset['state']=='uploaded' and re.search('windows.*[.]zip$',asset['name'],re.I):
-                    link('Windows ZIP · '+release['tag_name'],asset['browser_download_url'])
+                    label = 'Windows + both PDFs' if repo == 'utsvehicleworkshop' and asset['name'].endswith('-offline.zip') else 'Windows ZIP'
+                    link(label+' · '+release['tag_name'],asset['browser_download_url'])
             if len(buttons)>1:
                 break
         if repo=='utspoicreator':

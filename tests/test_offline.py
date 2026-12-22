@@ -32,6 +32,11 @@ class ReleaseTest(unittest.TestCase):
             dict(tag_name='installer-v1.0.3', body=notes, draft=False, prerelease=False,
                  assets=[dict(name=name, state='uploaded', digest='sha256:'+checksum)])]
 
+    def test_vehicle_book_keeps_installer_on_base_uttaf(self):
+        self.releases['uttaf'].insert(0, dict(tag_name='vehicle-book-v0.4.0',
+            published_at='2026-12-22', draft=False, prerelease=False, assets=[]))
+        self.assertEqual(offline.catalog(self.read), self.before)
+
     def read(self, repo, path):
         return self.releases[repo]
 

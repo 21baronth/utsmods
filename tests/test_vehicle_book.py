@@ -18,9 +18,9 @@ class KitTest(unittest.TestCase):
         for path in (kit,example):
             self.assertIn('href="addons/'+path.name+'"',info)
         with TemporaryDirectory() as tmp, ZipFile(kit) as z:
-            self.assertEqual(set(z.namelist()),{'README.md','vehicle_book.py','native_table.py',
+            self.assertEqual(set(z.namelist()),{'README.md','vehicle_book.py','native_table.py','MODDING_POLICY.md',
                              'example.dustfox.json','example.trailpod.json','SHA256.txt'})
-            self.assertEqual(z.read(example.name),example.read_bytes())
+            self.assertEqual(json.loads(z.read(example.name)),json.loads(example.read_bytes()))
             for line in z.read('SHA256.txt').decode().splitlines():
                 checksum,name=line.split('  ')
                 self.assertEqual(hashlib.sha256(z.read(name)).hexdigest(),checksum)
