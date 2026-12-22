@@ -31,6 +31,9 @@ icons = [
  'M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15',
  'M12 2l10 5v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10']
 
+book_note=Path('vehicle-book.html').read_text(encoding='utf-8-sig').replace(
+    'BOOKEXAMPLE',escape(Path('site/addons/example.dustfox.json').read_text(encoding='utf8').strip()))
+
 def card(pair):
     i,(repo,title,kind,desc,web) = pair
     base=f'https://github.com/{owner}/{repo}'
@@ -91,6 +94,7 @@ def card(pair):
       <h1>{title}</h1><p>{desc}</p>
       <div class="actions">{''.join(buttons)}</div>
     </div>
+    {book_note if repo in ('uttaf','utsvehicleworkshop') else ''}
     {patch_panel}{integrity}{credits}{gallery(repo)}<div class="guidegrid"><article><h2>Features</h2><ul>{items(features)}</ul></article>
     <article><h2>Getting started</h2><ol>{items(steps)}</ol></article></div>
     <aside><h2>Compatibility</h2><p>{escape(note)}</p>
@@ -112,7 +116,7 @@ page=configure(Path('template.html').read_text(encoding='utf-8-sig'), [p[1] for 
 with ThreadPoolExecutor(5) as pool:
     cards, downloads=zip(*pool.map(card,enumerate(projects)))
 mirror_patches()
-page=page.replace('ROADSCENE',Path('site/road.svg').read_text(encoding='utf-8'))
+page=page.replace('BOOKNOTE',book_note).replace('ROADSCENE',Path('site/road.svg').read_text(encoding='utf-8'))
 catalog=dict(d for d in downloads if d)
 setup_box=installer_box(api, catalog)
 # Mod guides quote their parent READMEs. The Hub installer ZIPs come from the

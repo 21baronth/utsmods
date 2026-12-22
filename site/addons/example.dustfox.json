@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "id": "example.dustfox",
+  "name": "Dust Fox",
+  "author": "Example Garage",
+  "version": "1.0",
+  "spawn": {
+    "class": "/Game/_CARS/DustFox/CAR_DustFox.CAR_DustFox_C",
+    "profile": "vehicle",
+    "distance_cm": 1100
+  },
+  "discoverable": true
+}

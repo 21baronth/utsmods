@@ -4,6 +4,10 @@
 
 [Open the catalog](https://21baronth.github.io/utsmods/)
 
+## Vehicle Book creator resources
+
+The Workshop tools section and the UTTAF and Vehicle Workshop pages share the instructions in `vehicle-book.html`. The example comes from `site/addons/example.dustfox.json`. Keep it identical to the creator kit sample. The ZIP contains the v1 registration helpers, two templates, documentation and checksums. It contains no vehicle or game assets. The Vehicle Book 0.4 module and the portable Workshop target are previews separate from the published installer.
+
 ## Install from the browser
 
 1. Close UNDER the SAND and back up `%LOCALAPPDATA%\UnderTheSandREDUX\Saved\SaveGames` separately.

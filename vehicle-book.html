@@ -1,0 +1,33 @@
+<article class="book-note" id="vehicle-book" aria-labelledby="book-title">
+  <div class="book-copy">
+    <header>For vehicle modders · Registry v1</header>
+    <h3 id="book-title">List your vehicle in Vehicle Book</h3>
+    <p>Give your car a name, a spawn distance and a discovery setting. Players press <kbd>N</kbd> on foot to find it after restarting the game. Only mod vehicles and trailers belong here.</p>
+    <div class="actions">
+      <a download href="addons/Vehicle-Book-Creator-Kit-v1.zip">Creator kit ↓</a>
+      <a href="addons/example.dustfox.json" download>Example JSON ↓</a>
+    </div>
+  </div>
+  <div class="book-how">
+    <p><b>Using Vehicle Workshop?</b> Version 0.30.1 preview registers every export. Choose <strong>UTTAF + Vehicle Book</strong> to share a portable PAK without a dedicated shortcut. Players need UTTAF 2.17.1 with the Vehicle Book 0.4 preview module for this target. Road Rituals is optional.</p>
+    <details>
+      <summary>Using your own packer? See the three files to include</summary>
+      <ol>
+        <li>Extract the kit. Edit the example below. Set a unique, permanent lowercase ID and use it as the JSON filename. Supply the exact cooked class ending in <code>_C</code>.</li>
+        <li>Run this command in the kit folder with Python 3.11 or newer. Substitute your filename.</li>
+      </ol>
+      <pre><code>python vehicle_book.py example.dustfox.json --emit staging</code></pre>
+      <p>Pack the contents of <code>staging</code> alongside the vehicle in the <strong>same PAK</strong>. Preserve these paths under <code>UnderTheSandREDUX/Content/</code>.</p>
+      <pre><code>VehicleBook/example.dustfox.json
+VehicleBook/Registry/VB….uasset
+VehicleBook/Registry/VB….uexp</code></pre>
+      <p>Keep the two generated filenames. They encode the ID. JSON alone cannot supply the in-game listing details. Regenerate the pair whenever you change the JSON. Never bundle the menu with each car.</p>
+      <details>
+        <summary>View the example registration</summary>
+        <pre><code>BOOKEXAMPLE</code></pre>
+      </details>
+      <p>Use a class derived from <code>Vehicle_DemoBase_C</code> or <code>Vehicle_Demo_TrailerBase_C</code>. Distance is 950–2000 cm. Set <code>discoverable</code> to <code>false</code> for spawn-only vehicles. Trailers require this setting and the <code>trailer</code> profile.</p>
+      <p>Test on a backup save. Check the title, Spawn and Add to Discovered. Keep the same class and ID across updates.</p>
+    </details>
+  </div>
+</article>
