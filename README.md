@@ -23,7 +23,7 @@ The browser installer, offline EXE and all five individual installers include th
 
 Without the matching app, the button opens [Hub repair](https://21baronth.github.io/utsmods/?repair=1#web-install). Wait for the game to close, choose your folder in desktop Chrome or Edge, review changes and allow writes. Patch repair leaves mods and saves alone. If Windows blocks the app or a mod build differs, close the game and use the current Windows installer.
 
-The check covers the eight supported compatibility patches. It also recognizes the retired Sierra + UTTAF v1.1.0 filename and common browser duplicates. It cannot detect arbitrary third-party conflicts or verify file contents. The installers check file hashes.
+The check covers the seven supported compatibility patches. It also recognizes the retired Sierra + UTTAF v1.1.0 filename and common browser duplicates. It cannot detect arbitrary third-party conflicts or verify file contents. The installers check file hashes.
 
 For an existing install, close the game and run Repair.cmd from a current ZIP. To update manually, put one [menu PAK](https://21baronth.github.io/utsmods/downloads/UnderTheSand_BaronInstalledMods_40_P.pak) in UnderTheSandREDUX/Content/Paks. Keep the original filenames. Remove the menu PAK and BaronPatchRepair app when you remove the last mod. Other mods that override the same menu can conflict.
 

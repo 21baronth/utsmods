@@ -25,10 +25,10 @@ assert.deepEqual([...html.matchAll(/<h3><a href="([^"]+)">/g)].slice(0,5).map(m 
 // Windows installer patch sets, indexed by the five selection bits above.
 const expected = [
   '', '', '', 'trucks', 'stock', 'tweaks', 'sierra', 'trucks+tweaks',
-  '', 'spare', '', 'spare+trucks', 'camper+stock', 'camper+spare+tweaks', 'camper+sierra', 'camper+spare+trucks+tweaks',
+  '', 'spare', '', 'spare+trucks', 'camper', 'camper+spare', 'camper', 'camper+spare+trucks',
   '', '', '', 'trucks', 'stock', 'tweaks', 'sierra', 'trucks+tweaks',
-  'cat', 'cat+spare', 'cat', 'cat+spare+trucks', 'camper+cat+stock', 'camper+cat+spare+tweaks',
-  'camper+cat+sierra', 'combined+spare+trucks+tweaks'
+  'cat', 'cat+spare', 'cat', 'cat+spare+trucks', 'camper+cat', 'camper+cat+spare',
+  'camper+cat', 'camper+cat+spare+trucks'
 ]
 const stock = 'UnderTheSandREDUX-WindowsNoEditor.pak'
 const custom = 'UnderTheSand_MyCar_42_P.pak'
@@ -189,7 +189,9 @@ for (const [mask, patches] of expected.entries()) {
     if (paks.children.has(file)) paks.removeEntry(file)
     else paks.add(file, 'obsolete')
   }
-  paks.add(catalog.patches.combined.file.replace('.pak',' (1).pak'),'browser duplicate')
+  paks.add('UnderTheSand_Kangaroo080_Wagon_43_P.pak','retired')
+  paks.add('UnderTheSand_BaronCombined_v36.1_35_P.pak','retired')
+  paks.add(catalog.patches.camper.file.replace('.pak',' (1).pak'),'browser duplicate')
   await assert.rejects(repair(game,wagonOnly), /cannot install mods/)
   assert(await repair(game))
   const wanted = [...mods].map(id => catalog.mods[id].file)
@@ -226,7 +228,7 @@ for (const [mask, patches] of expected.entries()) {
   await apply(game,new Set(keys))
   assert.equal(await paks.text(shortcut),'custom guide')
   assert.equal(await repair(game),null)
-  paks.removeEntry(catalog.patches.combined.file)
+  paks.removeEntry(catalog.patches.camper.file)
   brokenDownload = shortcut
   await assert.rejects(apply(game,guideOnly), /verification failed/)
   assert.equal(await paks.text(shortcut),'custom guide')
@@ -236,7 +238,7 @@ for (const [mask, patches] of expected.entries()) {
   assert.equal(await backup.text(shortcut),'custom guide')
   assert.equal(await backup.text(duplicateGuide),'second')
   assert(!paks.children.has(duplicateGuide))
-  assert(!paks.children.has(catalog.patches.combined.file))
+  assert(!paks.children.has(catalog.patches.camper.file))
   assert.equal(await apply(game,guideOnly),null)
   assert(await repair(game))
   assert.equal(await apply(game,new Set([...keys,'shortcuts'])),null)

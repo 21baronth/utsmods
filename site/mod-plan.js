@@ -5,10 +5,8 @@ export function requiredPatches(mods) {
   const wagon = mods.has('utswagon')
   if (tweaks && mods.has('utskangaroo')) needs.add('spare')
   if (tweaks && sierra) needs.add('trucks')
-  if (wagon) needs.add(tweaks ? 'tweaks' : sierra ? 'sierra' : 'stock')
-  if (mods.size === 5) {
-    needs.add('combined')
-  } else if (mods.has('utskangaroo')) {
+  if (wagon && !mods.has('utskangaroo')) needs.add(tweaks ? 'tweaks' : sierra ? 'sierra' : 'stock')
+  if (mods.has('utskangaroo')) {
     if (wagon) needs.add('camper')
     if (mods.has('utsroadrituals')) needs.add('cat')
   }
@@ -29,7 +27,7 @@ const legacy = {
   utskangaroo: /^CamperMini_CollisionProfile_v[\w.-]+_\d+$/i,
   utsroadrituals: /^Energized_v[\w.-]+_\d+$/i
 }
-const patch = /^(?:Kangaroo_UTTAF17_Spare_42|BaronCombined_v[\d.]+_\d+|Sierra_v[\d.]+_UTTAFbeta15_34|Wagon_Return_(?:Stock|Sierra104|UTTAFBeta14or15)_27|(?:Wagon|RoadRituals)_Kangaroo_v[\d.]+_\d+)$/i
+const patch = /^(?:Kangaroo0[78]\d_(?:Wagon|RoadRituals)_43|Kangaroo_UTTAF17_Spare_42|BaronCombined_v[\d.]+_\d+|Sierra_v[\d.]+_UTTAFbeta15_34|Wagon_Return_(?:Stock|Sierra104|UTTAFBeta14or15)_27|(?:Wagon|RoadRituals)_Kangaroo_v[\d.]+_\d+)$/i
 
 export function identify(file) {
   const match = /^UnderTheSand_(.+)_P(?:\s*\(\d+\))?\.pak$/i.exec(file)

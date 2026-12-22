@@ -64,18 +64,13 @@ def card(pair):
     else:
         pak,installer,version,digest,compatibility=package(repo,api)
         download=(repo, dict(file=pak, version=version, digest=digest, compatibility=compatibility))
-        # Keep the verified installer catalog separate from the standalone beta.
-        if repo=='utskangaroo':
-            from camper import beta
-            pak,installer,version,digest,compatibility=beta(api)
         version_info=f'<span class="version">{escape(version)}</span>'
         if compatibility:
             version_info+=f'<span class="build">{escape(compatibility)}</span>'
         buttons=[f'<a href="downloads/{file}" download>{label}</a>' for file,label in [(pak,'PAK'),(installer,'Installer')]]
         integrity=f'<details><summary>Manual download filename and SHA-256</summary><p><code>{pak}</code></p><code>{digest}</code></details>'
         if repo=='utskangaroo':
-            buttons[1]=buttons[1].replace('>Installer<','>Beta ZIP<')
-            buttons.append(f'<a href="{base}/releases/tag/v0.8.0">Release notes</a>')
+            buttons.append(f'<a href="{base}/releases/tag/v0.8.1">Release notes</a>')
     slug,features,steps,note=guides[repo]
     if not web:
         steps=[
@@ -86,16 +81,12 @@ def card(pair):
         if repo=='utswagon':
             steps.append('On foot, leave at least 10 metres of open ground ahead. Press Ctrl+1 for the Outback or Ctrl+4 for the Huntress.')
         elif repo=='utskangaroo':
-            steps=steps[:1]+[
-                'Download the PAK or extract the Beta ZIP. Both contain the same camper. The Hub installers still offer v0.5.1.',
-                'Move older CamperMini, collision profile and Kangaroo070 patches outside Paks. Copy UnderTheSand_CamperMini_v0.8.0_27_P.pak into UnderTheSandREDUX/Content/Paks.',
-                'Check the optional patches above before starting. On foot, press Ctrl+Y on level ground with 10 metres clear ahead.']
+            steps.append('On foot, press Ctrl+Y on level ground with 10 metres clear ahead.')
         elif repo=='utsroadrituals':
             steps.append('Press B for the handbook or Shift+B to hide or show the tracker. Save before quitting to keep your progress.')
     patch_panel=panel(repo) if not web else ''
     if repo=='utskangaroo':
-        from camper import beta_panel
-        patch_panel=beta_panel
+        patch_panel += '<div class="links"><a download href="downloads/Kangaroo_v0.8.1_Public_Beta.zip">Manual ZIP with guide ↓</a><a download href="downloads/Kangaroo_v0.8.1_Optional_Compatibility.zip">Wagon and Road Rituals ZIP ↓</a></div>'
     patch_link=f'<a class="guide" href="{slug}.html#patches">Patch PAKs ↓</a>' if not web else ''
     def items(lines):
         return ''.join(f'<li>{escape(line)}</li>' for line in lines)

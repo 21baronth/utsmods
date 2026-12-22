@@ -22,6 +22,17 @@ def release(key, tag='v1.0.0'):
 
 
 class ReleaseTest(unittest.TestCase):
+    def test_081_installer_uses_verified_beta_archives(self):
+        from packages import describe
+        repo = 'utskangaroo'
+        r = release(repo,'v0.8.1')
+        r['assets'].pop()
+        for suffix in ('Public_Beta','Optional_Compatibility'):
+            with self.assertRaises(ValueError):
+                describe(repo, lambda *_: [r])
+            r['assets'].append(dict(name='Kangaroo_v0.8.1_'+suffix+'.zip', state='uploaded'))
+        self.assertEqual(describe(repo,lambda *_:[r])[2],'utskangaroo_v0.8.1_Installer.zip')
+
     def test_manual_camper_betas_do_not_replace_installer(self):
         from packages import describe
         repo = 'utskangaroo'
@@ -91,7 +102,7 @@ class ReleaseTest(unittest.TestCase):
         self.assertEqual(files[0], MENU)
         self.assertEqual(len(set(files)), 6)
         self.assertIn('utswagon_v1.0.0_Installer.zip', files)
-        self.assertEqual(len(self.before['patches']), 8)
+        self.assertEqual(len(self.before['patches']), 7)
 
     def test_generated_installers_require_the_same_menu(self):
         footer = bytes.fromhex('e1126f5a')

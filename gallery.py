@@ -43,7 +43,10 @@ photos = {
         ('storage', 'Shelves for spare parts and the tire racks beside the display.'),
         ('parking', 'The extended parking area outside the garage.')],
     'utskangaroo': [
-        ('kangaroo-080-camp', 'The blue and gold campsite with the awning, folding chairs and stabilizers deployed.'),
+        ('kangaroo-081-garage', 'Camp set up beside the home garage, with the bridge in the background.'),
+        ('kangaroo-081-chairs', 'Both folding chairs under the awning at home.'),
+        ('kangaroo-081-stabilizers', 'The stabilizers and folding chairs viewed from the rear of the camper.'),
+        ('kangaroo-081-tapes', 'Round metal selectors flank the 14 cassette slots.'),
         ('kangaroo-080-mesa', 'Mesa Sunset above Queen of Sand. The three switches control cabin colors, outdoor fabric and reset.'),
         ('kangaroo-080-paint', 'Red exterior paint covers the camper and its door.'),
         ('kangaroo-080-sage', 'Sand and sage upholstery with matching walls.'),
@@ -71,7 +74,7 @@ def gallery(repo):
             raise FileNotFoundError(url)
         caption=escape(caption)
         frames.append(f'<figure><a href="{url}" aria-label="Enlarge image. {caption}"><img src="{url}" alt="{caption}" decoding="async"></a><figcaption>{caption}</figcaption></figure>')
-    note='<p>Kangaroo v0.8.0 Public Beta · In-game captures on the test map.</p>' if repo=='utskangaroo' else ''
+    note='<p>The first four images show v0.8.1 at the home garage. The remaining images show v0.8.0 customization on the test map.</p>' if repo=='utskangaroo' else ''
     if repo=='utswagon':
         note='<p>The first three photos show v0.3.10. The last two show the rear doors in v1.0.0.</p>'
     heading='Editor and in-game screenshots' if repo=='utspoicreator' else 'Editor screenshots' if repo in tools else 'In-game screenshots'

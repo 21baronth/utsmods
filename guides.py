@@ -21,7 +21,7 @@ guides = {
 'Spray the exterior to paint the body and door together. Each camper remembers its finish and decor.',
 'Beside the picture above Queen of Sand, click green to change the cabin and upholstery, blue for outdoor fabrics or red to reset the decor. Click the picture to cycle through three scenes.',
 'Park and unhitch. Use the green switch behind the door to extend the awning, stabilizers and chairs. Click a seat to sit and press Jump to stand.',
-'Pick a tape with the green button beside its slot in the 14-tape rack. On the radio, green skips ahead and red stops playback.',
+'Pick a tape with the round metal button beside its slot in the 14-tape rack. On the radio, green skips ahead and red stops playback.',
 'Open the door, blinds and curtains with the interact key. Rest in the bed while parked.',
 'Hold cargo near one of 39 compatible mounts to see a green preview. Assemble spare tires on their rims before hanging them.',
 'Return home while hitched to park behind the garage. Mounted cargo stays attached. Loose items from the cabin and rear platform move to the blue container.'], [],

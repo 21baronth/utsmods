@@ -5,7 +5,7 @@ from pathlib import Path
 import json, os, re
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
-from compatibility import MENU, files, hashes, parents
+from compatibility import MENU, files, hashes, parent_files, parent_hashes, parent_sources
 
 names = {
     'uttaf': 'BaronsUnderTheTweaksAndFixes',
@@ -48,8 +48,8 @@ def verify(repo, name, manual, installer, assets, menu=None):
         if len(helpers) > 1:
             raise ValueError('Multiple repair apps in ' + repo)
         contents.extend(helpers)
-    # Parent releases predating Beta 17 have seven patches. Current Hub bundles always require all eight.
-    available = hashes.copy()
+    # Parent releases predating Beta 17 have seven patches. Verify original bundles against their original manifest.
+    available = (parent_hashes if assets is not None else hashes).copy()
     if assets is not None and repo != 'uttaf' and 'spare' in files:
         with ZipFile(BytesIO(installer)) as z:
             if 'Patches/' + files['spare'] not in z.namelist():
@@ -69,10 +69,10 @@ def verify(repo, name, manual, installer, assets, menu=None):
     for n, digest in available.items():
         if sha256(installed[n]).hexdigest() != digest:
             raise ValueError(f'Unexpected patch in {repo} installer: {n}')
-    for key in parents[repo]:
-        n = files[key]
+    for key in parent_sources[repo]:
+        n = parent_files[key]
         if key == 'spare' and repo == 'utskangaroo': continue
-        if assets is not None and assets[n]['digest'] != 'sha256:' + hashes[n]:
+        if assets is not None and assets[n]['digest'] != 'sha256:' + parent_hashes[n]:
             raise ValueError(f'Patch differs in parent release: {repo}/{n}')
     for n, data in installed.items():
         if n.endswith('.pak') and bytes.fromhex('e1126f5a') not in data[-2048:]:
@@ -108,7 +108,12 @@ def describe(repo, api):
     version = tag + {'utskangaroo': ' Public Beta', 'utswagon': ' Test' if tag.startswith('v0.') else ''}.get(repo, '')
     build = re.search(r'Update (\d+) \(Windows build (\d+)\)', release['body'] or '')
     compatibility = f'Update {build[1]} · Steam build {build[2]}' if build else ''
-    if setup not in assets:
+    if repo == 'utskangaroo' and tag == 'v0.8.1':
+        for suffix in ('Public_Beta', 'Optional_Compatibility'):
+            if f'Kangaroo_{tag}_{suffix}.zip' not in assets:
+                raise ValueError('Missing Kangaroo archive: ' + suffix)
+        compatibility = 'Update 36 · Steam build 27473603'
+    elif setup not in assets:
         raise ValueError(f'Missing Windows installer for {repo} {tag}')
     return assets, name, setup, version, compatibility
 
@@ -116,14 +121,36 @@ def describe(repo, api):
 def package(repo, api):
     assets, name, setup, version, compatibility = describe(repo, api)
     tag = version.split()[0]
+    if repo == 'utskangaroo' and tag == 'v0.8.1':
+        # The public release ships no installer. The offline builder generates
+        # its ZIP from this verified PAK and the shared patch manifest.
+        folder = Path('site/downloads')
+        folder.mkdir(exist_ok=True)
+        manual = fetch(assets[name])
+        docs = ['README.md','RELEASE_NOTES.md','MODDING_POLICY.md','ModelCredits.txt']
+        main_zip = f'Kangaroo_{tag}_Public_Beta.zip'
+        opt_zip = f'Kangaroo_{tag}_Optional_Compatibility.zip'
+        main, opt = fetch(assets[main_zip]), fetch(assets[opt_zip])
+        if unpack(main, docs+[name])[name] != manual or bytes.fromhex('e1126f5a') not in manual[-2048:]:
+            raise ValueError('Invalid Kangaroo PAK or beta ZIP')
+        adapters = [files[k] for k in ('camper','cat')]
+        payload = unpack(opt, docs+adapters)
+        for n in adapters:
+            if sha256(payload[n]).hexdigest() != hashes[n]:
+                raise ValueError('Unexpected compatibility PAK: '+n)
+            mirrors[n] = payload[n]
+        for n, data in [(main_zip, main), (opt_zip, opt), (name, manual)]:
+            (folder/n).write_bytes(data)
+        return name, setup, version, sha256(manual).hexdigest(), compatibility
     manual, installer = fetch(assets[name]), fetch(assets[setup])
     installed = verify(repo, name, manual, installer, assets)
-    for key in parents[repo]:
-        n = files[key]
-        if repo == next(r for r in parents if key in parents[r]):
+    for key in parent_sources[repo]:
+        n = parent_files[key]
+        if repo == next(r for r in parent_sources if key in parent_sources[r]):
             if fetch(assets[n]) != installed[n]:
                 raise ValueError(f'Manual patch differs from installer: {n}')
-            mirrors[n] = installed[n]
+            if n in hashes:
+                mirrors[n] = installed[n]
     folder = Path('site/downloads')
     folder.mkdir(exist_ok=True)
     (folder / name).write_bytes(manual)

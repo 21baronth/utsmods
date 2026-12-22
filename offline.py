@@ -63,7 +63,7 @@ def prepare():
             raise ValueError('Invalid payload: '+source.name)
         shutil.copyfile(source, STAGE / source.name)
     (STAGE / 'input.json').write_text(json.dumps(dict(bundle, version=version)), encoding='utf8')
-    print('Verified all five installers, main PAKs and eight shared patches for', version)
+    print('Verified all five main PAKs and seven shared patches for', version)
 
 
 def notes(bundle, exe, digest):

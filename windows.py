@@ -6,7 +6,7 @@ import re
 from compatibility import MENU, mods, files, hashes, shortcuts
 from packages import fetch, verify, unpack
 
-BUILDER = '7491a25580de1ef533a25dfa39a35feb40930cd6'
+BUILDER = 'f10649acf314a83bc87aff05327344cf7119813f'
 
 
 def snapshot(downloads):
@@ -107,7 +107,7 @@ def installer_box(api, downloads):
         (folder / name).write_bytes(content)
     (folder / exe).write_bytes(data)
     return f"""<div id="installer" class="installbox">
-    <div><h3>Offline installer</h3><p>Includes Kangaroo v0.5.1. <a href="kangaroo.html">Install v0.8.0 manually</a>.</p>
+    <div><h3>Offline installer</h3>
     <p>Choose any of the five mods or add the optional Spawn Shortcuts guide. The installer finds your game folder. Gameplay mods include the mod list, required patches and offline repair app. Unchecked mods stay installed.</p></div>
     <div class="get"><a download href="downloads/{exe}">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download Windows installer</a>
