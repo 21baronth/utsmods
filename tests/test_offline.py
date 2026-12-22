@@ -22,6 +22,17 @@ def release(key, tag='v1.0.0'):
 
 
 class ReleaseTest(unittest.TestCase):
+    def test_manual_camper_betas_do_not_replace_installer(self):
+        from packages import describe
+        repo = 'utskangaroo'
+        releases = [release(repo, tag) for tag in ('v0.8.0','v0.6.0','v0.5.1')]
+        for r in releases[:2]:
+            r['assets'].pop()
+        self.assertEqual(describe(repo, lambda *_: releases)[2], 'utskangaroo_v0.5.1_Installer.zip')
+        releases[-1]['assets'].pop()
+        with self.assertRaises(ValueError):
+            describe(repo, lambda *_: releases)
+
     def setUp(self):
         self.releases = {key:[release(key)] for key in names}
         self.before = offline.catalog(self.read)

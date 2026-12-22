@@ -89,9 +89,12 @@ def links(keys):
     )
 
 
+camper_note = '<p>Kangaroo in the Hub installers and patch finder is v0.5.1. For v0.8.0, use the <a href="kangaroo.html#patches">standalone download and beta patches</a>.</p>'
+
+
 def panel(repo):
     return f'''<div id="patches" class="patchbox">
-    <h2>Compatibility patches</h2>
+    <h2>Compatibility patches</h2>{camper_note}
     <p><b>Manual installation warning</b> · {escape(warnings[repo])}</p>
     <p>Installer 1.0.11 handles these files in any order. <a href="./#patch-finder">Find patches for your setup →</a></p>
     {menu_link()}
@@ -112,7 +115,7 @@ def browser_installer(downloads, menu_digest):
     data = json.dumps(catalog).replace('<', r'\u003c')
     return f'''<section id="web-install" aria-labelledby="install-title">
     <div class="install-start">
-      <div><h3 id="install-title">Install from your browser</h3>
+      <div><h3 id="install-title">Install from your browser</h3>{camper_note}
       <p id="pick-hint">Select your <strong>UNDER the SAND</strong> folder, choose mods and review patches. Your files stay on this device.</p></div>
       <button id="choose-folder" type="button" disabled aria-describedby="pick-hint">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6V4h7l2 3h11v13H2zM2 10h20"/></svg>Choose game folder</button>
@@ -152,7 +155,7 @@ def finder():
     choices = ''.join(f'<label><input type="checkbox" value="{key}"> {name}</label>'
                       for key, name in mods.items())
     return f'''<div id="patch-finder" class="patchbox">
-    <h3>Manual PAKs</h3>
+    <h3>Manual PAKs</h3>{camper_note}
     {menu_link()}
     <p>With the game closed, copy manual PAKs into <code>UnderTheSandREDUX/Content/Paks</code>. Keep one copy of each file. Other mods replacing the same menu can conflict.</p>
     <details><summary>Find compatibility patches</summary>

@@ -15,7 +15,7 @@ owner = '21baronth'
 projects = [
  ('uttaf','Under the Tweaks and Fixes','Recommended base','UTTAF is the foundation of Baron’s mod collection. It fixes bugs, improves driving and towing, expands your garage and lets you find supported mod vehicles on the road.', ''),
  ('utsroadrituals','Road Rituals','Perks','Feed the cat, check your vehicle and pack supplies to earn buffs. The compact trip HUD shows each bonus and its remaining tunnels.', ''),
- ('utskangaroo','Kangaroo','Camper','Tow a compact home with folding stairs, a working bed and 39 cargo mounts. Bring mounted cargo home between trips.', ''),
+ ('utskangaroo','Kangaroo','Camper','Repaint your camper, change the upholstery and set up camp with an awning, two folding chairs and your own cassette collection.', ''),
  ('utssierra','Sierra','Vehicles','Drive the ’98 and ’99 pickups with swappable panels. The installer includes the UTTAF compatibility patch.', ''),
  ('utswagon','Wagon','Vehicles','Drive the Huntress and Outback. Store six cassettes beside the player and match replacement panels by model and position.', ''),
  ('utsvehicleworkshop','Vehicle Workshop','Vehicles','Fit panels and components to a 3D model and export a vehicle PAK. The Windows edition needs Python and Tk.', 'dist/'),
@@ -64,11 +64,18 @@ def card(pair):
     else:
         pak,installer,version,digest,compatibility=package(repo,api)
         download=(repo, dict(file=pak, version=version, digest=digest, compatibility=compatibility))
+        # Keep the verified installer catalog separate from the standalone beta.
+        if repo=='utskangaroo':
+            from camper import beta
+            pak,installer,version,digest,compatibility=beta(api)
         version_info=f'<span class="version">{escape(version)}</span>'
         if compatibility:
             version_info+=f'<span class="build">{escape(compatibility)}</span>'
         buttons=[f'<a href="downloads/{file}" download>{label}</a>' for file,label in [(pak,'PAK'),(installer,'Installer')]]
         integrity=f'<details><summary>Manual download filename and SHA-256</summary><p><code>{pak}</code></p><code>{digest}</code></details>'
+        if repo=='utskangaroo':
+            buttons[1]=buttons[1].replace('>Installer<','>Beta ZIP<')
+            buttons.append(f'<a href="{base}/releases/tag/v0.8.0">Release notes</a>')
     slug,features,steps,note=guides[repo]
     if not web:
         steps=[
@@ -79,10 +86,16 @@ def card(pair):
         if repo=='utswagon':
             steps.append('On foot, leave at least 10 metres of open ground ahead. Press Ctrl+1 for the Outback or Ctrl+4 for the Huntress.')
         elif repo=='utskangaroo':
-            steps.append('On foot, press Ctrl+Y on level ground with 10 metres clear ahead.')
+            steps=steps[:1]+[
+                'Download the PAK or extract the Beta ZIP. Both contain the same camper. The Hub installers still offer v0.5.1.',
+                'Move older CamperMini, collision profile and Kangaroo070 patches outside Paks. Copy UnderTheSand_CamperMini_v0.8.0_27_P.pak into UnderTheSandREDUX/Content/Paks.',
+                'Check the optional patches above before starting. On foot, press Ctrl+Y on level ground with 10 metres clear ahead.']
         elif repo=='utsroadrituals':
             steps.append('Press B for the handbook or Shift+B to hide or show the tracker. Save before quitting to keep your progress.')
     patch_panel=panel(repo) if not web else ''
+    if repo=='utskangaroo':
+        from camper import beta_panel
+        patch_panel=beta_panel
     patch_link=f'<a class="guide" href="{slug}.html#patches">Patch PAKs ↓</a>' if not web else ''
     def items(lines):
         return ''.join(f'<li>{escape(line)}</li>' for line in lines)

@@ -18,10 +18,14 @@ guides = {
 'Find Sierra pickups and Wagon vehicles at roadside spawn points when their mods are installed. An eligible missing model can appear again after discovery. Occupied sites and vehicles already present or saved are skipped.'], [],
 'UTTAF works on its own and is the recommended base for this collection. The other four mods can also run without it. Use UTTAF 2.17.1 for Update 36. When upgrading manually, remove the previous UTTAF main PAK and any standalone beta 15.1 GrabFix PAK. Keep standalone Trailer Carryover separate.'),
 'utskangaroo': ('kangaroo', [
+'Spray the exterior to paint the body and door together. Each camper remembers its finish and decor.',
+'Beside the picture above Queen of Sand, click green to change the cabin and upholstery, blue for outdoor fabrics or red to reset the decor. Click the picture to cycle through three scenes.',
+'Park and unhitch. Use the green switch behind the door to extend the awning, stabilizers and chairs. Click a seat to sit and press Jump to stand.',
+'Pick a tape with the green button beside its slot in the 14-tape rack. On the radio, green skips ahead and red stops playback.',
 'Open the door, blinds and curtains with the interact key. Rest in the bed while parked.',
-'Hold cargo near a compatible mount to see a green preview. Assemble spare tires on their rims before hanging them.',
+'Hold cargo near one of 39 compatible mounts to see a green preview. Assemble spare tires on their rims before hanging them.',
 'Return home while hitched to park behind the garage. Mounted cargo stays attached. Loose items from the cabin and rear platform move to the blue container.'], [],
-'The public beta runs with the base game. Leave space between campers when saving so the game can match cargo to the correct sockets.'),
+'The standalone beta needs neither UTTAF nor UE4SS. Leave space between campers when saving so the game can match cargo to the correct sockets.'),
 'utssierra': ('sierra', [
 'Choose the angular ’98 or the extended-cab ’99. Both trucks can share one save.',
 'Open the cross-bed toolbox, load the bed and fit accessories to the roof, guard and exterior mounts.',

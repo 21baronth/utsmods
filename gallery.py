@@ -43,9 +43,12 @@ photos = {
         ('storage', 'Shelves for spare parts and the tire racks beside the display.'),
         ('parking', 'The extended parking area outside the garage.')],
     'utskangaroo': [
-        ('kangaroo-050-steps', 'The entry door is open and the folding steps are down.'),
-        ('kangaroo-050-cabin', 'The sleeping area, bedside lamp and dining table viewed from the front of the cabin.'),
-        ('kangaroo-050-kitchen', 'The kitchenette with its microwave and window blinds.')],
+        ('kangaroo-080-camp', 'The blue and gold campsite with the awning, folding chairs and stabilizers deployed.'),
+        ('kangaroo-080-mesa', 'Mesa Sunset above Queen of Sand. The three switches control cabin colors, outdoor fabric and reset.'),
+        ('kangaroo-080-paint', 'Red exterior paint covers the camper and its door.'),
+        ('kangaroo-080-sage', 'Sand and sage upholstery with matching walls.'),
+        ('kangaroo-080-terracotta', 'Terracotta and cream in the sleeping area and dinette.'),
+        ('kangaroo-080-charcoal', 'Charcoal and tan with coordinated cushions and bedding.')],
     'utsroadrituals': [
         ('ritual-compact', 'Compact HUD with four buffs. The red 1 marks the final tunnel for Thirst.'),
         ('ritual-full', 'All 22 effects at 1080p. Eight expire on the next crossing.'),
@@ -68,7 +71,7 @@ def gallery(repo):
             raise FileNotFoundError(url)
         caption=escape(caption)
         frames.append(f'<figure><a href="{url}" aria-label="Enlarge image. {caption}"><img src="{url}" alt="{caption}" decoding="async"></a><figcaption>{caption}</figcaption></figure>')
-    note='<p>Captured in Kangaroo v0.5.0 Public Beta.</p>' if repo=='utskangaroo' else ''
+    note='<p>Kangaroo v0.8.0 Public Beta · In-game captures on the test map.</p>' if repo=='utskangaroo' else ''
     if repo=='utswagon':
         note='<p>The first three photos show v0.3.10. The last two show the rear doors in v1.0.0.</p>'
     heading='Editor and in-game screenshots' if repo=='utspoicreator' else 'Editor screenshots' if repo in tools else 'In-game screenshots'
