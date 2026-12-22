@@ -52,7 +52,7 @@ titles = {'spare': 'Kangaroo + UTTAF spare wheel',
  'cat': 'Kangaroo + Road Rituals',
  'combined': 'All five · Combined'}
 
-descriptions = {'spare': 'Use whenever Kangaroo and UTTAF Beta 17 are installed together, including all five mods.',
+descriptions = {'spare': 'Use whenever Kangaroo and UTTAF 2.17.1 are installed together, including all five mods.',
  'trucks': 'Use with Sierra and UTTAF to keep both pickups compatible with vehicle changes.',
  'stock': 'Use with Wagon when neither Sierra nor UTTAF is installed.',
  'sierra': 'Use with Wagon and Sierra without UTTAF. The Sierra104 file also fits Sierra 1.1.1.',

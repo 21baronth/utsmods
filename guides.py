@@ -1,6 +1,7 @@
 # Slug, feature highlights, setup steps and compatibility notes.
 guides = {
 'uttaf': ('tweaks-and-fixes', [
+'Vehicles keep their battery charge inside the home garage and outside in the yard, even with the lights on. Each vehicle is checked separately. Normal drain resumes when it leaves the home area. A running engine can still recharge the battery.',
 'Hold Shift and press Jump beside an upright parked vehicle. Face the center with empty hands and release movement keys. Open vehicles land you in the cabin.',
 'Store an assembled spare on the pickup bed. Hold the left mouse button to remove it and use E to put it back. With Kangaroo, install the spare wheel patch.',
 'Keep six spare tapes in the Sparrow alongside the player. Speedometer and fuel lighting follow the headlights. Adjust car radio volume separately from master volume.',
@@ -15,7 +16,7 @@ guides = {
 'Check battery charge on a 0–14 scale and patch worn tires on the road. On supported dashboards, warning lights blink below 20% and stay on at zero or when a part is missing.',
 'Store up to 45 tires and 14 steering wheels in your garage. When space allows, the vehicle you drive home gets the indoor bay.',
 'Find Sierra pickups and Wagon vehicles at roadside spawn points when their mods are installed. An eligible missing model can appear again after discovery. Occupied sites and vehicles already present or saved are skipped.'], [],
-'UTTAF works on its own and is the recommended base for this collection. The other four mods can also run without it. Use Beta 17 for Update 36. When upgrading manually, remove the previous UTTAF main PAK and any standalone beta 15.1 GrabFix PAK. Keep standalone Trailer Carryover separate.'),
+'UTTAF works on its own and is the recommended base for this collection. The other four mods can also run without it. Use UTTAF 2.17.1 for Update 36. When upgrading manually, remove the previous UTTAF main PAK and any standalone beta 15.1 GrabFix PAK. Keep standalone Trailer Carryover separate.'),
 'utskangaroo': ('kangaroo', [
 'Open the door, blinds and curtains with the interact key. Rest in the bed while parked.',
 'Hold cargo near a compatible mount to see a green preview. Assemble spare tires on their rims before hanging them.',
