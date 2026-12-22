@@ -7,6 +7,8 @@ from urllib.request import Request, urlopen
 from zipfile import ZipFile
 from compatibility import MENU, files, hashes, parent_files, parent_hashes, parent_sources
 
+CAMPER_BETAS = ('v0.8.1', 'v0.8.2')
+
 names = {
     'uttaf': 'BaronsUnderTheTweaksAndFixes',
     'utskangaroo': 'CamperMini',
@@ -108,7 +110,7 @@ def describe(repo, api):
     version = tag + {'utskangaroo': ' Public Beta', 'utswagon': ' Test' if tag.startswith('v0.') else ''}.get(repo, '')
     build = re.search(r'Update (\d+) \(Windows build (\d+)\)', release['body'] or '')
     compatibility = f'Update {build[1]} · Steam build {build[2]}' if build else ''
-    if repo == 'utskangaroo' and tag == 'v0.8.1':
+    if repo == 'utskangaroo' and tag in CAMPER_BETAS:
         for suffix in ('Public_Beta', 'Optional_Compatibility'):
             if f'Kangaroo_{tag}_{suffix}.zip' not in assets:
                 raise ValueError('Missing Kangaroo archive: ' + suffix)
@@ -121,7 +123,7 @@ def describe(repo, api):
 def package(repo, api):
     assets, name, setup, version, compatibility = describe(repo, api)
     tag = version.split()[0]
-    if repo == 'utskangaroo' and tag == 'v0.8.1':
+    if repo == 'utskangaroo' and tag in CAMPER_BETAS:
         # The public release ships no installer. The offline builder generates
         # its ZIP from this verified PAK and the shared patch manifest.
         folder = Path('site/downloads')

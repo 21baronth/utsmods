@@ -22,16 +22,17 @@ def release(key, tag='v1.0.0'):
 
 
 class ReleaseTest(unittest.TestCase):
-    def test_081_installer_uses_verified_beta_archives(self):
+    def test_camper_installer_uses_verified_beta_archives(self):
         from packages import describe
         repo = 'utskangaroo'
-        r = release(repo,'v0.8.1')
-        r['assets'].pop()
-        for suffix in ('Public_Beta','Optional_Compatibility'):
-            with self.assertRaises(ValueError):
-                describe(repo, lambda *_: [r])
-            r['assets'].append(dict(name='Kangaroo_v0.8.1_'+suffix+'.zip', state='uploaded'))
-        self.assertEqual(describe(repo,lambda *_:[r])[2],'utskangaroo_v0.8.1_Installer.zip')
+        for tag in ('v0.8.1', 'v0.8.2'):
+            r = release(repo, tag)
+            r['assets'].pop()
+            for suffix in ('Public_Beta','Optional_Compatibility'):
+                with self.assertRaises(ValueError):
+                    describe(repo, lambda *_: [r])
+                r['assets'].append(dict(name=f'Kangaroo_{tag}_{suffix}.zip', state='uploaded'))
+            self.assertEqual(describe(repo,lambda *_:[r])[2],f'utskangaroo_{tag}_Installer.zip')
 
     def test_manual_camper_betas_do_not_replace_installer(self):
         from packages import describe

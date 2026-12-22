@@ -1,4 +1,4 @@
-**Kangaroo v0.8.1** includes the new round tape controls. With Wagon, the installer selects the Kangaroo adapter in place of a separate return patch. With Road Rituals it adds the cat adapter. Both work together with the UTTAF spare wheel patch. Older Combined and Kangaroo adapters are backed up during upgrades.
+**Kangaroo v0.8.2** fixes the step that blocked entry when camp was set up. Select Kangaroo to upgrade. The same v0.8.1 adapters still work. With Wagon, the installer selects the Kangaroo adapter in place of a separate return patch. With Road Rituals it adds the cat adapter. Both work together with the UTTAF spare wheel patch. Older Combined and Kangaroo adapters are backed up during upgrades.
 
 Choose any of the five mods and the optional **Spawn Shortcuts** guide in one offline Windows app. The installer detects your Steam game folder, displays existing mods and selects the required compatibility PAKs. It installs or updates only the mods you check and backs up replaced files under `UnderTheSandREDUX/Content/ModHubBackups`.
 

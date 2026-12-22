@@ -15,7 +15,7 @@ owner = '21baronth'
 projects = [
  ('uttaf','Under the Tweaks and Fixes','Recommended base','UTTAF is the foundation of Baron’s mod collection. It fixes bugs, improves driving and towing, expands your garage and lets you find supported mod vehicles on the road.', ''),
  ('utsroadrituals','Road Rituals','Perks','Feed the cat, check your vehicle and pack supplies to earn buffs. The compact trip HUD shows each bonus and its remaining tunnels.', ''),
- ('utskangaroo','Kangaroo','Camper','Repaint your camper, change the upholstery and set up camp with an awning, two folding chairs and your own cassette collection.', ''),
+ ('utskangaroo','Kangaroo','Camper','Set up the awning and chairs, then walk straight into the camper. The folding steps now work with the stabilizers down.', ''),
  ('utssierra','Sierra','Vehicles','Drive the ’98 and ’99 pickups with swappable panels. The installer includes the UTTAF compatibility patch.', ''),
  ('utswagon','Wagon','Vehicles','Drive the Huntress and Outback. Store six cassettes beside the player and match replacement panels by model and position.', ''),
  ('utsvehicleworkshop','Vehicle Workshop','Vehicles','Fit panels and components to a 3D model and export a vehicle PAK. The Windows edition needs Python and Tk.', 'dist/'),
@@ -70,7 +70,8 @@ def card(pair):
         buttons=[f'<a href="downloads/{file}" download>{label}</a>' for file,label in [(pak,'PAK'),(installer,'Installer')]]
         integrity=f'<details><summary>Manual download filename and SHA-256</summary><p><code>{pak}</code></p><code>{digest}</code></details>'
         if repo=='utskangaroo':
-            buttons.append(f'<a href="{base}/releases/tag/v0.8.1">Release notes</a>')
+            camper_tag=version.split()[0]
+            buttons.append(f'<a href="{base}/releases/tag/{camper_tag}">Release notes</a>')
     slug,features,steps,note=guides[repo]
     if not web:
         steps=[
@@ -86,7 +87,7 @@ def card(pair):
             steps.append('Press B for the handbook or Shift+B to hide or show the tracker. Save before quitting to keep your progress.')
     patch_panel=panel(repo) if not web else ''
     if repo=='utskangaroo':
-        patch_panel += '<div class="links"><a download href="downloads/Kangaroo_v0.8.1_Public_Beta.zip">Manual ZIP with guide ↓</a><a download href="downloads/Kangaroo_v0.8.1_Optional_Compatibility.zip">Wagon and Road Rituals ZIP ↓</a></div>'
+        patch_panel += f'<div class="links"><a download href="downloads/Kangaroo_{camper_tag}_Public_Beta.zip">Manual ZIP with guide ↓</a><a download href="downloads/Kangaroo_{camper_tag}_Optional_Compatibility.zip">Wagon and Road Rituals ZIP ↓</a></div>'
     patch_link=f'<a class="guide" href="{slug}.html#patches">Patch PAKs ↓</a>' if not web else ''
     def items(lines):
         return ''.join(f'<li>{escape(line)}</li>' for line in lines)
