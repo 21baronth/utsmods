@@ -31,16 +31,21 @@ def render_project(page, repo, title, kind, desc, web, slug, base, buttons, vers
     label = version.split()[0] if version else ''
     badge = {'utskangaroo':'Camper','utssierra':'Pickup','utswagon':'Station wagon'}.get(repo, category)
     thumb = f'<img src="screenshots/{image}.png" alt="" decoding="async">'
+    counter = f'<span class="downloads" data-count="{repo}" title="Hub download starts and verified browser installs since 23 Dec 2026"><span aria-hidden="true">↓</span> <span class="number">…</span> downloads</span>'
+    # Only the project files, never compatibility patches, editor launches or guides.
+    buttons = [button.replace('<a ', f'<a data-download="{repo}" ', 1)
+               if (not web and i < 2) or (web and '.zip"' in button) else button
+               for i,button in enumerate(buttons)]
     heading_link = f'<h3><a href="{slug}.html">{short}</a></h3>'
     if web:
         card = f"""<article class="tool" data-name="{title}">{thumb}
-        <div>{heading_link}<p>{summary}</p><div class="quick">{buttons[0]}<a href="{slug}.html#downloads-panel">Files</a></div></div></article>"""
+        <div>{heading_link}<p>{summary}</p>{counter}<div class="quick">{buttons[0]}<a href="{slug}.html#downloads-panel">Files</a></div></div></article>"""
     else:
-        card = f"""<article class="project" data-name="{title}" data-category="{category}" data-date="{updated}">
+        card = f"""<article class="project" data-id="{repo}" data-name="{title}" data-category="{category}" data-date="{updated}">
         <div class="pic">{thumb}<span>{badge}</span></div>
         <div class="info"><div class="title">{heading_link}<small>{escape(label)}</small></div>
         <div class="by">by <a href="{base}">21baronth</a></div><p>{summary}</p>
-        <div class="posted">{date}</div><div class="actions">{''.join(buttons[:2])}</div></div></article>"""
+        <div class="posted"><span>{date}</span>{counter}</div><div class="actions">{''.join(buttons[:2])}</div></div></article>"""
     history = f'<div class="history"><a href="{slug}.html#versions">{short}</a>{info or "Web editor · no tagged release"}</div>'
     group = 'Tools' if web else 'Mods'
     primary = buttons[:2] if web else [buttons[0].replace('>PAK<','>Manual PAK<'),
@@ -80,12 +85,15 @@ def render_project(page, repo, title, kind, desc, web, slug, base, buttons, vers
     body = f"""<main class="detail" id="top">
     <div class="mast"><div class="wrap">
     <div class="crumb"><a href="./">UNDER the SAND</a>　›　<a href="./#{group.lower()}">{group}</a>　›　{short}</div>
-    <div class="top"><div><h1>{heading}</h1><div class="sub">{sub}</div></div>
+    <div class="top"><div><h1>{heading}</h1><div class="sub">{sub}　·　{counter}</div></div>
     <div class="actions">{''.join(primary)}</div></div>{gallery(repo)}</div></div>
     <div class="wrap"><div class="tabs project-tabs">{tabs}<a href="#manual">Full guide</a>
     <a class="push" href="{base}">View on GitHub ↗</a></div>
     <div class="columns"><div>{sections}</div><aside class="sidebar">
     <div><h3>{"Tool" if web else "Mod"} information</h3><p>Author　21baronth</p>{info or 'Web editor'}
+    <details class="method"><summary>How downloads are counted</summary>
+    Hub file download starts and verified browser installs since 23 Dec 2026. Repeat downloads count.
+    Page views, editor launches, separate patches, offline selections and direct GitHub traffic are excluded.</details>
     <a href="{base}#readme">Project README ↗</a></div>
     <div><h3>Compatibility</h3><p>{escape(note)}</p>{credits}</div></aside></div>
     {extras}{manual}</div></main>"""

@@ -170,10 +170,18 @@ apply.onclick = async () => {
   try {
     if (await game.root.requestPermission({mode:'readwrite'}) !== 'granted')
       throw new DOMException('Write permission denied.', 'NotAllowedError')
+    const written = plan(catalog, files, chosen, repairMode).writes
     const location = await navigator.locks.request('uts-mod-install', {ifAvailable:true}, lock => {
       if (!lock) throw new Error('An install is running in another tab.')
       return install(game,catalog,chosen,files,display,repairMode)
     })
+    if (location && !repairMode) {
+      for (const id of chosen) {
+        if (catalog.mods[id] && written.some(item => item.file === catalog.mods[id].file)) {
+          window.dispatchEvent(new CustomEvent('hub-install', {detail:id}))
+        }
+      }
+    }
     reset()
     const done = repairMode ? 'Repair verified. You can reopen the game.' : 'Installation verified.'
     display(location ? done+' Find Changes.txt and any previous PAKs in '+location+'.' : 'Already up to date.', 'ok')

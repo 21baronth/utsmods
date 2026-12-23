@@ -23,6 +23,7 @@
       const ordered = mods.slice()
       if (sort.selectedIndex === 1) ordered.sort((a,b) => b.dataset.date.localeCompare(a.dataset.date))
       if (sort.selectedIndex === 2) ordered.sort((a,b) => a.dataset.name.localeCompare(b.dataset.name))
+      if (sort.selectedIndex === 3) ordered.sort((a,b) => (totals[b.dataset.id] || 0) - (totals[a.dataset.id] || 0))
       for (const mod of ordered) {
         mod.hidden = !visible(mod) || Boolean(category.value && category.value !== mod.dataset.category)
         grid.append(mod)
@@ -35,6 +36,11 @@
         ? (count || toolCount ? 'Mods found · '+count+'　 Tools found · '+toolCount : 'No results. Try a different search or category.')
         : ''
     }
+    let totals = {}
+    window.addEventListener('hub-counts', e => {
+      totals = e.detail
+      if (sort.selectedIndex === 3) refresh()
+    })
     query.value = new URLSearchParams(location.search).get('q') || ''
     query.oninput = category.onchange = sort.onchange = refresh
     form.onsubmit = e => {

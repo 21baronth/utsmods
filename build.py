@@ -84,7 +84,7 @@ def card(pair):
             steps.append('Press B for the handbook or Shift+B to hide or show the tracker. Save before quitting to keep your progress.')
     patch_panel=panel(repo) if not web else ''
     if repo=='utskangaroo':
-        patch_panel += f'<div class="links"><a download href="downloads/Kangaroo_{camper_tag}_Public_Beta.zip">Manual ZIP with guide ↓</a><a download href="downloads/Kangaroo_{camper_tag}_Optional_Compatibility.zip">Wagon and Road Rituals ZIP ↓</a></div>'
+        patch_panel += f'<div class="links"><a data-download="utskangaroo" download href="downloads/Kangaroo_{camper_tag}_Public_Beta.zip">Manual ZIP with guide ↓</a><a download href="downloads/Kangaroo_{camper_tag}_Optional_Compatibility.zip">Wagon and Road Rituals ZIP ↓</a></div>'
     return render_project(page, repo, title, kind, desc, web, slug, base, buttons,
                           version, version_info, integrity, patch_panel, features,
                           steps, note, book_note, reference(repo,api)), download

@@ -9,12 +9,19 @@ class Page(HTMLParser):
         super().__init__()
         self.ids = set()
         self.links = []
+        self.counts = []
+        self.downloads = []
         self.classes = []
         self.feed(path.read_text(encoding='utf8'))
         self.close()
 
     def handle_starttag(self, tag, attrs):
         data = dict(attrs)
+        if 'data-count' in data:
+            self.counts.append(data['data-count'])
+        if 'data-download' in data:
+            assert tag == 'a' and data['href'].endswith(('.zip', '.pak'))
+            self.downloads.append(data['data-download'])
         if 'id' in data:
             assert data['id'] not in self.ids, data['id']
             self.ids.add(data['id'])
@@ -30,9 +37,12 @@ def check():
     home = pages['index.html']
     assert home.classes.count('project') == 5 and home.classes.count('tool') == 3
     assert {'web-install','installer','patch-finder','hub-versions','tools','mods'} <= home.ids
+    assert len(set(home.counts)) == 8 and len(home.downloads) == 10
     count = 0
     for name, page in pages.items():
         if 'project-tabs' in page.classes:
+            assert len(page.counts) == 1 and page.counts[0] in home.counts
+            assert set(page.downloads) == set(page.counts)
             count += 1
             assert {'summary-panel','downloads-panel','setup-panel','versions','manual','search'} <= page.ids
             assert 'frames' in page.classes and 'viewer' in page.classes

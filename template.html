@@ -55,6 +55,7 @@
 <link rel="stylesheet" href="installer.css">
 <link rel="stylesheet" href="hub.css">
 <script defer src="hub.js"></script>
+<script type="module" src="downloads.js"></script>
 <nav aria-label="Main">
   <a class="brand" href="./"><b>///</b> BARON</a>
   <a href="#mods">Mods</a><a href="#tools">Tools</a><a href="#patch-finder">Patches</a>
@@ -77,7 +78,7 @@
 <section id="mods">
   <div class="toolbar"><h2>Browse mods</h2>
     <label>Category <select id="category"><option value="">All categories</option><option>Core</option><option>Gameplay</option><option>Vehicles</option></select></label>
-    <label>Sort by <select id="sort"><option>Recommended</option><option>Last updated</option><option>Name</option></select></label>
+    <label>Sort by <select id="sort"><option>Recommended</option><option>Last updated</option><option>Name</option><option>Most downloaded</option></select></label>
     <button id="grid-view" aria-label="Grid view" title="Grid view" aria-pressed="true">⊞</button>
     <button id="list-view" aria-label="List view" title="List view" aria-pressed="false">☰</button>
   </div>
