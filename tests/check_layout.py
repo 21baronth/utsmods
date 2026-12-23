@@ -35,7 +35,9 @@ def check():
     root = Path('site')
     pages = {p.name: Page(p) for p in root.glob('*.html')}
     home = pages['index.html']
-    assert 'road' in home.classes and 'sky.js' in home.links
+    assert 'road' in home.classes
+    for asset in ('hub.css', 'sky.js'):
+        assert any(link.startswith(asset + '?v=') for link in home.links), asset
     assert {'stars','orb','craters'} <= home.ids
     assert home.classes.count('project') == 5 and home.classes.count('tool') == 3
     assert {'web-install','installer','patch-finder','hub-versions','tools','mods'} <= home.ids

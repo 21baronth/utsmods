@@ -96,6 +96,10 @@ cards, histories = zip(*cards)
 page=page.replace('HISTORYROWS',''.join(histories))
 mirror_patches()
 page=page.replace('BOOKNOTE',book_note).replace('ROADSCENE', Path('site/road.svg').read_text(encoding='utf8'))
+# Refresh banner resources even when the previous homepage is cached.
+for asset in ('hub.css', 'sky.js'):
+    revision = sha256((Path('site') / asset).read_bytes()).hexdigest()[:12]
+    page = page.replace(f'"{asset}"', f'"{asset}?v={revision}"')
 catalog=dict(d for d in downloads if d)
 setup_box=installer_box(api, catalog)
 # Mod guides quote their parent READMEs. The Hub installer ZIPs come from the
