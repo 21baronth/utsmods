@@ -84,6 +84,7 @@ jobs:
       - run: python3 build.py
         env:
           GH_TOKEN: ${{ github.token }}
+      - run: python3 release_dates.py
       - run: node tests/installer.mjs
       - uses: actions/upload-pages-artifact@v5
         with:

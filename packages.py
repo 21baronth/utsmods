@@ -91,14 +91,15 @@ def mirror_patches():
         (Path('site/downloads') / name).write_bytes(mirrors[name])
 
 
+def mod_releases(repo, rows):
+    return [r for r in rows if not (repo == 'utskangaroo' and r['tag_name'] in ('v0.6.0','v0.8.0'))
+            and not (repo == 'uttaf' and r['tag_name'].startswith('vehicle-book-v'))]
+
+
 def describe(repo, api):
     # Prereleases include the public camper beta and Wagon test builds.
     releases = sorted(api(repo, 'releases'), key=lambda r: r['published_at'] or '', reverse=True)
-    # A Vehicle Book add-on release does not replace the UTTAF base PAK.
-    release = next(r for r in releases if not r['draft'] and r['published_at']
-                   # These standalone camper betas have no installer or repair bundle.
-                   and not (repo == 'utskangaroo' and r['tag_name'] in ('v0.6.0', 'v0.8.0'))
-                   and not (repo == 'uttaf' and r['tag_name'].startswith('vehicle-book-v')))
+    release = next(r for r in mod_releases(repo, releases) if not r['draft'] and r['published_at'])
     tag = release['tag_name']
     if not re.fullmatch(r'v\d+\.\d+\.\d+(?:-beta\d+(?:\.\d+)?)?', tag):
         raise ValueError(f'Unexpected version for {repo}')

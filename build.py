@@ -1,6 +1,7 @@
 from gallery import gallery
 from report_form import configure
-from packages import api, package, mirror_patches
+from packages import api, package, mirror_patches, mod_releases
+from release_dates import dates
 from hashlib import sha256
 from compatibility import MENU, panel, finder, browser_installer
 from windows import installer_box
@@ -42,9 +43,10 @@ def card(pair):
         buttons.append(f'<a href="{escape(url)}">{escape(label)}</a>')
     version_info=integrity=''
     download=None
+    rows = api(repo, 'releases')
     if web:
         link('Open editor ↗',f'https://{owner}.github.io/{repo}/'+web.lstrip('/'))
-        for release in sorted(api(repo,'releases'),key=lambda r:r['published_at'] or '',reverse=True):
+        for release in sorted(rows,key=lambda r:r['published_at'] or '',reverse=True):
             if release['draft'] or release['prerelease']:
                 continue
             for asset in release['assets']:
@@ -52,6 +54,9 @@ def card(pair):
                     label = 'Windows + both PDFs' if repo == 'utsvehicleworkshop' and asset['name'].endswith('-offline.zip') else 'Windows ZIP'
                     link(label+' · '+release['tag_name'],asset['browser_download_url'])
             if len(buttons)>1:
+                eligible = [r for r in rows if not r['prerelease'] and any(
+                    a['state']=='uploaded' and re.search('windows.*[.]zip$',a['name'],re.I) for a in r['assets'])]
+                version_info = dates(eligible, release['tag_name'])
                 break
         if repo=='utspoicreator':
             link('Interior Designer','poi-creator.html#interior-designer')
@@ -62,12 +67,13 @@ def card(pair):
         if repo=='utscollisionworkshop' and len(buttons)==1:
             link('Windows source ZIP',base+'/archive/refs/heads/main.zip')
     else:
-        pak,installer,version,digest,compatibility=package(repo,api)
+        pak,installer,version,digest,compatibility=package(repo, lambda key, path: rows if key == repo and path == 'releases' else api(key,path))
         download=(repo, dict(file=pak, version=version, digest=digest, compatibility=compatibility))
         version_info=f'<span class="version">{escape(version)}</span>'
         if compatibility:
             version_info+=f'<span class="build">{escape(compatibility)}</span>'
         buttons=[f'<a href="downloads/{file}" download>{label}</a>' for file,label in [(pak,'PAK'),(installer,'Installer')]]
+        version_info += dates(mod_releases(repo, rows), version.split()[0])
         integrity=f'<details><summary>Manual download filename and SHA-256</summary><p><code>{pak}</code></p><code>{digest}</code></details>'
         if repo=='utskangaroo':
             camper_tag=version.split()[0]

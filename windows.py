@@ -91,7 +91,10 @@ def check_companions(bundle, folder, read, installer=None, version=None):
 
 def installer_box(api, downloads):
     bundle = snapshot(downloads)
-    _, release = current(api)
+    from release_dates import dates
+    rows = api('utsmods', 'releases?per_page=100')
+    _, release = current(lambda *_: rows)
+    history = dates([r for r in rows if not r['prerelease'] and r['tag_name'].startswith('installer-v')], release['tag_name'])
     if marker(bundle) not in release['body']:
         raise ValueError('Offline installer rebuild required. Keeping the previous deployment.')
     asset = verified_asset(release)
@@ -107,7 +110,7 @@ def installer_box(api, downloads):
         (folder / name).write_bytes(content)
     (folder / exe).write_bytes(data)
     return f"""<div id="installer" class="installbox">
-    <div><h3>Offline installer</h3>
+    <div><h3>Offline installer</h3>{history}
     <p>Choose any of the five mods or add the optional Spawn Shortcuts guide. The installer finds your game folder. Gameplay mods include the mod list, required patches and offline repair app. Unchecked mods stay installed.</p></div>
     <div class="get"><a download href="downloads/{exe}">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download Windows installer</a>
