@@ -1,4 +1,4 @@
-from gallery import gallery
+from layout import render_project
 from report_form import configure
 from packages import api, package, mirror_patches, mod_releases
 from release_dates import dates
@@ -22,16 +22,6 @@ projects = [
  ('utsvehicleworkshop','Vehicle Workshop','Vehicles','Fit panels and components to a 3D model and export a vehicle PAK. The Windows edition needs Python and Tk.', 'dist/'),
  ('utspoicreator','POI Creator','World building','Browse buildings, props and spawn points by category. Design rooms, link prefabs and test the furnished Sundown Motor Lodge in game.', '/'),
  ('utscollisionworkshop','Collision Workshop','Physics','Adjust vehicle collision shapes in 3D and export a patch. The Windows source includes the native convex cooking tools.', '/')]
-icons = [
- 'M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11M8 4h4v4H8zM14 10h4v4h-4zM6 16h4v4H6z',
- 'M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z',
- 'M2 17V8q0-4 4-4h8q5 0 5 8v5h-7m-6 0H2m17 0h4M5 8h5v4H5zM14 17V9h2M6 17a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
- 'M2 16V9h8V5h5l3 5 4 1v5h-2m-4 0H8m-4 0H2M10 9h7M4 16a2 2 0 1 0 4 0 2 2 0 1 0-4 0M16 16a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
- 'M2 16V9l2-4h11l4 5 3 1v5h-2m-4 0H8m-4 0H2M3 10h16M10 5v5M4 16a2 2 0 1 0 4 0 2 2 0 1 0-4 0M16 16a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
- 'M21 4l-5 5-3-3 4-4a6 6 0 0 0-8 8L2 17l5 5 7-8a6 6 0 0 0 7-10z',
- 'M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15',
- 'M12 2l10 5v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10']
-
 book_note=Path('vehicle-book.html').read_text(encoding='utf-8-sig').replace(
     'BOOKEXAMPLE',escape(Path('site/addons/example.dustfox.json').read_text(encoding='utf8').strip()))
 
@@ -41,7 +31,7 @@ def card(pair):
     buttons=[]
     def link(label,url):
         buttons.append(f'<a href="{escape(url)}">{escape(label)}</a>')
-    version_info=integrity=''
+    version_info=integrity=version=''
     download=None
     rows = api(repo, 'releases')
     if web:
@@ -56,6 +46,7 @@ def card(pair):
             if len(buttons)>1:
                 eligible = [r for r in rows if not r['prerelease'] and any(
                     a['state']=='uploaded' and re.search('windows.*[.]zip$',a['name'],re.I) for a in r['assets'])]
+                version = release['tag_name']
                 version_info = dates(eligible, release['tag_name'])
                 break
         if repo=='utspoicreator':
@@ -94,41 +85,17 @@ def card(pair):
     patch_panel=panel(repo) if not web else ''
     if repo=='utskangaroo':
         patch_panel += f'<div class="links"><a download href="downloads/Kangaroo_{camper_tag}_Public_Beta.zip">Manual ZIP with guide ↓</a><a download href="downloads/Kangaroo_{camper_tag}_Optional_Compatibility.zip">Wagon and Road Rituals ZIP ↓</a></div>'
-    patch_link=f'<a class="guide" href="{slug}.html#patches">Patch PAKs ↓</a>' if not web else ''
-    def items(lines):
-        return ''.join(f'<li>{escape(line)}</li>' for line in lines)
-    credits='<p class="model-link"><a href="#credits">Model credits ↓</a></p>' if repo in ('utswagon','utssierra','utskangaroo') else ''
-    category='tools' if web else 'mods'
-    body=f"""<main class="detail" id="top">
-    <a class="back" href="./#{category}">← All {category}</a> <a class="jump" href="#manual">Browse all topics ↓</a>
-    <div class="overview">
-      <div class="meta"><header><svg viewBox="0 0 24 24"><path d="{icons[i]}"/></svg>{kind}</header>{version_info}</div>
-      <h1>{title}</h1><p>{desc}</p>
-      <div class="actions">{''.join(buttons)}</div>
-    </div>
-    {book_note if repo in ('uttaf','utsvehicleworkshop') else ''}
-    {patch_panel}{integrity}{credits}{gallery(repo)}<div class="guidegrid"><article><h2>Features</h2><ul>{items(features)}</ul></article>
-    <article><h2>Getting started</h2><ol>{items(steps)}</ol></article></div>
-    <aside><h2>Compatibility</h2><p>{escape(note)}</p>
-    <p>Game folder <code>UnderTheSandREDUX/Content/Paks</code></p>
-    <div class="links"><a class="guide" href="{base}#readme">Project README ↗</a><a href="{base}">GitHub ↗</a></div></aside>
-    {reference(repo,api)}</main>"""
-    before=page.split('<div class="hero">')[0].replace('<title>',f'<title>{title} · ').replace('href="#','href="./#')
-    before=before.replace('</style>', '</style><link rel="stylesheet" href="guide.css">').replace('<strong>', '<strong><a href="./">').replace('</strong>', '</a></strong>')
-    from urllib.parse import quote
-    project='SIERRA' if repo=='utssierra' else title
-    before=before.replace('href="report.html"',f'href="report.html?project={quote(project)}"')
-    Path(f'site/{slug}.html').write_text(before+body+page[page.index('<footer>'):],encoding='utf-8')
-    return f"""<article class="project">
-    <div class="meta"><header><svg viewBox="0 0 24 24"><path d="{icons[i]}"/></svg>{kind}</header>{version_info}</div>
-    <h3><a href="{slug}.html">{title}</a></h3><p>{desc}</p><div class="actions">{''.join(buttons)}</div>
-    <div class="links"><a class="guide" href="{slug}.html">View details →</a>{patch_link}<a href="{base}">GitHub ↗</a></div></article>""",download
+    return render_project(page, repo, title, kind, desc, web, slug, base, buttons,
+                          version, version_info, integrity, patch_panel, features,
+                          steps, note, book_note, reference(repo,api)), download
 
 page=configure(Path('template.html').read_text(encoding='utf-8-sig'), [p[1] for p in projects])
 with ThreadPoolExecutor(5) as pool:
     cards, downloads=zip(*pool.map(card,enumerate(projects)))
+cards, histories = zip(*cards)
+page=page.replace('HISTORYROWS',''.join(histories))
 mirror_patches()
-page=page.replace('BOOKNOTE',book_note).replace('ROADSCENE',Path('site/road.svg').read_text(encoding='utf-8'))
+page=page.replace('BOOKNOTE',book_note)
 catalog=dict(d for d in downloads if d)
 setup_box=installer_box(api, catalog)
 # Mod guides quote their parent READMEs. The Hub installer ZIPs come from the

@@ -3,85 +3,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Baron's Mod Hub • UNDER the SAND</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#191b1a;color:#fff1d6;font:16px/1.5 system-ui,sans-serif}
-a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
-nav,main,footer,.intro{width:min(1200px,93%);margin:auto}
-nav,footer,header{display:flex;align-items:center;gap:20px}
-nav,footer{font-size:14px;padding:10px 0}
-nav strong{margin-right:auto;letter-spacing:1px}b,header,.guide{color:#ffac66}
-.hero{position:relative;isolation:isolate;overflow:hidden;background:#f2ac60;color-scheme:only light;height:clamp(143px,13.5vw,214px)}
-.hero .road{position:absolute;top:0;left:72%;transform:translateX(-72%);z-index:-2;width:max(100%,1045px);height:100%;stroke:none;pointer-events:none}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 88% 54% at 23% 36%,var(--wash) 30%,transparent 80%);opacity:var(--mix,0);pointer-events:none}
-.intro{padding-top:clamp(19px,2.35vw,38px)}
-.hero :is(h1,span){color:var(--ink,#241b1b);-webkit-text-fill-color:var(--ink,#241b1b);text-shadow:0 1px 1px var(--shade,#ffffff45)}
-.hero h1{margin-top:5px;font-size:clamp(38px,4.5vw,69px)}
-@media(forced-colors:active){.hero .road{display:none}.hero :is(h1,span){-webkit-text-fill-color:CanvasText;text-shadow:none}}
-h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.04em}
-h1{font:1000 clamp(40px,6vw,85px)/1 system-ui;letter-spacing:-.065em}
-.intro span,header,small{font:bold 12px monospace;text-transform:uppercase;letter-spacing:1.5px}
-section{padding-top:24px}h2{font-size:29px;margin-bottom:12px}
-article{padding:16px 18px;background:#252826;border:1px solid #40423d;border-radius:10px;min-width:0}
-header{gap:7px}svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
-h3{font-size:23px}p,footer,.build{color:#ccc8bb}p{margin:8px 0 12px}
-.meta,.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.meta{gap:4px 14px;font-size:13px;line-height:1.4}
-.version{font:bold 13px monospace;color:#ffbf86}
-.actions a,small{display:inline-flex;align-items:center;justify-content:center;min-height:40px;font-size:14px;font-weight:700;padding:8px 15px;border-radius:6px;background:#393d39}
-.actions a:first-child{background:#ffab62;color:#241f18}
-.actions a:hover{filter:brightness(1.16);text-decoration:none}
-.guide{font-size:14px}
-.release-dates,.hub-history{display:block;flex-basis:100%;color:#ccc8bb;font-size:13px;line-height:1.5}
-.release-dates time,.hub-history time{white-space:nowrap}
-footer{margin-top:30px;border-top:1px solid #444;justify-content:space-between;flex-wrap:wrap;padding:18px 0}
-@media(max-width:700px){
-  .hero h1{font-size:clamp(27px,8vw,47px)}
-  article{padding:14px}
-  section{padding-top:18px}
-  .actions a{min-height:44px}
-  footer{gap:8px 16px}
-}
-
-.community,.links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.links{justify-content:space-between;font-size:14px;gap:6px 14px}
-.links a{display:inline-flex;align-items:center;min-height:32px}
-.bug{color:#ffac66;border:1px solid #97633c;border-radius:6px;padding:7px 12px}
-@media(max-width:880px){nav{flex-wrap:wrap;font-size:14px;padding:8px 0;gap:5px 12px}nav a{min-height:28px;display:flex;align-items:center}.community{width:100%;justify-content:space-between;gap:6px}.bug{padding:6px 8px}}
-
-.catalog{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,30%,380px);gap:20px}
-.section-title{display:flex;align-items:baseline;justify-content:space-between}
-.section-title>a{display:none}
-.notice{margin:0;font-size:14px}
-.notice a,.section-title a{color:#ffb578;font-weight:650}
-.grid{display:grid;gap:12px}
-.project{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 12px}
-.project :is(.meta,h3,p){grid-column:1/-1}
-.project .meta header{margin-right:auto}
-.project p{margin:0 0 5px;line-height:1.44}
-.project .links{justify-content:flex-end;gap:4px 18px}
-.project h3 a:after{content:"";position:absolute;inset:0;border-radius:10px}
-.project .actions a,.project .links a{position:relative;z-index:1}
-.project:hover,.project:focus-within{border-color:#ffac66;background:#2b2e2b}
-.project h3 a:hover{text-decoration:none}
-#tools .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-#tools .project{display:flex;flex-direction:column;align-items:stretch}
-#tools .actions{margin-top:auto}
-#tools .project .links{justify-content:space-between}
-@media(max-width:1020px){
-  .catalog{grid-template-columns:minmax(0,1fr);gap:0}
-  .section-title{flex-wrap:wrap}
-  .notice{flex-basis:100%;margin:0 0 10px}
-  .section-title>a{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border:1px solid #97633c;border-radius:6px;font-size:14px}
-}
-@media(max-width:635px){
-  .catalog .project{display:flex;flex-direction:column;align-items:stretch}
-  .project .meta{gap:4px 8px}
-  .project .meta header{letter-spacing:1px;font-size:12px}
-  .project .actions a{flex:1}
-  .project .links{gap:2px 10px;justify-content:space-between}
-  .build{flex-basis:100%}
-  .notice a{display:inline-block}
-}
-
 .patchbox{background:#282723;border:1px solid #755334;border-left:4px solid #ffac66;border-radius:9px;padding:13px 16px;margin:12px 0}
 .patchbox h3,.detail .patchbox h2{font-size:20px;line-height:1.25;margin:0}
 .patchbox p{margin:5px 0 7px;color:#e1dccf}
@@ -115,15 +36,6 @@ footer{margin-top:30px;border-top:1px solid #444;justify-content:space-between;f
 .installbox details p{margin-top:12px;max-width:88ch}
 .installbox code{font-size:13px;color:#efe3d3}
 
-nav{flex-wrap:wrap}
-@media(max-width:399px){
-  nav{font-size:13px;column-gap:11px}
-  .community{gap:4px}
-  .community .bug{padding:5px}
-  .notice{font-size:13px}
-  .project .links{font-size:13px}
-  .project .links .guide{font-size:inherit}
-}
 #workshop-guides p{max-width:100ch;color:#dcd6c8}
 #workshop-guides p a{color:#ffb578;text-decoration:underline}
 .workshop-languages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,194px),1fr));gap:10px}
@@ -140,33 +52,44 @@ nav{flex-wrap:wrap}
 .book-note code{color:#ffe6be}
 @media(max-width:850px){.book-note{grid-template-columns:1fr}}
 </style>
-<nav><strong><b>///</b> BARON</strong><a href="#mods">Mods</a><a href="#web-install">Install</a><a href="#tools">Tools</a><a href="#workshop-guides">Guides</a><div class="community">
-<a href="https://github.com/21baronth/utsmods">GitHub ↗</a>
-<a href="https://store.steampowered.com/app/1062960/">Steam Store ↗</a>
-<a href="https://discord.gg/FknyGfh">Discord ↗</a>
-<a class="bug" href="https://github.com/21baronth/utsmods/issues/new?template=bug.yml">Report a bug</a>
-</div></nav>
-<div class="hero">ROADSCENE<div class="intro"><span>UNDER the SAND</span><h1>Baron’s Mod Hub</h1></div></div>
-<script src="sky.js"></script>
 <link rel="stylesheet" href="installer.css">
+<link rel="stylesheet" href="hub.css">
+<script defer src="hub.js"></script>
+<nav aria-label="Main">
+  <a class="brand" href="./"><b>///</b> BARON</a>
+  <a href="#mods">Mods</a><a href="#tools">Tools</a><a href="#patch-finder">Patches</a>
+  <form role="search" action="./"><input type="search" name="q" aria-label="Search mods and tools" placeholder="Search mods and tools"></form>
+  <a href="https://discord.gg/FknyGfh">Discord ↗</a>
+  <a class="btn bug" href="https://github.com/21baronth/utsmods/issues/new?template=bug.yml">Report a bug</a>
+</nav>
+<div class="hero"><div class="wrap">
+  <div class="crumb">Games　 /　 UNDER the SAND</div>
+  <h1>UNDER the SAND <span>Mods</span></h1>
+  <p>5 mods　 ·　 3 tools　 ·　 Steam Update 36</p>
+  <div class="actions"><a class="primary" href="#web-install">Install from browser</a><a href="#installer">Offline installer</a></div>
+</div></div>
 <main>
-<div class="catalog">
+<div class="tabs">
+  <a href="#mods">Mods <em>5</em></a><a href="#tools">Tools <em>3</em></a>
+  <a href="#patch-finder">Compatibility patches</a><a href="#workshop-guides">Guides</a>
+  <a class="push" href="#hub-versions">Version history</a><a href="https://store.steampowered.com/app/1062960/">Steam store ↗</a>
+</div>
 <section id="mods">
-  <div class="section-title">
-    <h2>Mods</h2>
-    <a href="#web-install">Install mods ↓</a>
-    <p class="notice">Manual install? <a href="#patch-finder">Check required patches →</a></p>
+  <div class="toolbar"><h2>Browse mods</h2>
+    <label>Category <select id="category"><option value="">All categories</option><option>Core</option><option>Gameplay</option><option>Vehicles</option></select></label>
+    <label>Sort by <select id="sort"><option>Recommended</option><option>Last updated</option><option>Name</option></select></label>
+    <button id="grid-view" aria-label="Grid view" title="Grid view" aria-pressed="true">⊞</button>
+    <button id="list-view" aria-label="List view" title="List view" aria-pressed="false">☰</button>
   </div>
+  <output id="results" aria-live="polite"></output>
   <div class="grid">MODCARDS</div>
 </section>
+<section id="tools"><h2>Modding tools</h2><div class="grid">TOOLCARDS</div></section>
 <section class="install-options" aria-label="Installation options">
-  <h2>Install mods</h2>
-  BROWSERINSTALLER
-  INSTALLERBOX
-  PATCHFINDER
+  <h2>Install mods</h2><div class="install-grid">BROWSERINSTALLER<div>INSTALLERBOX PATCHFINDER</div></div>
 </section>
-</div>
-<section id="tools"><h2>Workshop tools</h2><div class="grid">TOOLCARDS</div>BOOKNOTE</section>
+BOOKNOTE
+<section id="hub-versions"><h2>Version history</h2>HISTORYROWS</section>
 <section id="workshop-guides" aria-labelledby="workshop-title">
   <h2 id="workshop-title">Steam Workshop guides</h2>
   <p>Learn how to upload, test and update a mod with SteamCMD on Windows. Choose a language to open the three-page PDF.</p>
@@ -188,5 +111,5 @@ nav{flex-wrap:wrap}
   </div>
 </section>
 </main>
-<footer>Unofficial community projects by 21baronth<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3857664895">Modding Policy ↗</a><a href="https://github.com/21baronth/utsmods/issues">View bug reports ↗</a></footer>
+<footer>Unofficial community projects by 21baronth<a href="https://github.com/21baronth/utsmods">GitHub ↗</a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3857664895">Modding Policy ↗</a><a href="https://github.com/21baronth/utsmods/issues">View bug reports ↗</a></footer>
 </html>

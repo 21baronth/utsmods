@@ -1,0 +1,54 @@
+"""Check generated pages, links and panels after building the Hub."""
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit, unquote
+
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.ids = set()
+        self.links = []
+        self.classes = []
+        self.feed(path.read_text(encoding='utf8'))
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        data = dict(attrs)
+        if 'id' in data:
+            assert data['id'] not in self.ids, data['id']
+            self.ids.add(data['id'])
+        self.classes.extend(data.get('class','').split())
+        for attr in ('src','href'):
+            if data.get(attr):
+                self.links.append(data[attr])
+
+
+def check():
+    root = Path('site')
+    pages = {p.name: Page(p) for p in root.glob('*.html')}
+    home = pages['index.html']
+    assert home.classes.count('project') == 5 and home.classes.count('tool') == 3
+    assert {'web-install','installer','patch-finder','hub-versions','tools','mods'} <= home.ids
+    count = 0
+    for name, page in pages.items():
+        if 'project-tabs' in page.classes:
+            count += 1
+            assert {'summary-panel','downloads-panel','setup-panel','versions','manual','search'} <= page.ids
+            assert 'frames' in page.classes and 'viewer' in page.classes
+        for link in page.links:
+            url = urlsplit(link)
+            if url.scheme or url.netloc:
+                continue
+            target = unquote(url.path) or name
+            if target == './':
+                target = 'index.html'
+            assert (root / target).is_file(), (name, link)
+            if url.fragment and target in pages:
+                assert unquote(url.fragment) in pages[target].ids, (name, link)
+    assert count == 8, count
+    print('Eight project pages, download targets, local resources and fragment links verified')
+
+
+if __name__ == '__main__':
+    check()
