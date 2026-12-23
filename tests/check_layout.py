@@ -35,6 +35,8 @@ def check():
     root = Path('site')
     pages = {p.name: Page(p) for p in root.glob('*.html')}
     home = pages['index.html']
+    assert 'road' in home.classes and 'sky.js' in home.links
+    assert {'stars','orb','craters'} <= home.ids
     assert home.classes.count('project') == 5 and home.classes.count('tool') == 3
     assert {'web-install','installer','patch-finder','hub-versions','tools','mods'} <= home.ids
     assert len(set(home.counts)) == 8 and len(home.downloads) == 10

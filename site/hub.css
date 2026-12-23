@@ -27,9 +27,14 @@ nav input{background:#101113 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
 .actions a:hover,.btn:hover{filter:brightness(1.14);color:white}
 .actions .primary,.project .actions a:last-child,.top .actions a:last-child{background:var(--amber);color:#161619}
 .actions a[download]::before,.hero .primary::before{content:'';width:16px;height:16px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4'/%3E%3C/svg%3E") center/contain}
-.hero,.mast{background:linear-gradient(90deg,#101114fa,#141617a1 48%,#14161722),linear-gradient(0deg,#10111499,transparent),url('screenshots/parking.png') center 34%/cover}
-.hero{padding:30px 0}
-.crumb,.sub{color:#d1d2d9;font-size:14px}
+.hero{padding:30px 0;position:relative;isolation:isolate;overflow:hidden;background:#f2ac60;color:var(--ink,#241b1b)}
+.hero .road{width:max(100%,1045px);height:100%;position:absolute;top:0;left:72%;transform:translateX(-72%);z-index:-2;pointer-events:none;stroke:none;fill:#000}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--wash,#fff0bf) 12%,transparent 62%);opacity:calc(.27 + var(--mix,0))}
+.hero :is(.crumb,h1,h1 span,p){color:inherit;text-shadow:0 1px 2px var(--shade,#ffffff70)}
+.hero .actions a{box-shadow:0 1px 5px #0005}
+.hero .actions a:not(.primary){color:white}
+@media(max-width:700px){.hero::before{background:linear-gradient(90deg,var(--wash,#fff0bf) 35%,transparent 100%);opacity:calc(.5 + var(--mix,0))}}
+@media(forced-colors:active){.hero .road,.hero::before{display:none}}
 .hero h1{margin-top:9px}
 .hero p{margin:4px 0 20px;color:#eee}
 .tabs{border-bottom:1px solid var(--line);gap:27px;overflow:auto;white-space:nowrap;scrollbar-width:thin}
@@ -81,7 +86,7 @@ em{font:12px system-ui;background:#34353a;padding:2px 7px;border-radius:4px;marg
 .installbox .release-dates{display:block;margin-top:8px}
 footer{margin-top:36px;border-top:1px solid var(--line);flex-wrap:wrap;justify-content:space-between;padding:22px 0;font-size:14px}
 .hub-history{flex-basis:100%}
-.mast{background-image:linear-gradient(90deg,#101114ee,#15161880),linear-gradient(0deg,#121315,transparent),url('screenshots/parking.png');padding:24px 0 5px}
+.mast{background-position:center 34%;background-size:cover;background-image:linear-gradient(90deg,#101114ee,#15161880),linear-gradient(0deg,#121315,transparent),url('screenshots/parking.png');padding:24px 0 5px}
 .top{justify-content:space-between;margin:22px 0 10px;flex-wrap:wrap}
 .top h1{font-size:clamp(30px,2.75vw,42px);margin-bottom:8px}
 .top h1 span{font-size:.75em}
@@ -171,3 +176,9 @@ footer{margin-top:36px;border-top:1px solid var(--line);flex-wrap:wrap;justify-c
 .posted .downloads{flex-basis:100%;font-size:12px}
 .tool .downloads{display:flex;margin:5px 0}
 .method{font-size:13px}
+@media(max-width:520px){
+  .hero h1{font-size:clamp(25px,6.8vw,32px)}
+  .hero h1 span{display:block;font-size:.84em}
+  .hero .actions a{padding:10px 8px;font-size:12px}
+  .hero .actions .primary::before{display:none}
+}
