@@ -30,7 +30,7 @@ def render_project(page, repo, title, kind, desc, web, slug, base, buttons, vers
     date = 'Updated ' + date.split(',')[0] if date else 'Web editor'
     label = version.split()[0] if version else ''
     badge = {'utskangaroo':'Camper','utssierra':'Pickup','utswagon':'Station wagon'}.get(repo, category)
-    artwork = f'screenshots/{image}.png' if web else f'cards/{repo}.png'
+    artwork = f'cards/{repo}.png'
     thumb = f'''<img src="{artwork}" alt="{'' if web else badge}" decoding="async">'''
     counter = f'<span class="downloads" data-count="{repo}" title="Hub download starts and verified browser installs since 23 Dec 2026"><span aria-hidden="true">↓</span> <span class="number">…</span> downloads</span>'
     # Only the project files, never compatibility patches, editor launches or guides.

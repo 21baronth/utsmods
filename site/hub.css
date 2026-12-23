@@ -73,9 +73,9 @@ em{font:12px system-ui;background:#34353a;padding:2px 7px;border-radius:4px;marg
 .list .pic{width:min(38%,340px)}
 #tools,.install-options,#hub-versions,#workshop-guides{padding-top:32px}
 #tools .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.tool{gap:14px}
+.tool{flex-direction:column;align-items:stretch;gap:0}
 .tool p{margin:4px 0}
-.tool img{width:33%;object-fit:cover;min-height:96px;height:100%}
+.tool img{display:block;width:100%;aspect-ratio:1000/580;object-fit:contain}
 .tool span{margin:0 15px 0 auto}
 .install-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
 .history{border-top:1px solid var(--line);padding:10px 0;flex-wrap:wrap;gap:5px 14px}
@@ -118,14 +118,15 @@ footer{margin-top:36px;border-top:1px solid var(--line);flex-wrap:wrap;justify-c
 #results:not(:empty){display:block;margin-bottom:12px;color:var(--muted)}
 @media(max-width:1180px){
   #mods .grid:not(.list){grid-template-columns:repeat(3,minmax(0,1fr))}
-  .tool span{display:none}.tool{padding-right:7px}
+
   nav{flex-wrap:wrap;gap:12px 16px}
   nav form{width:25%}
   .tabs{gap:18px}
 }
 @media(max-width:920px){
   .columns,.install-grid,#tools .grid{grid-template-columns:minmax(0,1fr)}
-  .tool img{max-width:170px;height:90px}
+  .tool{flex-direction:row;align-items:center}
+  .tool img{width:44%;flex:none}
   nav form{order:3;width:100%}
   .brand{margin-right:auto}
   .toolbar h2{flex:1 0 100%}
@@ -146,6 +147,8 @@ footer{margin-top:36px;border-top:1px solid var(--line);flex-wrap:wrap;justify-c
   .columns{gap:12px}
 }
 @media(max-width:510px){
+  .tool{flex-direction:column;align-items:stretch}
+  .tool img{width:100%}
   #mods .grid:not(.list){grid-template-columns:minmax(0,1fr)}
   .list .pic{width:30%;aspect-ratio:auto;flex:none}
   .list .pic img{position:absolute;inset:0}
@@ -163,7 +166,7 @@ footer{margin-top:36px;border-top:1px solid var(--line);flex-wrap:wrap;justify-c
   .top .actions{gap:6px}
 }
 .quick{position:relative;z-index:2;display:flex;gap:14px;color:var(--amber);font-size:13px}
-.tool>div{padding:10px 0}
+.tool>div{padding:12px 15px}
 .quick a:hover,.gold:hover,.history a:hover,.sidebar a:hover{text-decoration:underline}
 .install-grid>*,.grid>*{min-width:0}
 #installer{margin-top:0}

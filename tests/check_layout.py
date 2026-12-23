@@ -39,7 +39,8 @@ def check():
     for asset in ('hub.css', 'sky.js'):
         assert any(link.startswith(asset + '?v=') for link in home.links), asset
     assert {link for link in home.links if link.startswith('cards/')} == {
-        f'cards/{repo}.png' for repo in ('uttaf','utsroadrituals','utskangaroo','utssierra','utswagon')
+        f'cards/{repo}.png' for repo in ('uttaf','utsroadrituals','utskangaroo','utssierra','utswagon',
+                                          'utsvehicleworkshop','utspoicreator','utscollisionworkshop')
     }
     assert {'stars','orb','craters'} <= home.ids
     assert home.classes.count('project') == 5 and home.classes.count('tool') == 3
