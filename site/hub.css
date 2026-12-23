@@ -56,9 +56,8 @@ em{font:12px system-ui;background:#34353a;padding:2px 7px;border-radius:4px;marg
 .project:hover,.tool:hover,.project:focus-within,.tool:focus-within{border-color:#bd864e}
 .grid h3 a:after{content:"";position:absolute;inset:0;z-index:1}
 .grid :is(.actions,.by) a{position:relative;z-index:2}
-.pic{position:relative;aspect-ratio:1.72;overflow:hidden}
-.pic img{width:100%;height:100%;object-fit:cover;transform:scale(1.14);filter:brightness(1.25)}
-.pic span{position:absolute;left:10px;bottom:9px;background:#101113e8;font-size:12px;font-weight:600;padding:4px 8px;border-radius:4px}
+.pic{position:relative;aspect-ratio:1000/580;overflow:hidden;background:#102f35}
+.pic img{width:100%;height:100%;display:block;object-fit:contain}
 .info{flex:1;padding:14px;min-width:0}
 .title{justify-content:space-between;gap:5px}
 .title h3{font-size:clamp(17px,1.45vw,22px)}
@@ -150,7 +149,6 @@ footer{margin-top:36px;border-top:1px solid var(--line);flex-wrap:wrap;justify-c
   #mods .grid:not(.list){grid-template-columns:minmax(0,1fr)}
   .list .pic{width:30%;aspect-ratio:auto;flex:none}
   .list .pic img{position:absolute;inset:0}
-  .list .pic span{display:none}
   .list .info{padding:10px}
   .list .actions a:before{display:none}
   .brand{font-size:19px;flex-basis:100%}

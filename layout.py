@@ -30,7 +30,8 @@ def render_project(page, repo, title, kind, desc, web, slug, base, buttons, vers
     date = 'Updated ' + date.split(',')[0] if date else 'Web editor'
     label = version.split()[0] if version else ''
     badge = {'utskangaroo':'Camper','utssierra':'Pickup','utswagon':'Station wagon'}.get(repo, category)
-    thumb = f'<img src="screenshots/{image}.png" alt="" decoding="async">'
+    artwork = f'screenshots/{image}.png' if web else f'cards/{repo}.png'
+    thumb = f'''<img src="{artwork}" alt="{'' if web else badge}" decoding="async">'''
     counter = f'<span class="downloads" data-count="{repo}" title="Hub download starts and verified browser installs since 23 Dec 2026"><span aria-hidden="true">↓</span> <span class="number">…</span> downloads</span>'
     # Only the project files, never compatibility patches, editor launches or guides.
     buttons = [button.replace('<a ', f'<a data-download="{repo}" ', 1)
@@ -42,7 +43,7 @@ def render_project(page, repo, title, kind, desc, web, slug, base, buttons, vers
         <div>{heading_link}<p>{summary}</p>{counter}<div class="quick">{buttons[0]}<a href="{slug}.html#downloads-panel">Files</a></div></div></article>"""
     else:
         card = f"""<article class="project" data-id="{repo}" data-name="{title}" data-category="{category}" data-date="{updated}">
-        <div class="pic">{thumb}<span>{badge}</span></div>
+        <div class="pic">{thumb}</div>
         <div class="info"><div class="title">{heading_link}<small>{escape(label)}</small></div>
         <div class="by">by <a href="{base}">21baronth</a></div><p>{summary}</p>
         <div class="posted"><span>{date}</span>{counter}</div><div class="actions">{''.join(buttons[:2])}</div></div></article>"""
