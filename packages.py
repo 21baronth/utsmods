@@ -5,7 +5,7 @@ from pathlib import Path
 import json, os, re
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
-from compatibility import MENU, files, hashes, parent_files, parent_hashes, parent_sources
+from compatibility import MENU, parents, files, hashes, parent_files, parent_hashes, parent_sources
 
 CAMPER_BETAS = ('v0.8.1', 'v0.8.2')
 
@@ -40,6 +40,12 @@ def unpack(data, expected):
         return {Path(n).name: z.read(n) for n in expected}
 
 
+def current_uttaf(repo, name):
+    # Earlier parent ZIPs shipped the retired Combined patch and older adapters.
+    match = re.fullmatch(r'UnderTheSand_BaronsUnderTheTweaksAndFixes_v(\d+)\.(\d+)\.(\d+)_\d+_P\.pak', name)
+    return repo == 'uttaf' and match is not None and tuple(map(int, match.groups())) >= (2, 18, 0)
+
+
 def verify(repo, name, manual, installer, assets, menu=None):
     contents = ['Install.cmd', 'Repair.cmd', 'Install.ps1', 'MODDING_POLICY.md', 'Readme.txt', name]
     # Older parent releases predate the shared menu. Hub ZIPs must match it exactly.
@@ -51,7 +57,7 @@ def verify(repo, name, manual, installer, assets, menu=None):
             raise ValueError('Multiple repair apps in ' + repo)
         contents.extend(helpers)
     # Parent releases predating Beta 17 have seven patches. Verify original bundles against their original manifest.
-    available = (parent_hashes if assets is not None else hashes).copy()
+    available = (parent_hashes if assets is not None and not current_uttaf(repo, name) else hashes).copy()
     if assets is not None and repo != 'uttaf' and 'spare' in files:
         with ZipFile(BytesIO(installer)) as z:
             if 'Patches/' + files['spare'] not in z.namelist():
@@ -71,7 +77,7 @@ def verify(repo, name, manual, installer, assets, menu=None):
     for n, digest in available.items():
         if sha256(installed[n]).hexdigest() != digest:
             raise ValueError(f'Unexpected patch in {repo} installer: {n}')
-    for key in parent_sources[repo]:
+    for key in (parents if current_uttaf(repo, name) else parent_sources)[repo]:
         n = parent_files[key]
         if key == 'spare' and repo == 'utskangaroo': continue
         if assets is not None and assets[n]['digest'] != 'sha256:' + parent_hashes[n]:
@@ -147,7 +153,7 @@ def package(repo, api):
         return name, setup, version, sha256(manual).hexdigest(), compatibility
     manual, installer = fetch(assets[name]), fetch(assets[setup])
     installed = verify(repo, name, manual, installer, assets)
-    for key in parent_sources[repo]:
+    for key in (parents if current_uttaf(repo, name) else parent_sources)[repo]:
         n = parent_files[key]
         if repo == next(r for r in parent_sources if key in parent_sources[r]):
             if fetch(assets[n]) != installed[n]:

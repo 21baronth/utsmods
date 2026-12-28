@@ -53,7 +53,7 @@ def render_project(page, repo, title, kind, desc, web, slug, base, buttons, vers
                                          buttons[1].replace('>Installer<','>Download installer<')]
     highlights = list(features)
     notice = ''
-    if repo == 'uttaf' and label == 'v2.17.1':
+    if repo == 'uttaf' and label == 'v2.18.0':
         notice = f'<div class="highlight"><b>New in {label}</b>{escape(highlights.pop(0))}</div>'
     def items(lines):
         return ''.join(f'<li>{escape(line)}</li>' for line in lines)
